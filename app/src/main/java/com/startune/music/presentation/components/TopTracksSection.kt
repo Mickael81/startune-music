@@ -1,5 +1,8 @@
 ﻿package com.startune.music.presentation.components
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -87,9 +90,21 @@ fun TopTracksSection(
                 }
             }
 
+            // A shorter page (the last one, when the song count is not a multiple
+            // of the page size) changes the pager's height. That resize animates
+            // with an expressive spring, anchored at the top so the title above
+            // stays put and only the bottom edge glides, instead of jumping.
             HorizontalPager(
                 state = pagerState,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animateContentSize(
+                        animationSpec = spring(
+                            dampingRatio = 0.8f,
+                            stiffness = Spring.StiffnessMediumLow
+                        ),
+                        alignment = Alignment.TopCenter
+                    ),
                 contentPadding = PaddingValues(horizontal = 0.dp),
                 pageSpacing = 24.dp,
                 verticalAlignment = Alignment.Top
