@@ -73,6 +73,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Album
 import androidx.compose.material.icons.outlined.ClearAll
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Folder
@@ -515,6 +516,14 @@ fun SettingsCategoryScreen(
                                     trailingIcon = { Icon(Icons.Rounded.ChevronRight, stringResource(R.string.cd_open), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
                                     modifier = Modifier.settingHighlight("item_library_artists", highlightKey),
                                     onClick = { navController.navigateSafely(Screen.ArtistSettings.createRoute()) }
+                                )
+                                SwitchSettingItem(
+                                    title = stringResource(R.string.setcat_group_local_albums_by_title),
+                                    subtitle = stringResource(R.string.setcat_group_local_albums_by_title_subtitle),
+                                    checked = uiState.groupLocalAlbumsByTitle,
+                                    onCheckedChange = settingsViewModel::setGroupLocalAlbumsByTitle,
+                                    leadingIcon = { Icon(Icons.Outlined.Album, null, tint = MaterialTheme.colorScheme.secondary) },
+                                    modifier = Modifier.settingHighlight("item_library_group_local_albums_by_title", highlightKey)
                                 )
                             }
 
@@ -1408,7 +1417,9 @@ fun SettingsCategoryScreen(
                                         AudioOutputMode.DIRECT.storageKey to
                                             stringResource(R.string.setcat_audio_output_mode_direct),
                                         AudioOutputMode.PCM_FLOAT.storageKey to
-                                            stringResource(R.string.setcat_audio_output_mode_pcm_float)
+                                            stringResource(R.string.setcat_audio_output_mode_pcm_float),
+                                        AudioOutputMode.BIT_PERFECT_USB.storageKey to
+                                            stringResource(R.string.setcat_audio_output_mode_bit_perfect_usb)
                                     ),
                                     optionDescriptions = mapOf(
                                         AudioOutputMode.SYSTEM_DEFAULT.storageKey to
@@ -1419,12 +1430,18 @@ fun SettingsCategoryScreen(
                                             stringResource(R.string.setcat_audio_output_mode_pcm_float_description)
                                         } else {
                                             stringResource(R.string.setcat_audio_output_mode_pcm_float_unsupported)
+                                        },
+                                        AudioOutputMode.BIT_PERFECT_USB.storageKey to if (uiState.bitPerfectUsbOutputSupported) {
+                                            stringResource(R.string.setcat_audio_output_mode_bit_perfect_usb_description)
+                                        } else {
+                                            stringResource(R.string.setcat_audio_output_mode_bit_perfect_usb_unsupported)
                                         }
                                     ),
-                                    disabledOptionKeys = if (uiState.pcmFloatOutputSupported) {
-                                        emptySet()
-                                    } else {
-                                        setOf(AudioOutputMode.PCM_FLOAT.storageKey)
+                                    disabledOptionKeys = buildSet {
+                                        if (!uiState.pcmFloatOutputSupported) add(AudioOutputMode.PCM_FLOAT.storageKey)
+                                        if (!uiState.bitPerfectUsbOutputSupported) {
+                                            add(AudioOutputMode.BIT_PERFECT_USB.storageKey)
+                                        }
                                     },
                                     selectedKey = uiState.audioOutputMode.storageKey,
                                     onSelectionChanged = { key ->

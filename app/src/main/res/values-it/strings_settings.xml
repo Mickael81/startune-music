@@ -35,17 +35,61 @@
     <string name="cd_open">Apri</string>
     <string name="cd_select_all">Seleziona tutti</string>
     <string name="cd_clear_selection">Cancella selezione</string>
-
     <!-- Library category -->
     <string name="setcat_library_structure">Struttura libreria</string>
     <string name="setcat_excluded_directories_title">Directory escluse</string>
     <string name="setcat_excluded_directories_subtitle">Le cartelle qui verranno saltate durante la scansione della libreria.</string>
-    <string name="setcat_artists_title">Artisti</string>
+    <string name="confirm">Conferma</string>
+    <string name="dialog_cannot_undo">Questa azione non può essere annullata.</string>
+    <string name="dialog_palette_progress_format">%1$d di %2$d completati</string>
+    <string name="dialog_palette_regenerate_failed">Impossibile rigenerare la palette per %1$s</string>
+    <string name="dialog_palette_regenerated">Palette rigenerata per %1$s</string>
+    <string name="dialog_rebuild_database_message">Questo ricostruirà completamente la tua libreria musicale da zero. Tutti i testi importati, preferiti e metadati personalizzati andranno persi. Questa azione non può essere annullata.</string>
+    <string name="dialog_rebuild_database_title">Ricostruire database?</string>
+    <string name="dialog_regenerate">Rigenera</string>
+    <string name="dialog_regenerate_daily_mix_body">Questo scarterà il mix attuale e ne genererà uno nuovo basato sulle abitudini di ascolto recenti.</string>
+    <string name="dialog_regenerate_daily_mix_title">Rigenerare Daily Mix?</string>
+    <string name="dialog_regenerate_palettes_confirm_body">Questo cancellerà i dati tema in cache e ricostruirà tutti gli stili palette per %1$d copertine album uniche.</string>
+    <string name="dialog_regenerate_palettes_progress_body">Ricostruzione varianti palette in cache per %1$d copertine album uniche. Questo può richiedere tempo su librerie grandi.</string>
+    <string name="dialog_regenerate_palettes_title">Rigenerare tutte le palette album?</string>
+    <string name="dialog_regenerate_stats_body">Questo cancellerà la cache statistiche e forzerà un ricalcolo dalla cronologia del database.</string>
+    <string name="dialog_regenerate_stats_title">Rigenerare statistiche?</string>
+    <string name="dialog_regenerating_palettes_title">Rigenerazione palette album…</string>
+    <string name="dialog_reset_lyrics_title">Reimpostare testi importati?</string>
+    <string name="import_backup_hint">Seleziona un file .pxpl da ispezionare. Sceglierai quali sezioni ripristinare nel passaggio successivo.</string>
+    <string name="import_backup_toolbar_title">Importa backup</string>
+    <string name="import_browse_file">Sfoglia file</string>
+    <string name="import_inspecting">Ispezione…</string>
+    <string name="import_no_recent_subtitle">I backup importati precedentemente appariranno qui.</string>
+    <string name="import_no_recent_title">Nessun backup recente</string>
+    <string name="import_recent_backups">Backup recenti</string>
+    <string name="palette_force_regenerate_subtitle">Seleziona un brano per cancellare i dati tema in cache e rigenerare tutti gli stili palette dalla copertina album.</string>
+    <string name="palette_force_regenerate_title">Forza rigenerazione palette album</string>
+    <string name="palette_regenerating_progress">Rigenerazione palette…</string>
+    <string name="rebuild">Ricostruisci</string>
+    <string name="search_no_songs_match">Nessun brano corrisponde alla tua ricerca.</string>
+    <string name="search_songs_by_title_artist_album">Cerca per titolo, artista o album</string>
+    <string name="setcat_about_pixelplayer_subtitle">Versione app, crediti e altro.</string>
+    <string name="setcat_album_art_cache_limit">Limite cache copertine</string>
+    <string name="setcat_album_art_palette_subtitle">Attuale: %1$s. Apri anteprima live e scegli lo stile.</string>
+    <string name="setcat_album_art_palette_title">Stile palette copertina album</string>
+    <string name="setcat_app_language_desc">Scegli la lingua usata nell\'interfaccia dell\'app.</string>
+    <string name="setcat_app_language_label">Lingua app</string>
+    <string name="setcat_app_navigation_section">Navigazione app</string>
+    <string name="setcat_app_theme_desc">Passa tra chiaro, scuro o segui l\'aspetto di sistema.</string>
+    <string name="setcat_theme_preset_label">Preset tema</string>
+    <string name="setcat_theme_preset_desc">Predefinito segue i colori del tuo sfondo. AMOLED usa superfici nero puro e resta sempre scuro.</string>
+    <string name="setcat_theme_preset_default">Predefinito</string>
+    <string name="setcat_theme_preset_amoled">AMOLED</string>
+    <string name="setcat_app_theme_label">Tema app</string>
+    <string name="setcat_application">Applicazione</string>
     <string name="setcat_artists_subtitle">Opzioni parsing multi-artista e organizzazione.</string>
+    <string name="setcat_group_local_albums_by_title">Raggruppa gli album locali per titolo</string>
+    <string name="setcat_group_local_albums_by_title_subtitle">Unisce i brani locali con lo stesso titolo dell\'album, anche se gli artisti dell\'album sono diversi. Può unire anche album non correlati con lo stesso titolo.</string>
+    <string name="setcat_artists_title">Artisti</string>
     <string name="setcat_filtering">Filtraggio</string>
     <string name="setcat_min_song_duration">Durata minima brano</string>
     <string name="setcat_min_tracks_per_album">Brani minimi per album</string>
-    <string name="setcat_album_art_cache_limit">Limite cache copertine</string>
     <string name="setcat_album_art_cache_limit_desc">Dimensione massima cache prima che le immagini più vecchie vengano eliminate automaticamente</string>
     <string name="setcat_sync_scanning">Sincronizzazione e scansione</string>
     <string name="setcat_sync_full_rescan_label">Scansione completa in corso</string>
@@ -75,8 +119,6 @@
     <string name="setcat_language_chinese">简体中文</string>
     <string name="setcat_language_indonesian">Bahasa Indonesia</string>
     <string name="setcat_language_italian">Italiano</string>
-    <string name="setcat_app_theme_label">Tema app</string>
-    <string name="setcat_app_theme_desc">Passa tra chiaro, scuro o segui l\'aspetto di sistema.</string>
     <string name="setcat_theme_light">Tema chiaro</string>
     <string name="setcat_theme_dark">Tema scuro</string>
     <string name="setcat_theme_follow_system">Segui sistema</string>
@@ -89,8 +131,6 @@
     <string name="setcat_player_theme_dynamic">Dinamico sistema</string>
     <string name="setcat_show_player_file_info_title">Mostra info file player</string>
     <string name="setcat_show_player_file_info_subtitle">Mostra codec, bitrate e frequenza di campionamento nella sezione avanzamento del player.</string>
-    <string name="setcat_album_art_palette_title">Stile palette copertina album</string>
-    <string name="setcat_album_art_palette_subtitle">Attuale: %1$s. Apri anteprima live e scegli lo stile.</string>
     <string name="setcat_carousel_style_label">Stile carosello</string>
     <string name="setcat_carousel_style_desc">Scegli l\'aspetto per il carosello album.</string>
     <string name="setcat_carousel_no_peek">Nessuna anteprima</string>
@@ -120,7 +160,6 @@
     <string name="setcat_lyrics_delay_4s">4s</string>
     <string name="setcat_lyrics_delay_5s">5s</string>
     <string name="setcat_lyrics_delay_6s">6s</string>
-    <string name="setcat_app_navigation_section">Navigazione app</string>
     <string name="setcat_default_tab_label">Scheda predefinita</string>
     <string name="setcat_default_tab_desc">Scegli la scheda di avvio predefinita.</string>
     <string name="tab_home">Inizio</string>
@@ -128,7 +167,6 @@
     <string name="setcat_library_navigation_desc">Scegli come muoverti tra le schede della libreria.</string>
     <string name="setcat_library_nav_tab_row">Riga schede (predefinito)</string>
     <string name="setcat_library_nav_compact_pill">Pill compatto e griglia</string>
-
     <!-- Playback -->
     <string name="setcat_background_playback">Riproduzione in background</string>
     <string name="setcat_keep_playing_label">Continua a riprodurre dopo la chiusura</string>
@@ -136,9 +174,31 @@
     <string name="setcat_battery_optimization_title">Ottimizzazione batteria</string>
     <string name="setcat_battery_optimization_subtitle">Disabilita l\'ottimizzazione batteria per prevenire interruzioni di riproduzione.</string>
     <string name="toast_battery_already_disabled">L\'ottimizzazione batteria è già disabilitata</string>
-    <string name="setcat_replaygain_section">Normalizzazione volume (ReplayGain)</string>
-    <string name="setcat_replaygain_enable_title">Abilita ReplayGain</string>
+    <string name="setcat_maintenance">Manutenzione</string>
+    <string name="setcat_online_services">Servizi online opzionali</string>
+    <string name="setcat_audio_output_mode_title">Modalità di uscita audio</string>
+    <string name="setcat_audio_output_mode_description">Scegli come inviare ad Android l’audio PCM decodificato. Il cambio di modalità riavvia brevemente l’uscita audio.</string>
+    <string name="setcat_audio_output_mode_system_default">Predefinita di sistema</string>
+    <string name="setcat_audio_output_mode_system_default_description">Compatibilità ottimale. Android può mixare o ricampionare l’audio.</string>
+    <string name="setcat_audio_output_mode_direct">Uscita diretta (sperimentale)</string>
+    <string name="setcat_audio_output_mode_direct_description">Tenta di usare la stessa frequenza di campionamento dell’audio sulla maggior parte dei dispositivi per evitare ricampionamenti non necessari.</string>
+    <string name="setcat_audio_output_mode_pcm_float">PCM float a 32 bit</string>
+    <string name="setcat_audio_output_mode_pcm_float_description">Maggiore margine di elaborazione per PCM ad alta risoluzione. Android può comunque ricampionarlo; ciò non garantisce un’uscita bit-perfect.</string>
+    <string name="setcat_audio_output_mode_pcm_float_unsupported">Non disponibile perché il dispositivo non è riuscito a inizializzare un AudioTrack PCM_FLOAT.</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb">USB bit-perfect (sperimentale)</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb_description">Invia ogni brano a un DAC USB senza modifiche, alla sua frequenza di campionamento. Telefono e DAC devono supportare l’uscita USB bit-perfect, altrimenti viene usato il percorso normale. Il volume viene quindi gestito dal DAC e attivare l’equalizzatore modifica il segnale.</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb_unsupported">Richiede Android 14 o versioni successive e il supporto all’uscita PCM_FLOAT.</string>
+    <string name="setcat_persistent_shuffle_subtitle">Ricorda l\'impostazione shuffle anche dopo aver chiuso l\'app.</string>
+    <string name="setcat_persistent_shuffle_title">Shuffle persistente</string>
+    <string name="setcat_player_gestures">Gesti player</string>
+    <string name="setcat_queue_transitions">Coda e transizioni</string>
+    <string name="setcat_regenerate_all">Rigenera tutti</string>
+    <string name="setcat_regenerate_daily_mix_action">Rigenera Daily Mix</string>
+    <string name="setcat_regenerate_stats_action">Rigenera statistiche</string>
+    <string name="setcat_regenerating">Rigenerazione…</string>
     <string name="setcat_replaygain_enable_subtitle">Normalizza i livelli di volume usando i metadati ReplayGain dai file audio.</string>
+    <string name="setcat_replaygain_enable_title">Abilita ReplayGain</string>
+    <string name="setcat_replaygain_section">Normalizzazione volume (ReplayGain)</string>
     <string name="setcat_gain_mode_label">Modalità gain</string>
     <string name="setcat_gain_mode_desc">Traccia: normalizza ogni brano. Album: normalizza per album.</string>
     <string name="setcat_gain_mode_track">Traccia</string>
@@ -149,15 +209,12 @@
     <string name="setcat_headphones">Cuffie</string>
     <string name="setcat_headphones_resume_title">Riprendi quando le cuffie si riconnettono</string>
     <string name="setcat_headphones_resume_subtitle">Riprendi la riproduzione automaticamente quando le cuffie si riconnettono.</string>
-    <string name="setcat_queue_transitions">Coda e transizioni</string>
     <string name="setcat_crossfade_label">Crossfade</string>
     <string name="setcat_crossfade_desc">Abilita transizione fluida tra brani.</string>
     <string name="setcat_crossfade_duration">Durata crossfade</string>
     <string name="setcat_hifi_mode_title">Modalità Hi-Fi</string>
     <string name="setcat_hifi_mode_subtitle_supported">Uscita audio float 32-bit. Disabilita se la riproduzione si interrompe sul tuo dispositivo.</string>
     <string name="setcat_hifi_mode_subtitle_unsupported">Non supportato su questo dispositivo (AudioTrack PCM_FLOAT non disponibile).</string>
-    <string name="setcat_persistent_shuffle_title">Shuffle persistente</string>
-    <string name="setcat_persistent_shuffle_subtitle">Ricorda l\'impostazione shuffle anche dopo aver chiuso l\'app.</string>
     <string name="setcat_show_queue_history_title">Mostra cronologia coda</string>
     <string name="setcat_show_queue_history_subtitle">Mostra i brani riprodotti precedentemente nella coda.</string>
 
@@ -165,7 +222,6 @@
     <string name="setcat_folders">Cartelle</string>
     <string name="setcat_folder_back_gesture_title">Gesto indietro controlla cartelle</string>
     <string name="setcat_folder_back_gesture_subtitle">Nella scheda Cartelle, il tasto indietro di sistema naviga lo stack cartelle prima di uscire dalla libreria.</string>
-    <string name="setcat_player_gestures">Gesti player</string>
     <string name="setcat_tap_bg_closes_title">Tocca sfondo chiude player</string>
     <string name="setcat_tap_bg_closes_subtitle">Tocca lo sfondo sfocato per chiudere il foglio del player.</string>
     <string name="setcat_haptics">Feedback aptico</string>
@@ -213,14 +269,12 @@
     <string name="setcat_experimental_subtitle">Esperimenti caricamento PlayerUI e toggle.</string>
     <string name="setcat_test_setup_title">Flusso setup di test</string>
     <string name="setcat_test_setup_subtitle">Avvia la schermata di onboarding per i test.</string>
-    <string name="setcat_maintenance">Manutenzione</string>
     <string name="setcat_force_stats_title">Forza rigenerazione statistiche</string>
     <string name="setcat_force_stats_subtitle">Cancella cache e ricalcola le statistiche di riproduzione.</string>
     <string name="setcat_force_palette_title">Forza rigenerazione palette album</string>
     <string name="setcat_diagnostics">Diagnostica</string>
     <string name="setcat_trigger_crash_title">Attiva crash di test</string>
     <string name="setcat_trigger_crash_subtitle">Simula un crash per testare il sistema di segnalazione crash.</string>
-    <string name="setcat_application">Applicazione</string>
     <string name="setcat_about_startuneer_title">Informazioni su Startune Music</string>
     <string name="setcat_about_startuneer_subtitle">Versione app, crediti e altro.</string>
 
@@ -238,36 +292,17 @@
     <string name="backup_step_format">Passo %1$d di %2$d</string>
     <string name="backup_entries_will_replace">%1$d voci · Sostituirà i dati attuali</string>
 
-    <string name="dialog_palette_regenerated">Palette rigenerata per %1$s</string>
-    <string name="dialog_palette_regenerate_failed">Impossibile rigenerare la palette per %1$s</string>
-    <string name="dialog_regenerating_palettes_title">Rigenerazione palette album…</string>
-    <string name="dialog_regenerate_palettes_title">Rigenerare tutte le palette album?</string>
-    <string name="dialog_regenerate_palettes_progress_body">Ricostruzione varianti palette in cache per %1$d copertine album uniche. Questo può richiedere tempo su librerie grandi.</string>
-    <string name="dialog_regenerate_palettes_confirm_body">Questo cancellerà i dati tema in cache e ricostruirà tutti gli stili palette per %1$d copertine album uniche.</string>
-    <string name="dialog_palette_progress_format">%1$d di %2$d completati</string>
     <string name="working_ellipsis">Elaborazione…</string>
-    <string name="dialog_regenerate">Rigenera</string>
     <string name="toast_regenerated_palettes_all">Rigenerate %1$d palette copertine album</string>
     <string name="toast_regenerated_palettes_partial">Rigenerate %1$d di %2$d palette copertine album</string>
 
-    <string name="dialog_reset_lyrics_title">Reimpostare testi importati?</string>
-    <string name="dialog_cannot_undo">Questa azione non può essere annullata.</string>
-    <string name="confirm">Conferma</string>
-    <string name="dialog_rebuild_database_title">Ricostruire database?</string>
-    <string name="dialog_rebuild_database_message">Questo ricostruirà completamente la tua libreria musicale da zero. Tutti i testi importati, preferiti e metadati personalizzati andranno persi. Questa azione non può essere annullata.</string>
-    <string name="rebuild">Ricostruisci</string>
     <string name="sync_indicator_rebuilding">Ricostruzione database</string>
     <string name="toast_rebuilding_database">Ricostruzione database…</string>
-    <string name="dialog_regenerate_stats_title">Rigenerare statistiche?</string>
-    <string name="dialog_regenerate_stats_body">Questo cancellerà la cache statistiche e forzerà un ricalcolo dalla cronologia del database.</string>
     <string name="toast_stats_regeneration_started">Rigenerazione statistiche avviata</string>
     <string name="backup_file_name_format">Startune Music_Backup_%1$d.starbk</string>
 
-    <string name="setcat_regenerate_stats_action">Rigenera statistiche</string>
     <string name="setcat_force_palette_empty">Nessun brano con copertina album trovato.</string>
     <string name="setcat_force_palette_subtitle">Ricostruisci tutte le varianti palette in cache per ogni copertina album, oppure scegliene una da aggiornare.</string>
-    <string name="setcat_regenerate_all">Rigenera tutti</string>
-    <string name="setcat_regenerating">Rigenerazione…</string>
     <string name="setcat_choose_song">Scegli brano</string>
 
     <string name="setcat_ai_clear_logs">Cancella log</string>
@@ -278,18 +313,6 @@
     <string name="setcat_select_restore">Seleziona e ripristina</string>
 
     <!-- Import backup flow (SettingsCategoryScreen) -->
-    <string name="import_backup_toolbar_title">Importa backup</string>
-    <string name="import_inspecting">Ispezione…</string>
-    <string name="import_browse_file">Sfoglia file</string>
-    <string name="import_backup_hint">Seleziona un file .starbk da ispezionare. Sceglierai quali sezioni ripristinare nel passaggio successivo.</string>
-    <string name="import_recent_backups">Backup recenti</string>
-    <string name="import_no_recent_title">Nessun backup recente</string>
-    <string name="import_no_recent_subtitle">I backup importati precedentemente appariranno qui.</string>
-    <string name="palette_force_regenerate_title">Forza rigenerazione palette album</string>
-    <string name="palette_force_regenerate_subtitle">Seleziona un brano per cancellare i dati tema in cache e rigenerare tutti gli stili palette dalla copertina album.</string>
-    <string name="search_songs_by_title_artist_album">Cerca per titolo, artista o album</string>
-    <string name="palette_regenerating_progress">Rigenerazione palette…</string>
-    <string name="search_no_songs_match">Nessun brano corrisponde alla tua ricerca.</string>
     <string name="cd_remove_from_history">Rimuovi dalla cronologia</string>
     <string name="cd_clear_search">Cancella ricerca</string>
     <string name="backup_history_modules_line">%1$d moduli · v%2$s · schema v%3$d</string>
@@ -339,7 +362,6 @@
     <string name="setcat_app_color_palette_label">Tema preimpostato</string>
     <string name="setcat_app_color_palette_desc">Seleziona una tavolozza di colori personalizzata preimpostata</string>
     <string name="setcat_theme_preset_title">Tema preimpostato</string>
-    <string name="setcat_theme_preset_desc">Seleziona una tavolozza di colori personalizzata preimpostata</string>
     <string name="setcat_color_palette_dynamic">Predefinito (dinamico)</string>
     <string name="setcat_color_palette_dynamic_desc">Colori dello sfondo del sistema</string>
     <string name="setcat_color_palette_sage">Verde salvia</string>

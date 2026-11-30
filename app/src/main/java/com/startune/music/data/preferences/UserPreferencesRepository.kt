@@ -79,6 +79,21 @@ enum class AlbumArtQuality(val maxSize: Int, val label: String) {
     ORIGINAL(0, "Original - Maximum quality")
 }
 
+data class AdvancedPerformanceDiagnosticsSettings(
+    val enabled: Boolean,
+    val sessionStartedEpochMs: Long?,
+    val expiresAtEpochMs: Long?
+) {
+    fun isActive(nowEpochMs: Long = System.currentTimeMillis()): Boolean =
+        enabled && expiresAtEpochMs?.let { nowEpochMs < it } == true
+}
+
+internal data class LocalAlbumGroupingSettings(
+    val byTitle: Boolean = false,
+    val indexVersion: String = "false:0",
+    val requiresReindex: Boolean = false
+)
+
 @Singleton
 class UserPreferencesRepository
 @Inject
@@ -92,6 +107,8 @@ constructor(
         // choice — restoring another device's value could skip or repeat the repair here.
         PreferencesKeys.METADATA_CHARSET_REPAIR_VERSION.name,
         PreferencesKeys.EMBEDDED_TAG_SCAN_VERSION.name,
+        PreferencesKeys.LOCAL_ALBUM_GROUPING_REVISION.name,
+        PreferencesKeys.APPLIED_LOCAL_ALBUM_GROUPING_VERSION.name,
         "cloud_download_export_tree_uri",
         "cloud_download_export_tree_name",
         PreferencesKeys.INITIAL_SETUP_DONE.name,
@@ -130,7 +147,6 @@ constructor(
         val DAILY_MIX_REPLACED_AT = longPreferencesKey("daily_mix_replaced_at")
         val DAILY_MIX_SONG_IDS = stringPreferencesKey("daily_mix_song_ids")
         val YOUR_MIX_SONG_IDS = stringPreferencesKey("your_mix_song_ids")
-        val FOR_YOU_MIX_SONG_COUNT = intPreferencesKey("for_you_mix_song_count")
         val NAV_BAR_CORNER_RADIUS = intPreferencesKey("nav_bar_corner_radius")
         val STREAM_CACHE_LIMIT_MB = intPreferencesKey("stream_cache_limit_mb")
         val NAV_BAR_STYLE = stringPreferencesKey("nav_bar_style")
@@ -153,6 +169,7 @@ constructor(
                 stringSetPreferencesKey("navidrome_selected_music_folder_ids")
         val JELLYFIN_SELECTED_LIBRARY_IDS =
                 stringSetPreferencesKey("jellyfin_selected_library_ids")
+        val JELLYFIN_SYNC_FAVORITES = booleanPreferencesKey("jellyfin_sync_favorites")
         val FOLDER_BACK_GESTURE_NAVIGATION = booleanPreferencesKey("folder_back_gesture_navigation")
         val USE_SMOOTH_CORNERS = booleanPreferencesKey("use_smooth_corners")
         val KEEP_PLAYING_IN_BACKGROUND = booleanPreferencesKey("keep_playing_in_background")
@@ -222,6 +239,12 @@ constructor(
         val UNSPLIT_GENRES = stringPreferencesKey("unsplit_genres")
         val EXTRACT_ARTISTS_FROM_TITLE = booleanPreferencesKey("extract_artists_from_title")
         val CASE_SENSITIVE_ARTISTS = booleanPreferencesKey("case_sensitive_artists")
+        val GROUP_LOCAL_ALBUMS_BY_TITLE = booleanPreferencesKey("group_local_albums_by_title")
+        val LOCAL_ALBUM_GROUPING_REVISION = longPreferencesKey("local_album_grouping_revision")
+        val APPLIED_LOCAL_ALBUM_GROUPING_VERSION =
+            stringPreferencesKey("applied_local_album_grouping_version")
+        val ARTIST_ALBUMS_COLLAPSED_BY_DEFAULT =
+            booleanPreferencesKey("artist_albums_collapsed_by_default")
         val ARTIST_SETTINGS_RESCAN_REQUIRED =
                 booleanPreferencesKey("artist_settings_rescan_required")
         val FOLDER_FILTER_RESCAN_REQUIRED =
@@ -1073,17 +1096,6 @@ constructor(
         }
     }
 
-    val forYouMixSongCountFlow: Flow<Int> =
-            dataStore.data.map { preferences ->
-                (preferences[PreferencesKeys.FOR_YOU_MIX_SONG_COUNT] ?: 60).coerceIn(10, 100)
-            }
-
-    suspend fun setForYouMixSongCount(count: Int) {
-        dataStore.edit { preferences ->
-            preferences[PreferencesKeys.FOR_YOU_MIX_SONG_COUNT] = count.coerceIn(10, 100)
-        }
-    }
-
     val isGenreGridViewFlow: Flow<Boolean> =
         dataStore.data.map { preferences ->
             preferences[PreferencesKeys.IS_GENRE_GRID_VIEW] ?: true
@@ -1175,6 +1187,40 @@ constructor(
     suspend fun setMinTracksPerAlbum(minTracks: Int) {
         dataStore.edit { preferences ->
             preferences[PreferencesKeys.MIN_TRACKS_PER_ALBUM] = minTracks
+        }
+    }
+
+    val groupLocalAlbumsByTitleFlow: Flow<Boolean> = dataStore.data.map {
+        it[PreferencesKeys.GROUP_LOCAL_ALBUMS_BY_TITLE] ?: false
+    }.distinctUntilChanged()
+
+    suspend fun setGroupLocalAlbumsByTitle(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            if (enabled == (preferences[PreferencesKeys.GROUP_LOCAL_ALBUMS_BY_TITLE] ?: false)) {
+                return@edit
+            }
+            preferences[PreferencesKeys.GROUP_LOCAL_ALBUMS_BY_TITLE] = enabled
+            preferences[PreferencesKeys.LOCAL_ALBUM_GROUPING_REVISION] =
+                (preferences[PreferencesKeys.LOCAL_ALBUM_GROUPING_REVISION] ?: 0L) + 1L
+        }
+    }
+
+    internal suspend fun getLocalAlbumGroupingSettings(): LocalAlbumGroupingSettings =
+        dataStore.data.first().let { preferences ->
+            val byTitle = preferences[PreferencesKeys.GROUP_LOCAL_ALBUMS_BY_TITLE] ?: false
+            val revision = preferences[PreferencesKeys.LOCAL_ALBUM_GROUPING_REVISION] ?: 0L
+            val indexVersion = "$byTitle:$revision"
+            LocalAlbumGroupingSettings(
+                byTitle = byTitle,
+                indexVersion = indexVersion,
+                requiresReindex = indexVersion !=
+                    (preferences[PreferencesKeys.APPLIED_LOCAL_ALBUM_GROUPING_VERSION] ?: "false:0")
+            )
+        }
+
+    internal suspend fun markLocalAlbumGroupingApplied(indexVersion: String) {
+        dataStore.edit { preferences ->
+            preferences[PreferencesKeys.APPLIED_LOCAL_ALBUM_GROUPING_VERSION] = indexVersion
         }
     }
 
@@ -2357,6 +2403,12 @@ constructor(
         }
         .distinctUntilChanged()
 
+    val jellyfinSyncFavoritesFlow: Flow<Boolean> = dataStore.data
+        .map { preferences ->
+            preferences[PreferencesKeys.JELLYFIN_SYNC_FAVORITES] ?: false
+        }
+        .distinctUntilChanged()
+
     val folderBackGestureNavigationFlow: Flow<Boolean> = dataStore.data
         .map { preferences ->
             preferences[PreferencesKeys.FOLDER_BACK_GESTURE_NAVIGATION] ?: true
@@ -2423,6 +2475,18 @@ constructor(
         }
     }
 
+    suspend fun setJellyfinSyncFavorites(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[PreferencesKeys.JELLYFIN_SYNC_FAVORITES] = enabled
+        }
+    }
+
+    suspend fun clearJellyfinSyncFavorites() {
+        dataStore.edit { preferences ->
+            preferences.remove(PreferencesKeys.JELLYFIN_SYNC_FAVORITES)
+        }
+    }
+
     suspend fun setFolderBackGestureNavigation(enabled: Boolean) {
         dataStore.edit { preferences ->
             preferences[PreferencesKeys.FOLDER_BACK_GESTURE_NAVIGATION] = enabled
@@ -2439,9 +2503,9 @@ constructor(
             preferences[PreferencesKeys.ALBUM_ART_QUALITY]
                 ?.let {
                     try { AlbumArtQuality.valueOf(it) }
-                    catch (e: Exception) { AlbumArtQuality.MEDIUM }
+                    catch (e: Exception) { AlbumArtQuality.HIGH }
                 }
-                ?: AlbumArtQuality.MEDIUM
+                ?: AlbumArtQuality.HIGH
         }
 
     suspend fun setAlbumArtQuality(quality: AlbumArtQuality) {

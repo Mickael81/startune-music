@@ -107,12 +107,12 @@ import com.startune.music.presentation.components.SongMultiSelectionHost
 import com.startune.music.presentation.model.RecentlyPlayedSongUiModel
 import com.startune.music.presentation.selection.dragToSelect
 import com.startune.music.presentation.selection.rememberDragToSelectState
-
 import com.startune.music.presentation.components.subcomps.SelectionActionRow
 import com.startune.music.presentation.components.subcomps.SelectionCountPill
 import androidx.compose.ui.zIndex
 import com.startune.music.presentation.viewmodel.PlayerViewModel
 import com.startune.music.ui.theme.LocalStartuneDarkTheme
+import com.startune.music.presentation.components.albumTitleMarquee
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.History
@@ -1553,8 +1553,9 @@ fun SearchResultAlbumItem(
                     text = album.title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
+                    modifier = Modifier.albumTitleMarquee(),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    softWrap = false
                 )
                 Text(
                     text = album.artist,

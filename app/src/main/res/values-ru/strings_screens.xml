@@ -380,7 +380,6 @@
     <string name="about_privacy_policy_title">Политика конфиденциальности</string>
     <string name="about_privacy_policy_desc">Ознакомьтесь с нашей политикой конфиденциальности</string>
     <string name="about_i_understand">Понятно</string>
-
     <!-- Automated Comprehensive Translations -->
     <string name="tab_playlists">ПЛЕЙЛИСТЫ</string>
     <string name="tab_folders">ПАПКИ</string>
@@ -455,7 +454,6 @@
     <string name="toast_downloading_album_songs">Загрузка песен альбома...</string>
     <string name="toast_tuned_out_added">Скрыто: трек будет рекомендоваться реже</string>
     <string name="toast_tuned_out_removed">Удалено из скрытых</string>
-
     <string name="toast_deleted_from_offline_cache">Удалено из офлайн-кеша</string>
     <string name="toast_download_cancelled">Загрузка отменена</string>
     <string name="toast_download_started">Загрузка началась</string>
@@ -463,4 +461,11 @@
     <string name="setup_external_services_subtitle">По умолчанию PixelPlayerOSS работает офлайн. Включайте только те онлайн-запросы, которые вам нужны.</string>
     <string name="navigation_rail_expand">Развернуть навигацию</string>
     <string name="navigation_rail_collapse">Свернуть навигацию</string>
+    <string name="about_support_title">Поддержите PixelPlayerOSS</string>
+    <string name="dash_jellyfin_sync_favorites_title">Синхронизация избранного</string>
+    <string name="dash_jellyfin_sync_favorites_subtitle">Двусторонняя синхронизация понравившихся треков с избранным Jellyfin</string>
+    <string name="dash_jellyfin_sync_favorites_synced">Избранное синхронизировано с Jellyfin</string>
+    <string name="dash_jellyfin_sync_favorites_failed">Не удалось синхронизировать избранное с Jellyfin</string>
+    <string name="home_recently_added_title">Недавно добавленные</string>
+    <string name="home_recently_added_play_cd">Воспроизвести недавно добавленные треки</string>
 </resources>

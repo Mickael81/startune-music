@@ -217,7 +217,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -255,6 +254,7 @@ import com.startune.music.presentation.components.PlaylistBottomSheet
 import com.startune.music.presentation.components.PlaylistContainer
 import com.startune.music.presentation.components.subcomps.PlayingEqIcon
 import com.startune.music.ui.theme.RoundedSans
+import com.startune.music.presentation.components.albumTitleMarquee
 import java.util.Locale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
@@ -1578,6 +1578,7 @@ fun LibraryScreen(
                                         LibraryAlbumsTab(
                                             onAlbumMoreOptionsClick = { album -> itemOptionsTarget = ItemOptionsTarget.Album(album) },
                                             albums = albumsLazyPagingItems,
+                                            isActivePage = pagerState.settledPage == page,
                                             isLoading = isLoading,
                                             playerViewModel = playerViewModel,
                                             bottomBarHeight = bottomBarHeightDp,
@@ -3355,7 +3356,8 @@ fun AlbumGridItemRedesigned(
     selectionIndex: Int? = null,
     onLongPress: () -> Unit = {},
     onSelectionToggle: () -> Unit = {},
-    onMoreOptionsClick: (() -> Unit)? = null
+    onMoreOptionsClick: (() -> Unit)? = null,
+    animateTitle: Boolean = false,
 ) {
     val albumColorSchemePair by albumColorSchemePairFlow.collectAsStateWithLifecycle()
     val systemIsDark = LocalStartuneDarkTheme.current
@@ -3474,7 +3476,7 @@ fun AlbumGridItemRedesigned(
                             model = album.albumArtUriString,
                             contentDescription = stringResource(R.string.cd_album_art_for_title, album.title),
                             contentScale = ContentScale.Crop,
-                            targetSize = Size(256, 256),
+                            targetSize = Size(512, 512),
                             modifier = Modifier
                                 .aspectRatio(3f / 2f)
                                 .fillMaxSize(),
@@ -3515,7 +3517,9 @@ fun AlbumGridItemRedesigned(
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = onGradientColor,
+                            modifier = Modifier.albumTitleMarquee(animateTitle),
                             maxLines = 1,
+                            softWrap = false,
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(album.artist, style = MaterialTheme.typography.bodySmall, color = onGradientColor.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -3894,7 +3898,8 @@ fun AlbumListItem(
     customShape: Shape? = null,
     onLongPress: () -> Unit = {},
     onSelectionToggle: () -> Unit = {},
-    onMoreOptionsClick: (() -> Unit)? = null
+    onMoreOptionsClick: (() -> Unit)? = null,
+    animateTitle: Boolean = false,
 ) {
     val albumColorSchemePair by albumColorSchemePairFlow.collectAsStateWithLifecycle()
     val systemIsDark = LocalStartuneDarkTheme.current
@@ -4003,7 +4008,7 @@ fun AlbumListItem(
                             model = album.albumArtUriString,
                             contentDescription = stringResource(R.string.cd_album_art_for_title, album.title),
                             contentScale = ContentScale.Crop,
-                            targetSize = Size(256, 256),
+                            targetSize = Size(512, 512),
                             modifier = Modifier.fillMaxSize(),
                             onState = { state ->
                                 isLoadingImage = state is AsyncImagePainter.State.Loading
@@ -4047,7 +4052,9 @@ fun AlbumListItem(
                                 album.title,
                                 style = variableTextStyle.copy(fontSize = 22.sp),
                                 color = onGradientColor,
+                                modifier = Modifier.albumTitleMarquee(animateTitle),
                                 maxLines = 1,
+                                softWrap = false,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Spacer(

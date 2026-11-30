@@ -45,6 +45,8 @@
     <string name="setcat_filtering">筛选</string>
     <string name="setcat_min_song_duration">最短歌曲时长</string>
     <string name="setcat_min_tracks_per_album">每张专辑的最少歌曲数量</string>
+    <string name="setcat_group_local_albums_by_title">按标题归类本地专辑</string>
+    <string name="setcat_group_local_albums_by_title_subtitle">将专辑标题相同的本地曲目合并为一张专辑，即使专辑艺术家不同。这也可能合并标题相同但无关的专辑。</string>
     <string name="setcat_album_art_cache_limit">专辑封面缓存上限</string>
     <string name="setcat_album_art_cache_limit_desc">超过该缓存大小后，最旧的图片会被自动删除</string>
     <string name="setcat_sync_scanning">同步与扫描</string>
@@ -160,6 +162,20 @@
     <string name="setcat_persistent_shuffle_subtitle">即使关闭应用，也记住随机播放设置。</string>
     <string name="setcat_show_queue_history_title">显示队列历史</string>
     <string name="setcat_show_queue_history_subtitle">在队列中显示之前播放过的歌曲。</string>
+    <string name="setcat_smart_crossfade_title">智能交叉淡化</string>
+    <string name="setcat_smart_crossfade_subtitle">当歌曲的 BPM 标签兼容时，根据歌曲节奏调整交叉淡化时长</string>
+    <string name="setcat_audio_output_mode_title">音频输出模式</string>
+    <string name="setcat_audio_output_mode_description">选择解码后的 PCM 音频交给 Android 的方式。切换模式会短暂重启音频输出。</string>
+    <string name="setcat_audio_output_mode_system_default">系统默认</string>
+    <string name="setcat_audio_output_mode_system_default_description">兼容性最佳。</string>
+    <string name="setcat_audio_output_mode_direct">Direct 直通输出（实验性）</string>
+    <string name="setcat_audio_output_mode_direct_description">用于在多数设备上直接启用与音频相同的采样率，避免不必要的重采样。</string>
+    <string name="setcat_audio_output_mode_pcm_float">32 位浮点 PCM</string>
+    <string name="setcat_audio_output_mode_pcm_float_description">为高解析度 PCM 提供更大的处理余量。</string>
+    <string name="setcat_audio_output_mode_pcm_float_unsupported">当前设备无法初始化 PCM_FLOAT AudioTrack，因此不可用。</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb">USB 比特完美输出（实验性）</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb_description">将每首曲目按其原始采样率不加改动地发送到 USB DAC。需要手机和 DAC 均支持比特完美 USB 输出，否则使用常规路径。此时音量由 DAC 控制，开启均衡器会改变信号。</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb_unsupported">需要 Android 14 或更高版本以及 PCM_FLOAT 输出支持。</string>
 
     <!-- Behavior -->
     <string name="setcat_folders">文件夹</string>

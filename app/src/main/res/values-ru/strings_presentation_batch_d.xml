@@ -117,7 +117,6 @@
     <string name="presentation_batch_d_transition_curves_subtitle">Тонкая настройка затухания</string>
     <string name="presentation_batch_d_transition_fade_out">Затухание (Fade Out)</string>
     <string name="presentation_batch_d_transition_fade_in">Нарастание (Fade In)</string>
-
     <!-- ArtistDetailScreen -->
     <string name="presentation_batch_d_cd_play_title">Играть %1$s</string>
     <string name="presentation_batch_d_cd_collapse_title">Свернуть %1$s</string>
@@ -127,4 +126,6 @@
     <string name="presentation_batch_d_reset_to_default">Сброс</string>
     <string name="presentation_batch_d_cd_shuffle_play_artist">Перемешать песни исполнителя</string>
     <string name="presentation_batch_d_cd_artist">Исполнитель</string>
+    <string name="presentation_batch_d_view_section_layout">Макет</string>
+    <string name="presentation_batch_d_cd_open_album_title">Открыть альбом %1$s</string>
 </resources>

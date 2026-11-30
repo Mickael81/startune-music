@@ -379,7 +379,6 @@
     <string name="about_privacy_policy_title">Personvernerklæring</string>
     <string name="about_privacy_policy_desc">Les vår personvernerklæring</string>
     <string name="about_i_understand">Jeg forstår</string>
-
     <!-- Automated Comprehensive Translations -->
     <string name="tab_playlists">SPILLELISTER</string>
     <string name="tab_folders">MAPPER</string>
@@ -454,7 +453,6 @@
     <string name="toast_downloading_album_songs">Laster ned sanger fra albumet...</string>
     <string name="toast_tuned_out_added">Ignorert: Vil anbefale denne sangen mindre</string>
     <string name="toast_tuned_out_removed">Fjernet fra ignorert</string>
-
     <string name="toast_deleted_from_offline_cache">Slettet fra frakoblet buffer</string>
     <string name="toast_download_cancelled">Nedlasting avbrutt</string>
     <string name="toast_download_started">Nedlasting startet</string>
@@ -462,4 +460,11 @@
     <string name="setup_external_services_subtitle">PixelPlayerOSS fungerer offline som standard. Aktiver bare oppslagene du vil ha.</string>
     <string name="navigation_rail_expand">Vis navigasjon</string>
     <string name="navigation_rail_collapse">Skjul navigasjon</string>
+    <string name="about_support_title">Støtt PixelPlayerOSS</string>
+    <string name="dash_jellyfin_sync_favorites_title">Synkroniser favoritter</string>
+    <string name="dash_jellyfin_sync_favorites_subtitle">Toveis synkronisering av likte sanger med Jellyfin-favoritter</string>
+    <string name="dash_jellyfin_sync_favorites_synced">Favoritter synkronisert med Jellyfin</string>
+    <string name="dash_jellyfin_sync_favorites_failed">Kunne ikke synkronisere favoritter med Jellyfin</string>
+    <string name="home_recently_added_title">Nylig lagt til</string>
+    <string name="home_recently_added_play_cd">Spill av nylig tillagte sanger</string>
 </resources>

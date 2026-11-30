@@ -117,7 +117,6 @@
     <string name="presentation_batch_d_transition_curves_subtitle">Regola fine la pendenza audio</string>
     <string name="presentation_batch_d_transition_fade_out">Dissolvenza in uscita</string>
     <string name="presentation_batch_d_transition_fade_in">Dissolvenza in entrata</string>
-
     <!-- ArtistDetailScreen -->
     <string name="presentation_batch_d_cd_play_title">Riproduci %1$s</string>
     <string name="presentation_batch_d_cd_collapse_title">Comprimi %1$s</string>
@@ -127,4 +126,6 @@
     <string name="presentation_batch_d_reset_to_default">Reimposta a predefinito</string>
     <string name="presentation_batch_d_cd_shuffle_play_artist">Riproduzione casuale artista</string>
     <string name="presentation_batch_d_cd_artist">Artista</string>
+    <string name="presentation_batch_d_view_section_layout">Layout</string>
+    <string name="presentation_batch_d_cd_open_album_title">Apri album %1$s</string>
 </resources>

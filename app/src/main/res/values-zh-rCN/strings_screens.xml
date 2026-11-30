@@ -239,7 +239,6 @@
     <string name="toast_added_to_queue">已加入队列</string>
     <string name="toast_playing_next">下一首播放</string>
     <string name="error_share_song_format">无法分享歌曲：%1$s</string>
-
     <!-- Backfilled translations -->
     <string name="home_empty_placeholder_title">尚无数据显示</string>
     <string name="home_empty_placeholder_subtitle">当 Startune Music 找到歌曲或同步源时，您的混音将出现在此处。</string>
@@ -378,7 +377,6 @@
     <string name="about_privacy_policy_title">隐私政策</string>
     <string name="about_privacy_policy_desc">阅读我们的隐私承诺</string>
     <string name="about_i_understand">我已知晓</string>
-
     <!-- Automated Comprehensive Translations -->
     <string name="tab_playlists">播放列表</string>
     <string name="tab_folders">文件夹</string>
@@ -453,11 +451,22 @@
     <string name="toast_downloading_album_songs">正在下载专辑歌曲...</string>
     <string name="toast_tuned_out_added">已忽略：将减少推荐此歌曲</string>
     <string name="toast_tuned_out_removed">已从忽略列表中移除</string>
-
     <string name="toast_deleted_from_offline_cache">已从离线缓存中删除</string>
     <string name="toast_download_cancelled">下载已取消</string>
     <string name="toast_download_started">下载已开始</string>
     <string name="toast_removed_dislike">已取消不喜欢</string>
     <string name="navigation_rail_expand">展开导航栏</string>
     <string name="navigation_rail_collapse">收起导航栏</string>
+    <string name="cd_artist_format">艺术家：%1$s</string>
+    <string name="cd_play_artist">播放该艺术家</string>
+    <string name="cd_play_playlist">播放歌单</string>
+    <string name="cd_toggle_grid_list">切换网格/列表视图</string>
+    <string name="cd_genre_illustration">流派配图</string>
+    <string name="dash_last_synced_format">上次同步：%1$s</string>
+    <string name="dash_jellyfin_sync_favorites_title">同步收藏</string>
+    <string name="dash_jellyfin_sync_favorites_subtitle">将喜欢的歌曲与 Jellyfin 收藏双向同步</string>
+    <string name="dash_jellyfin_sync_favorites_synced">已与 Jellyfin 同步收藏</string>
+    <string name="dash_jellyfin_sync_favorites_failed">无法与 Jellyfin 同步收藏</string>
+    <string name="home_recently_added_title">最近添加</string>
+    <string name="home_recently_added_play_cd">播放最近添加的歌曲</string>
 </resources>

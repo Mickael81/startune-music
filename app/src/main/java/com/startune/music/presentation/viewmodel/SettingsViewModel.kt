@@ -112,6 +112,7 @@ data class SettingsUiState(
     val smartCrossfadeEnabled: Boolean = false,
     val audioOutputMode: AudioOutputMode = AudioOutputMode.SYSTEM_DEFAULT,
     val pcmFloatOutputSupported: Boolean = true,
+    val bitPerfectUsbOutputSupported: Boolean = false,
     val crossfadeDuration: Int = 2000,
     val playedThresholdPercent: Int = 50,
     val persistentShuffleEnabled: Boolean = false,
@@ -151,6 +152,7 @@ data class SettingsUiState(
     val collageAutoRotate: Boolean = false,
     val minSongDuration: Int = 10000,
     val minTracksPerAlbum: Int = 1,
+    val groupLocalAlbumsByTitle: Boolean = false,
     val minTracksPerArtist: Int = 1,
     val replayGainEnabled: Boolean = false,
     val replayGainUseAlbumGain: Boolean = false
@@ -262,6 +264,8 @@ class SettingsViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(SettingsUiState())
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
     private val pcmFloatOutputSupported = HiFiCapabilityChecker.isSupported()
+    private val bitPerfectUsbOutputSupported =
+        AudioOutputMode.isBitPerfectUsbAvailable(pcmFloatSupported = pcmFloatOutputSupported)
 
     private val fileExplorerStateHolder = FileExplorerStateHolder(userPreferencesRepository, viewModelScope, context)
 
@@ -355,6 +359,7 @@ class SettingsViewModel @Inject constructor(
         _uiState.update {
             it.copy(
                 pcmFloatOutputSupported = pcmFloatOutputSupported,
+                bitPerfectUsbOutputSupported = bitPerfectUsbOutputSupported,
                 appLanguageTag = AppLocaleManager.currentLanguageTag(context)
             )
         }
@@ -470,14 +475,7 @@ class SettingsViewModel @Inject constructor(
                     resumeOnHeadsetReconnect = values[1] as Boolean,
                     showQueueHistory = values[2] as Boolean,
                     isCrossfadeEnabled = values[3] as Boolean,
-                    audioOutputMode = if (
-                        requestedAudioOutputMode == AudioOutputMode.PCM_FLOAT &&
-                        !pcmFloatOutputSupported
-                    ) {
-                        AudioOutputMode.SYSTEM_DEFAULT
-                    } else {
-                        requestedAudioOutputMode
-                    },
+                    audioOutputMode = supportedOrDefault(requestedAudioOutputMode),
                     crossfadeDuration = values[5] as Int,
                     persistentShuffleEnabled = values[6] as Boolean,
                     folderBackGestureNavigation = values[7] as Boolean,
@@ -652,6 +650,12 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             userPreferencesRepository.minTracksPerAlbumFlow.collect { minTracks ->
                 _uiState.update { it.copy(minTracksPerAlbum = minTracks) }
+            }
+        }
+
+        viewModelScope.launch {
+            userPreferencesRepository.groupLocalAlbumsByTitleFlow.collect { enabled ->
+                _uiState.update { it.copy(groupLocalAlbumsByTitle = enabled) }
             }
         }
 
@@ -999,15 +1003,14 @@ class SettingsViewModel @Inject constructor(
 
     fun setAudioOutputMode(mode: AudioOutputMode) {
         viewModelScope.launch {
-            val supportedMode = if (
-                mode == AudioOutputMode.PCM_FLOAT && !pcmFloatOutputSupported
-            ) {
-                AudioOutputMode.SYSTEM_DEFAULT
-            } else {
-                mode
-            }
-            userPreferencesRepository.setAudioOutputMode(supportedMode)
+            userPreferencesRepository.setAudioOutputMode(supportedOrDefault(mode))
         }
+    }
+
+    private fun supportedOrDefault(mode: AudioOutputMode): AudioOutputMode = when {
+        mode == AudioOutputMode.PCM_FLOAT && !pcmFloatOutputSupported -> AudioOutputMode.SYSTEM_DEFAULT
+        mode == AudioOutputMode.BIT_PERFECT_USB && !bitPerfectUsbOutputSupported -> AudioOutputMode.SYSTEM_DEFAULT
+        else -> mode
     }
 
     fun setShowQueueHistory(show: Boolean) {
@@ -1281,6 +1284,13 @@ class SettingsViewModel @Inject constructor(
     fun setMinTracksPerAlbum(minTracks: Int) {
         viewModelScope.launch {
             userPreferencesRepository.setMinTracksPerAlbum(minTracks)
+        }
+    }
+
+    fun setGroupLocalAlbumsByTitle(enabled: Boolean) {
+        appScope.launch(Dispatchers.Main.immediate) {
+            userPreferencesRepository.setGroupLocalAlbumsByTitle(enabled)
+            syncManager.forceRefresh()
         }
     }
 

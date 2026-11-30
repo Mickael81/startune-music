@@ -35,17 +35,37 @@
     <string name="cd_open">Открыть</string>
     <string name="cd_select_all">Выбрать все</string>
     <string name="cd_clear_selection">Очистить выбор</string>
-
     <!-- Library category -->
     <string name="setcat_library_structure">Структура фонотеки</string>
     <string name="setcat_excluded_directories_title">Исключенные папки</string>
     <string name="setcat_excluded_directories_subtitle">Папки здесь будут пропущены при сканировании фонотеки.</string>
+    <string name="palette_force_regenerate_subtitle">Выберите трек, чтобы очистить сохранённые данные темы и заново создать все стили палитры из обложки альбома.</string>
+    <string name="palette_force_regenerate_title">Обновить палитру альбома</string>
+    <string name="palette_regenerating_progress">Пересоздание палитры…</string>
+    <string name="rebuild">Пересоздать</string>
+    <string name="search_no_songs_match">Нет треков, соответствующих запросу.</string>
+    <string name="search_songs_by_title_artist_album">Поиск по названию, исполнителю или альбому</string>
+    <string name="setcat_about_pixelplayer_subtitle">Версия приложения, авторы и др.</string>
+    <string name="setcat_album_art_cache_limit">Лимит кэша обложек</string>
+    <string name="setcat_album_art_palette_subtitle">Текущий: %1$s. Откройте предпросмотр и выберите стиль.</string>
+    <string name="setcat_album_art_palette_title">Стиль палитры обложки</string>
+    <string name="setcat_app_language_desc">Выберите язык интерфейса приложения.</string>
+    <string name="setcat_app_language_label">Язык приложения</string>
+    <string name="setcat_app_navigation_section">Навигация приложения</string>
+    <string name="setcat_app_theme_desc">Светлая, тёмная тема или настройки системы.</string>
+    <string name="setcat_theme_preset_label">Пресет темы</string>
+    <string name="setcat_theme_preset_desc">«По умолчанию» подстраивается под цвета обоев. AMOLED использует чисто чёрный фон и всегда остаётся тёмной.</string>
+    <string name="setcat_theme_preset_default">По умолчанию</string>
+    <string name="setcat_theme_preset_amoled">AMOLED</string>
+    <string name="setcat_app_theme_label">Тема приложения</string>
+    <string name="setcat_application">Приложение</string>
+    <string name="setcat_artists_subtitle">Параметры обработки и организации нескольких исполнителей.</string>
+    <string name="setcat_group_local_albums_by_title">Группировать локальные альбомы по названию</string>
+    <string name="setcat_group_local_albums_by_title_subtitle">Объединяет локальные треки с одинаковым названием альбома, даже если исполнители альбома различаются. Это может объединить и разные альбомы с одинаковым названием.</string>
     <string name="setcat_artists_title">Исполнители</string>
-    <string name="setcat_artists_subtitle">Параметры парсинга и организации нескольких исполнителей.</string>
     <string name="setcat_filtering">Фильтрация</string>
     <string name="setcat_min_song_duration">Минимальная длительность песни</string>
     <string name="setcat_min_tracks_per_album">Минимум треков в альбоме</string>
-    <string name="setcat_album_art_cache_limit">Лимит кэша обложек альбомов</string>
     <string name="setcat_album_art_cache_limit_desc">Макс. размер кэша, прежде чем старые изображения будут удалены</string>
     <string name="setcat_sync_scanning">Синхронизация и сканирование</string>
     <string name="setcat_sync_full_rescan_label">Выполняется полное сканирование</string>
@@ -76,22 +96,34 @@
     <string name="setcat_language_indonesian">Индонезийский</string>
     <string name="setcat_language_italian">Итальянский</string>
 	
-    <string name="setcat_app_theme_label">Тема приложения</string>
-    <string name="setcat_app_theme_desc">Переключение между светлой, темной или системной темой.</string>
     <string name="setcat_theme_light">Светлая тема</string>
     <string name="setcat_theme_dark">Темная тема</string>
     <string name="setcat_theme_follow_system">Как в системе</string>
     <string name="setcat_smooth_corners_title">Сглаженные углы</string>
     <string name="setcat_smooth_corners_subtitle">Плавное скругление углов. Может влиять на скорость на слабых устройствах.</string>
     <string name="setcat_now_playing">Сейчас играет</string>
-    <string name="setcat_player_theme_label">Тема плеера</string>
-    <string name="setcat_player_theme_desc">Выберите внешний вид плавающего плеера.</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb">Bit-perfect USB (экспериментальный)</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb_description">Передаёт каждый трек на USB-ЦАП без изменений, с его собственной частотой дискретизации. Телефон и ЦАП должны поддерживать bit-perfect вывод по USB, иначе используется обычный путь. Громкость в этом режиме регулирует ЦАП, а включённый эквалайзер изменяет сигнал.</string>
+    <string name="setcat_audio_output_mode_bit_perfect_usb_unsupported">Требуется Android 14 или новее и поддержка вывода PCM_FLOAT.</string>
+    <string name="setcat_audio_output_mode_description">Выберите способ передачи декодированного PCM-звука в Android. Смена режима ненадолго перезапускает аудиовыход.</string>
+    <string name="setcat_audio_output_mode_direct">Прямой вывод (экспериментальный)</string>
+    <string name="setcat_audio_output_mode_direct_description">На большинстве устройств пытается использовать частоту дискретизации исходного аудио, чтобы избежать ненужной передискретизации.</string>
+    <string name="setcat_audio_output_mode_pcm_float">32-битный PCM с плавающей точкой</string>
+    <string name="setcat_audio_output_mode_pcm_float_description">Больше запаса для обработки PCM высокого разрешения. Android всё равно может выполнить передискретизацию; это не гарантирует побитовый вывод.</string>
+    <string name="setcat_audio_output_mode_pcm_float_unsupported">Недоступно, поскольку устройство не смогло инициализировать PCM_FLOAT AudioTrack.</string>
+    <string name="setcat_audio_output_mode_system_default">Системный по умолчанию</string>
+    <string name="setcat_audio_output_mode_system_default_description">Наилучшая совместимость. Android может микшировать или передискретизировать звук.</string>
+    <string name="setcat_audio_output_mode_title">Режим вывода звука</string>
+    <string name="setcat_online_services">Дополнительные онлайн-сервисы</string>
+    <string name="setcat_persistent_shuffle_subtitle">Запоминать режим перемешивания даже после закрытия приложения.</string>
+    <string name="setcat_persistent_shuffle_title">Сохранять перемешивание</string>
+    <string name="setcat_player_gestures">Жесты плеера</string>
     <string name="setcat_player_theme_album_art">Обложка альбома</string>
-    <string name="setcat_player_theme_dynamic">Системная динамическая</string>
+    <string name="setcat_player_theme_desc">Выберите оформление плавающего плеера.</string>
+    <string name="setcat_player_theme_dynamic">Динамическая система</string>
+    <string name="setcat_player_theme_label">Тема плеера</string>
     <string name="setcat_show_player_file_info_title">Инфо о файле в плеере</string>
     <string name="setcat_show_player_file_info_subtitle">Показывать кодек, битрейт и частоту дискретизации в области прогресса.</string>
-    <string name="setcat_album_art_palette_title">Стиль палитры обложки</string>
-    <string name="setcat_album_art_palette_subtitle">Текущий: %1$s. Откройте предпросмотр для выбора.</string>
     <string name="setcat_carousel_style_label">Стиль карусели</string>
     <string name="setcat_carousel_style_desc">Выберите внешний вид карусели альбомов.</string>
     <string name="setcat_carousel_no_peek">Без предпросмотра краев</string>
@@ -121,7 +153,6 @@
     <string name="setcat_lyrics_delay_4s">4с</string>
     <string name="setcat_lyrics_delay_5s">5с</string>
     <string name="setcat_lyrics_delay_6s">6с</string>
-    <string name="setcat_app_navigation_section">Навигация в приложении</string>
     <string name="setcat_default_tab_label">Вкладка по умолчанию</string>
     <string name="setcat_default_tab_desc">Выберите вкладку, открываемую при запуске.</string>
     <string name="tab_home">Главная</string>
@@ -157,8 +188,6 @@
     <string name="setcat_hifi_mode_title">Режим Hi-Fi</string>
     <string name="setcat_hifi_mode_subtitle_supported">Вывод 32-битного аудио (Float). Отключите, если звук заикается.</string>
     <string name="setcat_hifi_mode_subtitle_unsupported">Не поддерживается на этом устройстве (PCM_FLOAT недоступен).</string>
-    <string name="setcat_persistent_shuffle_title">Постоянное перемешивание</string>
-    <string name="setcat_persistent_shuffle_subtitle">Запоминать режим перемешивания после закрытия приложения.</string>
     <string name="setcat_show_queue_history_title">История очереди</string>
     <string name="setcat_show_queue_history_subtitle">Показывать ранее проигранные песни в очереди.</string>
 
@@ -166,7 +195,6 @@
     <string name="setcat_folders">Папки</string>
     <string name="setcat_folder_back_gesture_title">Назад в папках</string>
     <string name="setcat_folder_back_gesture_subtitle">Во вкладке «Папки» жест «Назад» перемещает по истории папок перед выходом из библиотеки.</string>
-    <string name="setcat_player_gestures">Жесты плеера</string>
     <string name="setcat_tap_bg_closes_title">Закрывать плеер нажатием на фон</string>
     <string name="setcat_tap_bg_closes_subtitle">Нажатие на размытый фон закроет панель плеера.</string>
     <string name="setcat_haptics">Тактильный отклик</string>
@@ -221,7 +249,6 @@
     <string name="setcat_diagnostics">Диагностика</string>
     <string name="setcat_trigger_crash_title">Вызвать тестовый сбой</string>
     <string name="setcat_trigger_crash_subtitle">Симуляция сбоя для проверки системы отчетов.</string>
-    <string name="setcat_application">Приложение</string>
     <string name="setcat_about_startuneer_title">О Startune Music</string>
     <string name="setcat_about_startuneer_subtitle">Версия приложения, авторы и др.</string>
 
@@ -256,7 +283,6 @@
     <string name="confirm">Подтвердить</string>
     <string name="dialog_rebuild_database_title">Пересобрать базу данных?</string>
     <string name="dialog_rebuild_database_message">Это полностью пересоберёт вашу фонотеку с нуля. Все импортированные тексты, избранное и метаданные будут потеряны. Это действие нельзя отменить.</string>
-    <string name="rebuild">Пересобрать</string>
     <string name="sync_indicator_rebuilding">Пересборка базы данных</string>
     <string name="toast_rebuilding_database">Пересборка базы данных…</string>
     <string name="dialog_regenerate_stats_title">Обновить статистику?</string>
@@ -286,11 +312,6 @@
     <string name="import_recent_backups">Недавние бэкапы</string>
     <string name="import_no_recent_title">Нет недавних бэкапов</string>
     <string name="import_no_recent_subtitle">Ранее импортированные бэкапы появятся здесь.</string>
-    <string name="palette_force_regenerate_title">Обновить палитру альбома</string>
-    <string name="palette_force_regenerate_subtitle">Выберите песню, чтобы очистить кэш темы и пересоздать палитру из обложки.</string>
-    <string name="search_songs_by_title_artist_album">Поиск по названию, артисту или альбому</string>
-    <string name="palette_regenerating_progress">Обновление палитры…</string>
-    <string name="search_no_songs_match">Ничего не найдено.</string>
     <string name="cd_remove_from_history">Удалить из истории</string>
     <string name="cd_clear_search">Очистить поиск</string>
     <string name="backup_history_modules_line">Модулей: %1$d · v%2$s · схема v%3$d</string>
@@ -340,7 +361,6 @@
     <string name="setcat_app_color_palette_label">Предустановленные темы</string>
     <string name="setcat_app_color_palette_desc">Выбор пользовательской предустановки цветовой палитры</string>
     <string name="setcat_theme_preset_title">Предустановленные темы</string>
-    <string name="setcat_theme_preset_desc">Выбор пользовательской предустановки цветовой палитры</string>
     <string name="setcat_color_palette_dynamic">По умолчанию (динамический)</string>
     <string name="setcat_color_palette_dynamic_desc">Системные цвета обоев</string>
     <string name="setcat_color_palette_sage">Шалфей Зеленый</string>

@@ -117,7 +117,6 @@
     <string name="presentation_batch_d_transition_curves_subtitle">Audiokurve feinjustieren</string>
     <string name="presentation_batch_d_transition_fade_out">Fade Out</string>
     <string name="presentation_batch_d_transition_fade_in">Fade In</string>
-
     <!-- ArtistDetailScreen -->
     <string name="presentation_batch_d_cd_play_title">%1$s abspielen</string>
     <string name="presentation_batch_d_cd_collapse_title">%1$s einklappen</string>
@@ -127,4 +126,6 @@
     <string name="presentation_batch_d_reset_to_default">Auf Standard zurücksetzen</string>
     <string name="presentation_batch_d_cd_shuffle_play_artist">Künstler mischen</string>
     <string name="presentation_batch_d_cd_artist">Künstler</string>
+    <string name="presentation_batch_d_view_section_layout">Layout</string>
+    <string name="presentation_batch_d_cd_open_album_title">Album %1$s öffnen</string>
 </resources>

@@ -117,6 +117,8 @@ import com.startune.music.presentation.viewmodel.SettingsViewModel
 import com.startune.music.presentation.viewmodel.StreamingProviderLoginViewModel
 import com.startune.music.presentation.viewmodel.StatsViewModel
 import com.startune.music.ui.theme.ExpTitleTypography
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.window.core.layout.WindowSizeClass
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -262,6 +264,9 @@ fun HomeScreen(
 
     var songForOptions by remember { mutableStateOf<HomeSongOptions?>(null) }
 
+    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
+    val useNavigationRail =
+        windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val yourMixSubtitle = stringResource(R.string.home_your_mix_subtitle)
     val recentlyPlayedQueueName = stringResource(R.string.presentation_batch_b_queue_recently_played)
 
@@ -345,6 +350,7 @@ fun HomeScreen(
         isHomeResumed,
         yourMixSongs.isNotEmpty(),
         dailyMixSongs.isNotEmpty(),
+        homeMixPreviewSongs.isNotEmpty(),
         recentlyPlayedSongs.size,
         homeStatsOverviewState,
         recapHomeCard,
@@ -476,6 +482,72 @@ fun HomeScreen(
                                 )
                             }
                         }
+                    } else if (useNavigationRail) {
+                        item(
+                            key = "your_mix_hero_wide",
+                            contentType = "your_mix_hero_wide"
+                        ) {
+                            val basePattern = settingsUiState.collagePattern
+                            val isAutoRotate = settingsUiState.collageAutoRotate
+                            val patterns = remember { CollagePattern.entries }
+
+                            val activePattern = if (isAutoRotate) {
+                                var rotationIndex by rememberSaveable { mutableIntStateOf(-1) }
+                                LaunchedEffect(Unit) { rotationIndex++ }
+                                remember(rotationIndex) {
+                                    patterns[rotationIndex.coerceAtLeast(0) % patterns.size]
+                                }
+                            } else {
+                                basePattern
+                            }
+
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(modifier = Modifier.weight(0.46f)) {
+                                    YourMixHeader(
+                                        song = yourMixSubtitle,
+                                        isShuffleEnabled = isShuffleEnabled,
+                                        onOpenDetails = {
+                                            navController.navigateSafely(Screen.MixDetail.createRoute(MixIds.FOR_YOU))
+                                        },
+                                        onPlayShuffled = {
+                                            if (usesFallbackHomeMix) {
+                                                playerViewModel.shuffleAllSongs(queueName = "For You Mix")
+                                            } else {
+                                                playerViewModel.playSongsShuffled(
+                                                    songsToPlay = yourMixSongs,
+                                                    queueName = "For You Mix",
+                                                    startAtZero = true,
+                                                )
+                                            }
+                                        }
+                                    )
+                                }
+                                Box(modifier = Modifier.weight(0.54f)) {
+                                    AlbumArtCollage(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        songs = yourMixSongs,
+                                        padding = 12.dp,
+                                        height = 290.dp,
+                                        pattern = activePattern,
+                                        onSongLongClick = { song ->
+                                            songForOptions = HomeSongOptions(song, yourMixSongs, "For You Mix")
+                                        },
+                                        onSongClick = { song ->
+                                            if (usesFallbackHomeMix) {
+                                                playerViewModel.showAndPlaySongFromLibrary(song, queueName = "For You Mix")
+                                            } else {
+                                                playerViewModel.showAndPlaySong(song, yourMixSongs, "For You Mix")
+                                            }
+                                        }
+                                    )
+                                }
+                            }
+                        }
                     } else {
                         item(
                             key = "your_mix_header",
@@ -500,9 +572,6 @@ fun HomeScreen(
                                 }
                             )
                         }
-                    }
-
-                    if (yourMixSongs.isNotEmpty()) {
                         item(
                             key = "album_art_collage",
                             contentType = "album_art_collage"

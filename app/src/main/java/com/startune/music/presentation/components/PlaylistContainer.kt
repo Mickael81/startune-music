@@ -2,6 +2,7 @@
 
 import com.startune.music.presentation.utils.seamlessSelectionScale
 import com.startune.music.presentation.utils.getSegmentedItemShape
+import com.startune.music.presentation.utils.SegmentedItemShapeDefaults
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.foundation.lazy.itemsIndexed
 import com.startune.music.presentation.navigation.navigateSafely
@@ -40,6 +41,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -85,6 +89,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.font.FontWeight
@@ -124,7 +130,6 @@ fun PlaylistContainer(
     navController: NavController?,
     playerViewModel: PlayerViewModel,
     isAddingToPlaylist: Boolean = false,
-    selectedPlaylists: SnapshotStateMap<String, Boolean>? = null,
     filteredPlaylists: ImmutableList<Playlist> = playlistUiState.playlists,
     currentSortOption: SortOption? = null,
     isSelectionMode: Boolean = false,
@@ -231,11 +236,11 @@ fun PlaylistContainer(
 fun PlaylistItems(
     bottomBarHeight: Dp,
     navController: NavController?,
-    currentSong: Song? = null,
     playerViewModel: PlayerViewModel,
     isAddingToPlaylist: Boolean = false,
     filteredPlaylists: ImmutableList<Playlist>,
     currentSortOption: SortOption? = null,
+    currentSong: Song? = null,
     isListView: Boolean = true,
     selectedPlaylists: SnapshotStateMap<String, Boolean>? = null,
     isSelectionMode: Boolean = false,
@@ -313,8 +318,8 @@ fun PlaylistItems(
                         }
                     }
                 }
-                val selectionIndex = remember(playlist.id, selectedPlaylistIds) {
-                    if (selectedPlaylistIds.contains(playlist.id)) {
+                val selectionIndex = remember(playlist.id, isSelectionMode, selectedPlaylistIds) {
+                    if (isSelectionMode && playlist.id in selectedPlaylistIds) {
                         selectedPlaylistIds.toList().indexOf(playlist.id)
                     } else {
                         -1
@@ -323,12 +328,18 @@ fun PlaylistItems(
                 PlaylistItem(
                     playlist = playlist,
                     playerViewModel = playerViewModel,
-                    onClick = { rememberedOnClick() },
+                    onClick = {
+                        if (isAddingToPlaylist || isSelectionMode) {
+                            onPlaylistSelectionToggle(playlist)
+                        } else {
+                            navController?.navigateSafely(Screen.PlaylistDetail.createRoute(playlist.id))
+                        }
+                    },
                     isAddingToPlaylist = isAddingToPlaylist,
-                    selectedPlaylists = selectedPlaylists,
                     isSelectionMode = isSelectionMode,
                     isSelected = selectedPlaylistIds.contains(playlist.id),
                     selectionIndex = selectionIndex,
+                    customShape = getSegmentedItemShape(index, filteredPlaylists.size),
                     onLongPress = { onPlaylistLongPress(playlist) },
                     onPlaylistSelectionToggle = { onPlaylistSelectionToggle(playlist) },
                     onMoreOptionsClick = onPlaylistMoreOptionsClick?.let { callback -> { callback(playlist) } }
@@ -397,6 +408,7 @@ fun PlaylistItems(
                         playlist = playlist,
                         playerViewModel = playerViewModel,
                         onClick = { rememberedOnClick() },
+                        isAddingToPlaylist = isAddingToPlaylist,
                         isSelectionMode = isSelectionMode,
                         isSelected = selectedPlaylistIds.contains(playlist.id),
                         selectionIndex = selectionIndex,
@@ -542,7 +554,7 @@ fun PlaylistItem(
                 )
             }
 
-            if (isSelected && isSelectionMode) {
+            if (isSelected && (isAddingToPlaylist || isSelectionMode)) {
                 Spacer(modifier = Modifier.width(10.dp))
                 Box(
                     modifier = Modifier
@@ -563,7 +575,8 @@ fun PlaylistItem(
                     } else {
                         Icon(
                             imageVector = Icons.Rounded.CheckCircle,
-                            contentDescription = stringResource(R.string.presentation_batch_g_cd_selected),
+                            contentDescription = if (isAddingToPlaylist) null
+                            else stringResource(R.string.presentation_batch_g_cd_selected),
                             tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(16.dp)
                         )
@@ -588,6 +601,7 @@ fun PlaylistGridItem(
     playlist: Playlist,
     playerViewModel: PlayerViewModel,
     onClick: () -> Unit,
+    isAddingToPlaylist: Boolean,
     isSelectionMode: Boolean = false,
     isSelected: Boolean = false,
     selectionIndex: Int = -1,
@@ -608,7 +622,7 @@ fun PlaylistGridItem(
     }.collectAsStateWithLifecycle(initialValue = playlistSongsInitialValue)
 
     val selectionScale by animateFloatAsState(
-        targetValue = if (isSelected) 0.98f else 1f,
+        targetValue = if (isSelected && !isAddingToPlaylist) 0.98f else 1f,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessLow
@@ -617,7 +631,7 @@ fun PlaylistGridItem(
     )
 
     val selectionBorderWidth by animateDpAsState(
-        targetValue = if (isSelected) 2.5.dp else 0.dp,
+        targetValue = if (isSelected && !isAddingToPlaylist) 2.5.dp else 0.dp,
         animationSpec = tween(durationMillis = 250),
         label = "playlistGridSelectionBorderAnimation"
     )
@@ -629,10 +643,12 @@ fun PlaylistGridItem(
     )
 
     val selectionBorderColor by animateColorAsState(
-        targetValue = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0f),
+        targetValue = if (isSelected && !isAddingToPlaylist) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0f),
         animationSpec = tween(durationMillis = 250),
         label = "playlistGridBorderColorAnimation"
     )
+
+    val cardShape = SegmentedItemShapeDefaults.LibraryContainerShape
 
     Card(
         modifier = Modifier
@@ -649,16 +665,12 @@ fun PlaylistGridItem(
                     Modifier
                 }
             )
-            .combinedClickable(
-                onClick = {
-                    if (isSelectionMode) {
-                        onPlaylistSelectionToggle()
-                    } else {
-                        onClick()
-                    }
-                },
-                onLongClick = {
-                    onLongPress()
+            .clip(cardShape)
+            .then(
+                if (isAddingToPlaylist) {
+                    Modifier.toggleable(isSelected, role = Role.Checkbox, onValueChange = { onClick() })
+                } else {
+                    Modifier.combinedClickable(onClick = onClick, onLongClick = onLongPress)
                 }
             ),
         shape = RoundedCornerShape(20.dp),
@@ -780,7 +792,10 @@ fun PlaylistGridItem(
                 }
             }
 
-            if (onMoreOptionsClick != null && !isSelectionMode) {
+            if (isAddingToPlaylist) {
+                Spacer(modifier = Modifier.width(8.dp))
+                Checkbox(checked = isSelected, onCheckedChange = null)
+            } else if (onMoreOptionsClick != null && !isSelectionMode) {
                 ItemMoreOptionsButton(
                     title = playlist.name,
                     onClick = { onMoreOptionsClick?.invoke() },

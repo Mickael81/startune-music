@@ -42,6 +42,8 @@ import com.startune.music.data.model.TransitionSettings
 import com.startune.music.data.offline.CloudOfflineRepository
 import com.startune.music.utils.MediaItemBuilder
 import com.startune.music.utils.envelope
+import com.startune.music.data.equalizer.EqualizerAudioSink
+import com.startune.music.data.equalizer.EqualizerManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -53,6 +55,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import com.startune.music.data.preferences.UserPreferencesRepository
 import kotlinx.coroutines.runBlocking
@@ -158,16 +162,42 @@ internal fun shouldDisableAudioOffloadByDefaultForDevice(
     return sdkInt >= 35 && (isReportedLxxFamily || isMtkLavaVariant)
 }
 
+/**
+ * Offload is skipped at startup once it has stalled on this exact OS build. Keyed on the
+ * build fingerprint so a system update (which may fix the vendor HAL) re-tests offload
+ * instead of leaving the battery saving off forever.
+ */
+internal fun isAudioOffloadMarkedBroken(
+    storedBuildFingerprint: String?,
+    currentBuildFingerprint: String
+): Boolean = !storedBuildFingerprint.isNullOrBlank() && storedBuildFingerprint == currentBuildFingerprint
+
+/**
+ * Offloaded audio reaches the DSP still encoded, so any enabled audio effect needs the PCM path.
+ * Offload is also disabled while routing to Bluetooth A2DP / BLE Audio because hardware offload
+ * reconfiguration across track transitions crashes the Bluetooth audio HAL on several devices.
+ */
 internal fun shouldEnableAudioOffloadForMode(
     audioOffloadAvailableForSession: Boolean,
     audioOutputMode: AudioOutputMode,
-    audioVisualizerEnabled: Boolean = false
+    audioEffectsEnabled: Boolean,
+    bluetoothAudioOutputActive: Boolean = false
 ): Boolean {
-    // The framework Visualizer taps the session through the mixer, which an offloaded
-    // stream bypasses, so it only ever sees flat zero data while offload is on.
     return audioOffloadAvailableForSession &&
         audioOutputMode == AudioOutputMode.SYSTEM_DEFAULT &&
-        !audioVisualizerEnabled
+        !audioEffectsEnabled &&
+        !bluetoothAudioOutputActive
+}
+
+internal fun isBluetoothAudioDeviceType(deviceType: Int): Boolean {
+    return deviceType == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
+        deviceType == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
+        (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && (
+            deviceType == android.media.AudioDeviceInfo.TYPE_BLE_HEADSET ||
+                deviceType == android.media.AudioDeviceInfo.TYPE_BLE_SPEAKER
+            )) ||
+        (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            deviceType == android.media.AudioDeviceInfo.TYPE_BLE_BROADCAST)
 }
 
 internal fun shouldTriggerAudioOffloadStallFallback(
@@ -234,10 +264,13 @@ class DualPlayerEngine @Inject constructor(
     private val navidromeStreamProxy: com.startune.music.data.navidrome.NavidromeStreamProxy,
     private val cloudOfflineRepository: CloudOfflineRepository,
     private val userPreferencesRepository: UserPreferencesRepository,
-    private val streamPlaybackCache: StreamPlaybackCache
+    private val streamPlaybackCache: StreamPlaybackCache,
+    private val equalizerManager: EqualizerManager
 ) {
     private companion object {
         private const val AUDIO_OFFLOAD_STALL_FALLBACK_MS = 1_500L
+        private const val OFFLOAD_HEALTH_PREFS = "audio_offload_health"
+        private const val KEY_OFFLOAD_STALLED_BUILD = "offload_stalled_build_fingerprint"
         private const val POST_TRANSITION_OFFLOAD_GUARD_MS = 2_000L
         private const val MAX_AUXILIARY_TIMELINE_ITEMS = QueueWindowPolicy.MAX_AUXILIARY_TIMELINE_ITEMS
         private const val SHORT_FOCUS_LOSS_GRACE_MS = 2_000L
@@ -256,15 +289,24 @@ class DualPlayerEngine @Inject constructor(
     private var scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
     var audioOutputMode: AudioOutputMode = AudioOutputMode.SYSTEM_DEFAULT
         private set
+    private val offloadHealthPrefs by lazy {
+        context.getSharedPreferences(OFFLOAD_HEALTH_PREFS, Context.MODE_PRIVATE)
+    }
+    @Volatile
     private var audioOffloadEnabled = !shouldDisableAudioOffloadByDefault()
     private var audioVisualizerEnabled = false
+    @Volatile
+    private var bluetoothAudioOutputActive = false
+    private var bluetoothOffloadDeviceCallback: android.media.AudioDeviceCallback? = null
+    private var bluetoothRouteCheckJob: Job? = null
     private val audioOffloadEnabledForCurrentMode: Boolean
         get() = shouldEnableAudioOffloadForMode(
             audioOffloadEnabled,
             audioOutputMode,
-            audioVisualizerEnabled
+            audioVisualizerEnabled || equalizerManager.settings.value.anyEnabled,
+            bluetoothAudioOutputActive
         )
-
+    private var audioEffectsOffloadJob: Job? = null
     private val transitionRunTracker = TransitionRunTracker()
     private var transitionJob: Job? = null
     private var bufferingFallbackJob: Job? = null
@@ -910,6 +952,28 @@ class DualPlayerEngine @Inject constructor(
 
         addMasterPlayerListeners(playerA)
 
+        audioEffectsOffloadJob?.cancel()
+        audioEffectsOffloadJob = scope.launch {
+            // Load persisted offload-broken marker off the main thread so construction never stalls.
+            val knownBroken = withContext(Dispatchers.IO) { isAudioOffloadKnownBrokenOnThisBuild() }
+            if (knownBroken && audioOffloadEnabled) {
+                audioOffloadEnabled = false
+                cancelAudioOffloadFallback()
+                applyAudioOffloadPreferences(playerA)
+                playerB?.let(::applyAudioOffloadPreferences)
+            }
+            // Switching an effect on moves the live players off offload (a short renderer reset).
+            equalizerManager.settings
+                .map { it.anyEnabled }
+                .distinctUntilChanged()
+                .collect {
+                    if (!audioOffloadEnabledForCurrentMode) cancelAudioOffloadFallback()
+                    applyAudioOffloadPreferences(playerA)
+                    playerB?.let(::applyAudioOffloadPreferences)
+                }
+        }
+        registerBluetoothOffloadMonitor()
+
         _activeAudioSessionId.value = playerA.audioSessionId
         isReleased = false
         queueSnapshot = emptyList()
@@ -1051,6 +1115,20 @@ class DualPlayerEngine @Inject constructor(
             hardware = Build.HARDWARE,
             sdkInt = Build.VERSION.SDK_INT
         )
+    }
+
+    private fun isAudioOffloadKnownBrokenOnThisBuild(): Boolean =
+        isAudioOffloadMarkedBroken(
+            storedBuildFingerprint = runCatching {
+                offloadHealthPrefs.getString(KEY_OFFLOAD_STALLED_BUILD, null)
+            }.getOrNull(),
+            currentBuildFingerprint = Build.FINGERPRINT
+        )
+
+    private fun rememberAudioOffloadBrokenOnThisBuild() {
+        runCatching {
+            offloadHealthPrefs.edit().putString(KEY_OFFLOAD_STALLED_BUILD, Build.FINGERPRINT).apply()
+        }
     }
 
     private fun disableAudioOffloadForSession(reason: String) {
@@ -1266,8 +1344,8 @@ class DualPlayerEngine @Inject constructor(
                     // sink. The tee only taps the stream; the audio still
                     // reaches the output untouched. The tee sits last so it
                     // sees the final downmixed PCM.
-                    return DefaultAudioSink.Builder(context)
-                        .setEnableFloatOutput(audioOutputMode.usesFloatOutput)
+                    val teeSink = DefaultAudioSink.Builder(context)
+                        .setEnableFloatOutput(outputMode.usesFloatOutput)
                         .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
                         .setAudioProcessorChain(
                             DefaultAudioSink.DefaultAudioProcessorChain(
@@ -1277,29 +1355,44 @@ class DualPlayerEngine @Inject constructor(
                             )
                         )
                         .build()
+                    return EqualizerAudioSink(teeSink, equalizerManager.settings)
                 }
-                if (audioOutputMode.usesUnmodifiedMedia3AudioSink) {
+                val sink = if (outputMode.usesUnmodifiedMedia3AudioSink) {
                     // Android's audio policy may
                     // grant a DIRECT thread for a compatible device/format, or safely fall back
                     // to the mixed path. This deliberately does not promise exclusive output.
-                    return requireNotNull(
+                    requireNotNull(
                         super.buildAudioSink(
                             context,
                             false,
                             enableAudioOutputPlaybackParams
                         )
                     ) { "Media3 did not create its default AudioSink" }
-                }
-                return DefaultAudioSink.Builder(context)
-                    .setEnableFloatOutput(audioOutputMode.usesFloatOutput)
-                    .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
-                    .setAudioProcessorChain(
-                        DefaultAudioSink.DefaultAudioProcessorChain(
-                            HiResSampleRateCapAudioProcessor(),
-                            SurroundDownmixProcessor()
+                } else if (
+                    outputMode == AudioOutputMode.BIT_PERFECT_USB &&
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+                ) {
+                    // Stock processor chain: float hi-res input bypasses it, and nothing in it
+                    // changes samples at normal speed.
+                    DefaultAudioSink.Builder(context)
+                        .setEnableFloatOutput(true)
+                        .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
+                        .setAudioOutputProvider(BitPerfectUsbAudioOutputProvider(context))
+                        .build()
+                } else {
+                    DefaultAudioSink.Builder(context)
+                        .setEnableFloatOutput(outputMode.usesFloatOutput)
+                        .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
+                        .setAudioProcessorChain(
+                            DefaultAudioSink.DefaultAudioProcessorChain(
+                                HiResSampleRateCapAudioProcessor(),
+                                SurroundDownmixProcessor()
+                            )
                         )
-                    )
-                    .build()
+                        .build()
+                }
+                // Effects pass PCM through untouched while off, so DIRECT stays unmodified then.
+                return EqualizerAudioSink(sink, equalizerManager.settings)
             }
 
             override fun buildVideoRenderers(
@@ -1405,23 +1498,7 @@ class DualPlayerEngine @Inject constructor(
                 sharedAudioSessionIdOrNull()?.let { setAudioSessionId(it) }
             }
             setAudioAttributes(audioAttributes, false)
-            // Gapless support is required, not optional: on a HAL that only advertises plain
-            // offload, the data written ahead for the next item is dropped at the automatic
-            // transition and the track starts seconds in. Devices without gapless offload fall
-            // back to the regular PCM path instead.
-            val offloadPreferences = TrackSelectionParameters.AudioOffloadPreferences.Builder()
-                .setAudioOffloadMode(
-                    if (audioOffloadEnabledForCurrentMode) {
-                        TrackSelectionParameters.AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_ENABLED
-                    } else {
-                        TrackSelectionParameters.AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_DISABLED
-                    }
-                )
-                .setIsGaplessSupportRequired(true)
-                .build()
-            trackSelectionParameters = trackSelectionParameters.buildUpon()
-                .setAudioOffloadPreferences(offloadPreferences)
-                .build()
+            applyAudioOffloadPreferences(this)
             setHandleAudioBecomingNoisy(true)
             setWakeMode(C.WAKE_MODE_LOCAL)
             // Rebuilt players (offload fallback, output-mode change, crossfade auxiliary)
@@ -1429,6 +1506,26 @@ class DualPlayerEngine @Inject constructor(
             setPreferredAudioDevice(preferredAudioDevice)
             playWhenReady = false
         }
+    }
+
+    private fun applyAudioOffloadPreferences(player: ExoPlayer) {
+        // Gapless support is required, not optional: on a HAL that only advertises plain
+        // offload, the data written ahead for the next item is dropped at the automatic
+        // transition and the track starts seconds in. Devices without gapless offload fall
+        // back to the regular PCM path instead.
+        val offloadPreferences = TrackSelectionParameters.AudioOffloadPreferences.Builder()
+            .setAudioOffloadMode(
+                if (audioOffloadEnabledForCurrentMode) {
+                    TrackSelectionParameters.AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_ENABLED
+                } else {
+                    TrackSelectionParameters.AudioOffloadPreferences.AUDIO_OFFLOAD_MODE_DISABLED
+                }
+            )
+            .setIsGaplessSupportRequired(true)
+            .build()
+        player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+            .setAudioOffloadPreferences(offloadPreferences)
+            .build()
     }
 
     private fun resolveReadyCloudProxyUri(uri: Uri): Uri? {
@@ -1461,6 +1558,59 @@ class DualPlayerEngine @Inject constructor(
         preferredAudioDevice = device
         if (::playerA.isInitialized) playerA.setPreferredAudioDevice(device)
         playerB?.setPreferredAudioDevice(device)
+        refreshBluetoothAudioOutputState()
+    }
+
+    private fun registerBluetoothOffloadMonitor() {
+        unregisterBluetoothOffloadMonitor()
+        val callback = object : android.media.AudioDeviceCallback() {
+            override fun onAudioDevicesAdded(addedDevices: Array<out android.media.AudioDeviceInfo>?) {
+                refreshBluetoothAudioOutputState()
+            }
+
+            override fun onAudioDevicesRemoved(removedDevices: Array<out android.media.AudioDeviceInfo>?) {
+                refreshBluetoothAudioOutputState()
+            }
+        }
+        bluetoothOffloadDeviceCallback = callback
+        runCatching { audioManager.registerAudioDeviceCallback(callback, null) }
+        refreshBluetoothAudioOutputState()
+    }
+
+    private fun unregisterBluetoothOffloadMonitor() {
+        bluetoothRouteCheckJob?.cancel()
+        bluetoothRouteCheckJob = null
+        bluetoothOffloadDeviceCallback?.let { callback ->
+            runCatching { audioManager.unregisterAudioDeviceCallback(callback) }
+        }
+        bluetoothOffloadDeviceCallback = null
+    }
+
+    private fun refreshBluetoothAudioOutputState() {
+        val explicitPreferred = preferredAudioDevice
+        bluetoothRouteCheckJob?.cancel()
+        bluetoothRouteCheckJob = scope.launch {
+            val isBluetoothActive = withContext(Dispatchers.IO) {
+                if (explicitPreferred != null) {
+                    isBluetoothAudioDeviceType(explicitPreferred.type)
+                } else {
+                    runCatching {
+                        audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+                            .any { isBluetoothAudioDeviceType(it.type) }
+                    }.getOrDefault(false)
+                }
+            }
+            if (bluetoothAudioOutputActive != isBluetoothActive) {
+                bluetoothAudioOutputActive = isBluetoothActive
+                Timber.tag("DualPlayerEngine").d(
+                    "Bluetooth output active=%s; updating offload preferences",
+                    isBluetoothActive
+                )
+                if (!audioOffloadEnabledForCurrentMode) cancelAudioOffloadFallback()
+                if (::playerA.isInitialized) applyAudioOffloadPreferences(playerA)
+                playerB?.let(::applyAudioOffloadPreferences)
+            }
+        }
     }
 
     @Volatile
@@ -1545,14 +1695,20 @@ class DualPlayerEngine @Inject constructor(
     }
 
     fun setAudioOutputMode(mode: AudioOutputMode) {
-        val resolvedMode = if (
-            mode == AudioOutputMode.PCM_FLOAT && !HiFiCapabilityChecker.isSupported()
-        ) {
-            Timber.tag("DualPlayerEngine")
-                .w("PCM float output requested but device does not support PCM_FLOAT; using system default")
-            AudioOutputMode.SYSTEM_DEFAULT
-        } else {
-            mode
+        val resolvedMode = when {
+            mode == AudioOutputMode.PCM_FLOAT && !HiFiCapabilityChecker.isSupported() -> {
+                Timber.tag("DualPlayerEngine")
+                    .w("PCM float output requested but device does not support PCM_FLOAT; using system default")
+                AudioOutputMode.SYSTEM_DEFAULT
+            }
+            mode == AudioOutputMode.BIT_PERFECT_USB && !AudioOutputMode.isBitPerfectUsbAvailable(
+                pcmFloatSupported = HiFiCapabilityChecker.isSupported()
+            ) -> {
+                Timber.tag("DualPlayerEngine")
+                    .w("Bit-perfect USB output needs Android 14 and PCM_FLOAT; using system default")
+                AudioOutputMode.SYSTEM_DEFAULT
+            }
+            else -> mode
         }
         if (audioOutputMode == resolvedMode) return
         audioOutputMode = resolvedMode
@@ -1971,6 +2127,7 @@ class DualPlayerEngine @Inject constructor(
 
     fun release() {
         invalidateActiveTransition()
+        unregisterBluetoothOffloadMonitor()
         preResolutionJob?.cancel()
         delayedTransientPauseJob?.cancel()
         focusFadeJob?.cancel()

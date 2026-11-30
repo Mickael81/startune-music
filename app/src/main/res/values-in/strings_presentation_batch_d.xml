@@ -117,7 +117,6 @@
     <string name="presentation_batch_d_transition_curves_subtitle">Sempurnakan kemiringan audio</string>
     <string name="presentation_batch_d_transition_fade_out">Fade Out</string>
     <string name="presentation_batch_d_transition_fade_in">Fade In</string>
-
     <!-- ArtistDetailScreen -->
     <string name="presentation_batch_d_cd_play_title">Putar %1$s</string>
     <string name="presentation_batch_d_cd_collapse_title">Ciutkan %1$s</string>
@@ -127,4 +126,6 @@
     <string name="presentation_batch_d_reset_to_default">Reset ke default</string>
     <string name="presentation_batch_d_cd_shuffle_play_artist">Putar acak artis</string>
     <string name="presentation_batch_d_cd_artist">Artis</string>
+    <string name="presentation_batch_d_view_section_layout">Tata letak</string>
+    <string name="presentation_batch_d_cd_open_album_title">Buka album %1$s</string>
 </resources>

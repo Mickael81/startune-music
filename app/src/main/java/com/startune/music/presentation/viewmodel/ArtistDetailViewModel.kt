@@ -18,6 +18,9 @@ import com.startune.music.data.repository.ArtistImageRepository
 import com.startune.music.data.repository.MusicRepository
 import com.startune.music.data.stats.PlaybackStatsRepository
 import com.startune.music.data.stats.StatsTimeRange
+import com.startune.music.data.preferences.UserPreferencesRepository
+import com.startune.music.utils.GenreParser
+import com.startune.music.utils.LocalArtworkUri
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -136,9 +139,13 @@ class ArtistDetailViewModel @Inject constructor(
                 val artistDetailsFlow = musicRepository.getArtistById(id)
                 val artistSongsFlow = musicRepository.getSongsForArtist(id)
 
-                combine(artistDetailsFlow, artistSongsFlow) { artist, songs ->
+                combine(
+                    artistDetailsFlow,
+                    artistSongsFlow,
+                    userPreferencesRepository.groupLocalAlbumsByTitleFlow
+                ) { artist, songs, groupLocalAlbumsByTitle ->
                     Timber.tag("ArtistDebug").d("loadArtistData: id=$id found=${artist != null} songs=${songs.size}")
-                    artist to songs
+                    Triple(artist, songs, groupLocalAlbumsByTitle)
                 }
                     .catch { e ->
                         _uiState.update {
@@ -148,7 +155,7 @@ class ArtistDetailViewModel @Inject constructor(
                             )
                         }
                     }
-                    .collect { (artist, songs) ->
+                    .collect { (artist, songs, groupLocalAlbumsByTitle) ->
                         if (artist == null) {
                             _uiState.update {
                                 it.copy(error = context.getString(R.string.could_not_find_artist), isLoading = false)
@@ -158,7 +165,7 @@ class ArtistDetailViewModel @Inject constructor(
 
                         maybeFetchArtistBio(artist)
 
-                        val albumSections = buildAlbumSections(songs)
+                        val albumSections = buildAlbumSections(songs, groupLocalAlbumsByTitle)
                         val orderedSongs = albumSections.flatMap { it.songs }
 
                         val songsById = songs.associateBy { it.id }
@@ -524,18 +531,28 @@ private val songDisplayComparator = compareBy<Song> { it.discNumber ?: 1 }
     .thenBy { if (it.trackNumber > 0) it.trackNumber else Int.MAX_VALUE }
     .thenBy { it.title.lowercase() }
 
-private fun buildAlbumSections(songs: List<Song>): List<ArtistAlbumSection> {
+internal fun buildAlbumSections(
+    songs: List<Song>,
+    groupLocalAlbumsByTitle: Boolean = false
+): List<ArtistAlbumSection> {
     if (songs.isEmpty()) return emptyList()
 
     val sections = songs
-        .groupBy { it.albumId to it.album }
+        .groupBy { song ->
+            val title = if (groupLocalAlbumsByTitle && LocalArtworkUri.isLikelyLocalMedia(song.contentUriString)) {
+                song.album.trim().lowercase()
+            } else {
+                song.album
+            }
+            song.albumId to title
+        }
         .map { (key, albumSongs) ->
             val sortedSongs = albumSongs.sortedWith(songDisplayComparator)
             val albumYear = albumSongs.mapNotNull { song -> song.year.takeIf { it > 0 } }.maxOrNull()
             val albumArtUri = albumSongs.firstNotNullOfOrNull { it.albumArtUriString }
             ArtistAlbumSection(
                 albumId = key.first,
-                title = (key.second.takeIf { it.isNotBlank() } ?: "Unknown Album"),
+                title = albumSongs.first().album.ifBlank { "Unknown Album" },
                 year = albumYear,
                 albumArtUriString = albumArtUri,
                 songs = sortedSongs

@@ -117,7 +117,6 @@
     <string name="presentation_batch_d_transition_curves_subtitle">오디오 슬로프 미세 조정</string>
     <string name="presentation_batch_d_transition_fade_out">페이드 아웃</string>
     <string name="presentation_batch_d_transition_fade_in">페이드 인</string>
-
     <!-- ArtistDetailScreen -->
     <string name="presentation_batch_d_cd_play_title">%1$s 재생</string>
     <string name="presentation_batch_d_cd_collapse_title">%1$s 접기</string>
@@ -127,4 +126,6 @@
     <string name="presentation_batch_d_reset_to_default">기본값으로 초기화</string>
     <string name="presentation_batch_d_cd_shuffle_play_artist">아티스트 곡 셔플 재생</string>
     <string name="presentation_batch_d_cd_artist">아티스트</string>
+    <string name="presentation_batch_d_view_section_layout">레이아웃</string>
+    <string name="presentation_batch_d_cd_open_album_title">%1$s 앨범 열기</string>
 </resources>

@@ -257,4 +257,28 @@
     <string name="cd_genre_illustration">Ilustrácia žánru</string>
     <string name="dash_last_synced_format">Naposledy synchronizované: %1$s</string>
 
+    <plurals name="audio_bookmarks_delete_folders_title">
+        <item quantity="one">Odstrániť tento priečinok?</item>
+        <item quantity="few">Odstrániť %1$d priečinky?</item>
+        <item quantity="many">Odstrániť %1$d priečinka?</item>
+        <item quantity="other">Odstrániť %1$d priečinkov?</item>
+    </plurals>
+    <plurals name="audio_bookmarks_delete_folders_message">
+        <item quantity="one">%1$d uložená pozícia sa natrvalo odstráni. Túto akciu nemožno vrátiť späť.</item>
+        <item quantity="few">%1$d uložené pozície sa natrvalo odstránia. Túto akciu nemožno vrátiť späť.</item>
+        <item quantity="many">%1$d uloženej pozície sa natrvalo odstráni. Túto akciu nemožno vrátiť späť.</item>
+        <item quantity="other">%1$d uložených pozícií sa natrvalo odstráni. Túto akciu nemožno vrátiť späť.</item>
+    </plurals>
+    <plurals name="audio_bookmarks_delete_moments_title">
+        <item quantity="one">Odstrániť túto pozíciu?</item>
+        <item quantity="few">Odstrániť %1$d pozície?</item>
+        <item quantity="many">Odstrániť %1$d pozície?</item>
+        <item quantity="other">Odstrániť %1$d pozícií?</item>
+    </plurals>
+    <string name="dash_jellyfin_sync_favorites_title">Synchronizovať obľúbené</string>
+    <string name="dash_jellyfin_sync_favorites_subtitle">Obojsmerná synchronizácia obľúbených skladieb s Jellyfin</string>
+    <string name="dash_jellyfin_sync_favorites_synced">Obľúbené synchronizované s Jellyfin</string>
+    <string name="dash_jellyfin_sync_favorites_failed">Nepodarilo sa synchronizovať obľúbené s Jellyfin</string>
+    <string name="home_recently_added_title">Nedávno pridané</string>
+    <string name="home_recently_added_play_cd">Prehrať nedávno pridané skladby</string>
 </resources>

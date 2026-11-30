@@ -379,7 +379,6 @@
     <string name="about_privacy_policy_title">Datenschutzerklärung</string>
     <string name="about_privacy_policy_desc">Lies unser Datenschutzversprechen</string>
     <string name="about_i_understand">Verstanden</string>
-
     <!-- Automated Comprehensive Translations -->
     <string name="tab_playlists">PLAYLISTS</string>
     <string name="tab_folders">ORDNER</string>
@@ -454,7 +453,6 @@
     <string name="toast_downloading_album_songs">Albumtitel werden heruntergeladen...</string>
     <string name="toast_tuned_out_added">Ausgeblendet: Dieses Lied wird seltener empfohlen</string>
     <string name="toast_tuned_out_removed">Aus Ausblendungen entfernt</string>
-
     <string name="toast_deleted_from_offline_cache">Aus Offline-Cache gelöscht</string>
     <string name="toast_download_cancelled">Download abgebrochen</string>
     <string name="toast_download_started">Download gestartet</string>
@@ -462,4 +460,11 @@
     <string name="setup_external_services_subtitle">PixelPlayerOSS funktioniert standardmäßig offline. Aktiviere nur die Abfragen, die du möchtest.</string>
     <string name="navigation_rail_expand">Navigation ausklappen</string>
     <string name="navigation_rail_collapse">Navigation einklappen</string>
+    <string name="about_support_title">PixelPlayerOSS unterstützen</string>
+    <string name="dash_jellyfin_sync_favorites_title">Favoriten synchronisieren</string>
+    <string name="dash_jellyfin_sync_favorites_subtitle">Beidseitige Synchronisierung von Favoriten mit Jellyfin</string>
+    <string name="dash_jellyfin_sync_favorites_synced">Favoriten mit Jellyfin synchronisiert</string>
+    <string name="dash_jellyfin_sync_favorites_failed">Favoriten konnten nicht mit Jellyfin synchronisiert werden</string>
+    <string name="home_recently_added_title">Kürzlich hinzugefügt</string>
+    <string name="home_recently_added_play_cd">Kürzlich hinzugefügte Titel wiedergeben</string>
 </resources>

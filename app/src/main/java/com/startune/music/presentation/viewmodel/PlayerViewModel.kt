@@ -1442,18 +1442,8 @@ class PlayerViewModel @Inject constructor(
         dailyMixStateHolder.removeSongsFromDailyMix(songIds)
     }
 
-    val forYouMixSongCount: StateFlow<Int> = userPreferencesRepository.forYouMixSongCountFlow
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 60)
-
     fun removeFromYourMix(songId: String) {
         dailyMixStateHolder.removeFromYourMix(songId, favoriteSongIds)
-    }
-
-    fun setForYouMixSongCount(count: Int) {
-        viewModelScope.launch {
-            userPreferencesRepository.setForYouMixSongCount(count)
-            dailyMixStateHolder.updateYourMix(favoriteSongIds, count)
-        }
     }
 
     /**
@@ -2464,7 +2454,12 @@ class PlayerViewModel @Inject constructor(
         }
     }
 
-    fun triggerAlbumNavigationFromPlayer(albumId: Long) {
+    internal suspend fun resolveIndexedAlbumId(albumId: Long, songId: String?): Long {
+        if (songId == null || (songId.toLongOrNull() ?: 0L) <= 0L) return albumId
+        return musicRepository.getSongsByIdsOnce(listOf(songId)).firstOrNull()?.albumId ?: albumId
+    }
+
+    fun triggerAlbumNavigationFromPlayer(albumId: Long, songId: String? = null) {
         if (albumId == -1L) {
             Timber.tag("AlbumDebug").d("triggerAlbumNavigationFromPlayer ignored invalid albumId=$albumId")
             return
@@ -2478,9 +2473,11 @@ class PlayerViewModel @Inject constructor(
 
         albumNavigationJob?.cancel()
         albumNavigationJob = viewModelScope.launch {
+            val indexedAlbumId = resolveIndexedAlbumId(albumId, songId)
+            if (indexedAlbumId == -1L) return@launch
             val currentSong = playbackStateHolder.stablePlayerState.value.currentSong
             Timber.tag("AlbumDebug").d(
-                "triggerAlbumNavigationFromPlayer: albumId=$albumId, songId=${currentSong?.id}, title=${currentSong?.title}"
+                "triggerAlbumNavigationFromPlayer: albumId=$indexedAlbumId, songId=${currentSong?.id}, title=${currentSong?.title}"
             )
             collapsePlayerSheet()
 
@@ -2489,7 +2486,7 @@ class PlayerViewModel @Inject constructor(
                 awaitPlayerCollapse()
             }
 
-            _albumNavigationRequests.emit(albumId)
+            _albumNavigationRequests.emit(indexedAlbumId)
         }
     }
 

@@ -12,19 +12,22 @@ class AudioOffloadPolicyTest {
         assertThat(
             shouldEnableAudioOffloadForMode(
                 audioOffloadAvailableForSession = true,
-                audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT
+                audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT,
+                audioEffectsEnabled = false
             )
         ).isTrue()
         assertThat(
             shouldEnableAudioOffloadForMode(
                 audioOffloadAvailableForSession = true,
-                audioOutputMode = AudioOutputMode.DIRECT
+                audioOutputMode = AudioOutputMode.DIRECT,
+                audioEffectsEnabled = false
             )
         ).isFalse()
         assertThat(
             shouldEnableAudioOffloadForMode(
                 audioOffloadAvailableForSession = true,
-                audioOutputMode = AudioOutputMode.PCM_FLOAT
+                audioOutputMode = AudioOutputMode.PCM_FLOAT,
+                audioEffectsEnabled = false
             )
         ).isFalse()
     }
@@ -34,7 +37,19 @@ class AudioOffloadPolicyTest {
         assertThat(
             shouldEnableAudioOffloadForMode(
                 audioOffloadAvailableForSession = false,
-                audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT
+                audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT,
+                audioEffectsEnabled = false
+            )
+        ).isFalse()
+    }
+
+    @Test
+    fun outputModePolicy_disablesOffloadWhileAudioEffectsAreEnabled() {
+        assertThat(
+            shouldEnableAudioOffloadForMode(
+                audioOffloadAvailableForSession = true,
+                audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT,
+                audioEffectsEnabled = true
             )
         ).isFalse()
     }
@@ -258,5 +273,49 @@ class AudioOffloadPolicyTest {
         )
 
         assertThat(shouldDisable).isFalse()
+    }
+
+    @Test
+    fun offloadHealth_skipsOffloadWhenItStalledOnThisExactBuild() {
+        assertThat(
+            isAudioOffloadMarkedBroken(
+                storedBuildFingerprint = "OnePlus/PJZ110/OP5D0DL1:17/BP4A:user/release-keys",
+                currentBuildFingerprint = "OnePlus/PJZ110/OP5D0DL1:17/BP4A:user/release-keys"
+            )
+        ).isTrue()
+    }
+
+    @Test
+    fun offloadHealth_retestsOffloadAfterSystemUpdate() {
+        assertThat(
+            isAudioOffloadMarkedBroken(
+                storedBuildFingerprint = "OnePlus/PJZ110/OP5D0DL1:17/BP4A:user/release-keys",
+                currentBuildFingerprint = "OnePlus/PJZ110/OP5D0DL1:17/BP4B:user/release-keys"
+            )
+        ).isFalse()
+    }
+
+    @Test
+    fun offloadHealth_keepsOffloadWhenNothingWasRecorded() {
+        assertThat(isAudioOffloadMarkedBroken(null, "any/build")).isFalse()
+        assertThat(isAudioOffloadMarkedBroken("", "any/build")).isFalse()
+    }
+
+    @Test
+    fun outputModePolicy_disablesOffloadWhileBluetoothOutputIsActive() {
+        assertThat(
+            shouldEnableAudioOffloadForMode(
+                audioOffloadAvailableForSession = true,
+                audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT,
+                audioEffectsEnabled = false,
+                bluetoothAudioOutputActive = true
+            )
+        ).isFalse()
+        assertThat(
+            isBluetoothAudioDeviceType(android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP)
+        ).isTrue()
+        assertThat(
+            isBluetoothAudioDeviceType(android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)
+        ).isFalse()
     }
 }

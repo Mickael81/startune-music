@@ -187,7 +187,6 @@ fun MixDetailScreen(
             ?: baseColorScheme
     }
     val playlistCreatedToast = stringResource(R.string.playlist_created_songs_added_toast)
-    val forYouMixSongCount by playerViewModel.forYouMixSongCount.collectAsStateWithLifecycle()
 
     val multiSelectionState = playerViewModel.multiSelectionStateHolder
     val selectedSongs by multiSelectionState.selectedSongs.collectAsStateWithLifecycle()
@@ -785,14 +784,16 @@ fun MixDetailScreen(
                             showAddAllToPlaylistSheet = true
                         }
                     )
-                    MixOptionsItem(
-                        icon = painterResource(R.drawable.rounded_edit_24),
-                        label = stringResource(R.string.mix_edit_title),
-                        onClick = {
-                            showMixOptionsSheet = false
-                            showEditMixForm = true
-                        }
-                    )
+                    if (isUserMix) {
+                        MixOptionsItem(
+                            icon = painterResource(R.drawable.rounded_edit_24),
+                            label = stringResource(R.string.mix_edit_title),
+                            onClick = {
+                                showMixOptionsSheet = false
+                                showEditMixForm = true
+                            }
+                        )
+                    }
                     MixOptionsItem(
                         icon = rememberVectorPainter(Icons.Filled.RemoveCircleOutline),
                         label = stringResource(R.string.presentation_batch_b_remove_songs),
@@ -882,20 +883,6 @@ fun MixDetailScreen(
                         cropPanX = panX,
                         cropPanY = panY
                     )
-                    showEditMixForm = false
-                },
-                playerViewModel = playerViewModel
-            )
-        }
-
-        if (showEditMixForm && isForYouMix) {
-            EditMixForm(
-                visible = true,
-                isForYouMix = true,
-                initial = MixFormInitial(songCount = forYouMixSongCount),
-                onDismiss = { showEditMixForm = false },
-                onSave = { _, _, count, _, _, _, _, _, _, _, _ ->
-                    playerViewModel.setForYouMixSongCount(count)
                     showEditMixForm = false
                 },
                 playerViewModel = playerViewModel

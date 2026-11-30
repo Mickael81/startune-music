@@ -453,6 +453,13 @@
     <string name="toast_download_started">Descarga iniciada</string>
     <string name="toast_removed_dislike">No me gusta eliminado</string>
     <string name="setup_external_services_subtitle">PixelPlayerOSS funciona sin conexión por defecto. Activa solo las búsquedas que quieras.</string>
-    <string name="navigation_rail_expand">Expandir navegación</string>
+    <string name="about_support_title">Apoya a PixelPlayerOSS</string>
+    <string name="dash_jellyfin_sync_favorites_failed">No se pudieron sincronizar los favoritos con Jellyfin</string>
+    <string name="dash_jellyfin_sync_favorites_subtitle">Sincronización bidireccional de canciones favoritas con Jellyfin</string>
+    <string name="dash_jellyfin_sync_favorites_synced">Favoritos sincronizados con Jellyfin</string>
+    <string name="dash_jellyfin_sync_favorites_title">Sincronizar favoritos</string>
+    <string name="home_recently_added_play_cd">Reproducir canciones añadidas recientemente</string>
+    <string name="home_recently_added_title">Añadido recientemente</string>
     <string name="navigation_rail_collapse">Contraer navegación</string>
+    <string name="navigation_rail_expand">Expandir navegación</string>
 </resources>

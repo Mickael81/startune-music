@@ -86,6 +86,7 @@ private val EmptyColorSchemePairFlow: StateFlow<ColorSchemePair?> = MutableState
 @Composable
 fun LibraryAlbumsTab(
     albums: LazyPagingItems<Album>,
+    isActivePage: Boolean,
     isLoading: Boolean,
     playerViewModel: PlayerViewModel,
     bottomBarHeight: Dp,
@@ -350,7 +351,8 @@ fun LibraryAlbumsTab(
                                             customShape = getSegmentedItemShape(index, albums.itemCount),
                                             onLongPress = rememberedOnLongPress,
                                             onSelectionToggle = rememberedOnSelectionToggle,
-                                            onMoreOptionsClick = onAlbumMoreOptionsClick?.let { callback -> { callback(album) } }
+                                            onMoreOptionsClick = onAlbumMoreOptionsClick?.let { callback -> { callback(album) } },
+                                            animateTitle = isActivePage
                                         )
                                     } else {
                                         AlbumListItem(
@@ -427,7 +429,8 @@ fun LibraryAlbumsTab(
                                             selectionIndex = getSelectionIndex(album.id),
                                             onLongPress = rememberedOnLongPress,
                                             onSelectionToggle = rememberedOnSelectionToggle,
-                                            onMoreOptionsClick = onAlbumMoreOptionsClick?.let { callback -> { callback(album) } }
+                                            onMoreOptionsClick = onAlbumMoreOptionsClick?.let { callback -> { callback(album) } },
+                                            animateTitle = isActivePage
                                         )
                                     } else {
                                         AlbumGridItemRedesigned(
