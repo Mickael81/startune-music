@@ -1,4 +1,4 @@
-﻿package com.startune.music.presentation.components.player
+package com.startune.music.presentation.components.player
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -252,6 +252,8 @@ fun FullPlayerContent(
     val currentPlaybackSource by remember(playerViewModel.playerUiState) {
         playerViewModel.playerUiState.map { it.currentPlaybackSource }
     }.collectAsStateWithLifecycle(initialValue = null)
+    val audioVisualizerEnabled by playerViewModel.audioVisualizerEnabled.collectAsStateWithLifecycle()
+    val visualizerMagnitudes by playerViewModel.visualizerBarMagnitudes.collectAsStateWithLifecycle()
     val currentSongArtists = fullPlayerSlice.currentSongArtists
     val lyricsSyncOffset = fullPlayerSlice.lyricsSyncOffset
     val albumArtQuality = fullPlayerSlice.albumArtQuality
@@ -895,6 +897,20 @@ fun FullPlayerContent(
                 .fillMaxSize()
                 .graphicsLayer { alpha = contentAlpha }
         ) {
+            // Audio bars behind the player, portrait only: a full-width strip
+            // at the bottom that the controls sit on top of. It takes no space
+            // of its own, so the layout below is untouched.
+            if (!isLandscape && audioVisualizerEnabled) {
+                AudioVisualizerBars(
+                    magnitudes = visualizerMagnitudes,
+                    isPlaying = isPlayingProvider(),
+                    barColor = playerAccentColor.copy(alpha = 0.5f),
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(120.dp)
+                )
+            }
             if (isLandscape) {
                 FullPlayerLandscapeContent(
                     paddingValues = paddingValues,

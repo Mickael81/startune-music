@@ -108,6 +108,7 @@ data class SettingsUiState(
     val resumeOnHeadsetReconnect: Boolean = false,
     val showQueueHistory: Boolean = true,
     val isCrossfadeEnabled: Boolean = false,
+    val audioVisualizerEnabled: Boolean = false,
     val smartCrossfadeEnabled: Boolean = false,
     val audioOutputMode: AudioOutputMode = AudioOutputMode.SYSTEM_DEFAULT,
     val pcmFloatOutputSupported: Boolean = true,
@@ -235,7 +236,8 @@ private sealed interface SettingsUiUpdate {
         val autoBackupNotificationsEnabled: Boolean,
         val folderFilterRescanRequired: Boolean,
         val useArtworkColorForDetails: Boolean,
-        val useFolderAlbumArt: Boolean
+        val useFolderAlbumArt: Boolean,
+        val audioVisualizerEnabled: Boolean
     ) : SettingsUiUpdate
 }
 
@@ -459,7 +461,8 @@ class SettingsViewModel @Inject constructor(
                 userPreferencesRepository.autoBackupNotificationsEnabledFlow,
                 userPreferencesRepository.useFolderAlbumArtFlow,
                 userPreferencesRepository.folderFilterRescanRequiredFlow,
-                userPreferencesRepository.useArtworkColorForDetailsFlow
+                userPreferencesRepository.useArtworkColorForDetailsFlow,
+                userPreferencesRepository.audioVisualizerEnabledFlow
             ) { values ->
                 val requestedAudioOutputMode = values[4] as AudioOutputMode
                 SettingsUiUpdate.Group2(
@@ -509,7 +512,8 @@ class SettingsViewModel @Inject constructor(
                     autoBackupNotificationsEnabled = values[36] as Boolean,
                     useFolderAlbumArt = values[37] as Boolean,
                     folderFilterRescanRequired = values[38] as Boolean,
-                    useArtworkColorForDetails = values[39] as Boolean
+                    useArtworkColorForDetails = values[39] as Boolean,
+                    audioVisualizerEnabled = values[40] as Boolean
                 )
             }.collect { update ->
                 _uiState.update { state ->
@@ -552,6 +556,7 @@ class SettingsViewModel @Inject constructor(
                         folderFilterRescanRequired = update.folderFilterRescanRequired,
                         useArtworkColorForDetails = update.useArtworkColorForDetails,
                         useFolderAlbumArt = update.useFolderAlbumArt,
+                        audioVisualizerEnabled = update.audioVisualizerEnabled,
                         dataStorageRoot = update.dataStorageRoot,
                         autoScanOnLaunch = update.autoScanOnLaunch,
                     )
@@ -871,6 +876,12 @@ class SettingsViewModel @Inject constructor(
     fun setKeepPlayingInBackground(enabled: Boolean) {
         viewModelScope.launch {
             userPreferencesRepository.setKeepPlayingInBackground(enabled)
+        }
+    }
+
+    fun setAudioVisualizerEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            userPreferencesRepository.setAudioVisualizerEnabled(enabled)
         }
     }
 

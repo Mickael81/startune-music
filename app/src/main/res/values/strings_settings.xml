@@ -613,10 +613,13 @@
     <string name="setcat_audio_output_mode_system_default">System default</string>
     <string name="setcat_audio_output_mode_system_default_description">Best compatibility. Android may mix or resample audio.</string>
     <string name="setcat_audio_output_mode_title">Audio output mode</string>
+    <string name="setcat_audio_visualizer_subtitle">Show audio bars behind the full player controls.</string>
+    <string name="setcat_audio_visualizer_title">Audio visualizer</string>
     <string name="setcat_external_artist_images_subtitle">Allow missing artist images to be fetched from Deezer and cached locally.</string>
     <string name="setcat_external_artist_images_title">Artist artwork from Deezer</string>
     <string name="setcat_external_lyrics_subtitle">Allow searches and manual fetches from lrclib.net when lyrics are missing locally.</string>
     <string name="setcat_external_lyrics_title">Online lyrics from LRCLIB</string>
+    <string name="setcat_full_player">Full player</string>
     <string name="setcat_global_now_playing_theme_subtitle">Colors the whole app from the current song\'s album art. Light and dark mode are still respected.</string>
     <string name="setcat_global_now_playing_theme_title">Use now playing colors across the app</string>
     <string name="setcat_keep_screen_awake_subtitle">Prevents the screen from sleeping while music is actively playing and the app is visible.</string>

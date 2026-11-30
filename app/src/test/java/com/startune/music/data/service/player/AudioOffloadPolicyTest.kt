@@ -1,4 +1,4 @@
-﻿package com.startune.music.data.service.player
+package com.startune.music.data.service.player
 
 import androidx.media3.common.Player
 import com.google.common.truth.Truth.assertThat
@@ -37,6 +37,24 @@ class AudioOffloadPolicyTest {
                 audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT
             )
         ).isFalse()
+    }
+
+    @Test
+    fun outputModePolicy_disablesOffloadWhileAudioVisualizerIsOn() {
+        assertThat(
+            shouldEnableAudioOffloadForMode(
+                audioOffloadAvailableForSession = true,
+                audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT,
+                audioVisualizerEnabled = true
+            )
+        ).isFalse()
+        assertThat(
+            shouldEnableAudioOffloadForMode(
+                audioOffloadAvailableForSession = true,
+                audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT,
+                audioVisualizerEnabled = false
+            )
+        ).isTrue()
     }
 
     @Test

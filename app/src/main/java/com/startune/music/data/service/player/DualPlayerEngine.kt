@@ -1,4 +1,4 @@
-﻿package com.startune.music.data.service.player
+package com.startune.music.data.service.player
 
 import android.app.ActivityManager
 import android.content.Context
@@ -30,6 +30,7 @@ import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.audio.AudioRendererEventListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.exoplayer.audio.TeeAudioProcessor
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.extractor.DefaultExtractorsFactory
@@ -159,9 +160,14 @@ internal fun shouldDisableAudioOffloadByDefaultForDevice(
 
 internal fun shouldEnableAudioOffloadForMode(
     audioOffloadAvailableForSession: Boolean,
-    audioOutputMode: AudioOutputMode
+    audioOutputMode: AudioOutputMode,
+    audioVisualizerEnabled: Boolean = false
 ): Boolean {
-    return audioOffloadAvailableForSession && audioOutputMode == AudioOutputMode.SYSTEM_DEFAULT
+    // The framework Visualizer taps the session through the mixer, which an offloaded
+    // stream bypasses, so it only ever sees flat zero data while offload is on.
+    return audioOffloadAvailableForSession &&
+        audioOutputMode == AudioOutputMode.SYSTEM_DEFAULT &&
+        !audioVisualizerEnabled
 }
 
 internal fun shouldTriggerAudioOffloadStallFallback(
@@ -251,8 +257,14 @@ class DualPlayerEngine @Inject constructor(
     var audioOutputMode: AudioOutputMode = AudioOutputMode.SYSTEM_DEFAULT
         private set
     private var audioOffloadEnabled = !shouldDisableAudioOffloadByDefault()
+    private var audioVisualizerEnabled = false
     private val audioOffloadEnabledForCurrentMode: Boolean
-        get() = shouldEnableAudioOffloadForMode(audioOffloadEnabled, audioOutputMode)
+        get() = shouldEnableAudioOffloadForMode(
+            audioOffloadEnabled,
+            audioOutputMode,
+            audioVisualizerEnabled
+        )
+
     private val transitionRunTracker = TransitionRunTracker()
     private var transitionJob: Job? = null
     private var bufferingFallbackJob: Job? = null
@@ -295,6 +307,11 @@ class DualPlayerEngine @Inject constructor(
     
     private val _activeAudioSessionId = MutableStateFlow(0)
     val activeAudioSessionId: StateFlow<Int> = _activeAudioSessionId.asStateFlow()
+
+    // The PCM tap for the audio visualizer. One tap serves every player the
+    // engine builds; each player's sink gets its own tee feeding this tap.
+    private val visualizerTap = PcmVisualizerTap()
+    val visualizerBarMagnitudes: StateFlow<FloatArray> = visualizerTap.barMagnitudes
 
     private val _activeDecoderInfo = MutableStateFlow<ActiveDecoderInfo?>(null)
     val activeDecoderInfo: StateFlow<ActiveDecoderInfo?> = _activeDecoderInfo.asStateFlow()
@@ -1242,6 +1259,25 @@ class DualPlayerEngine @Inject constructor(
                 enableFloatOutput: Boolean,
                 enableAudioOutputPlaybackParams: Boolean
             ): AudioSink {
+                if (audioVisualizerEnabled) {
+                    // The visualizer reads PCM from the player's own audio
+                    // pipeline, so it needs the custom sink with a tee even
+                    // in DIRECT mode, which normally uses Media3's stock
+                    // sink. The tee only taps the stream; the audio still
+                    // reaches the output untouched. The tee sits last so it
+                    // sees the final downmixed PCM.
+                    return DefaultAudioSink.Builder(context)
+                        .setEnableFloatOutput(audioOutputMode.usesFloatOutput)
+                        .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
+                        .setAudioProcessorChain(
+                            DefaultAudioSink.DefaultAudioProcessorChain(
+                                HiResSampleRateCapAudioProcessor(),
+                                SurroundDownmixProcessor(),
+                                TeeAudioProcessor(visualizerTap)
+                            )
+                        )
+                        .build()
+                }
                 if (audioOutputMode.usesUnmodifiedMedia3AudioSink) {
                     // Android's audio policy may
                     // grant a DIRECT thread for a compatible device/format, or safely fall back
@@ -1521,6 +1557,15 @@ class DualPlayerEngine @Inject constructor(
         if (audioOutputMode == resolvedMode) return
         audioOutputMode = resolvedMode
         rebuildPlayersPreservingMasterState("Audio output mode set to ${resolvedMode.storageKey}")
+    }
+
+    fun setAudioVisualizerEnabled(enabled: Boolean) {
+        if (audioVisualizerEnabled == enabled) return
+        audioVisualizerEnabled = enabled
+        rebuildPlayersPreservingMasterState(
+            "Audio visualizer ${if (enabled) "enabled" else "disabled"}; audio offload " +
+                if (enabled) "disabled for Visualizer capture" else "restored"
+        )
     }
 
     suspend fun resolveCloudUri(uri: Uri): Uri = withContext(Dispatchers.IO) {
@@ -1930,6 +1975,7 @@ class DualPlayerEngine @Inject constructor(
         delayedTransientPauseJob?.cancel()
         focusFadeJob?.cancel()
         cancelAudioOffloadFallback()
+        visualizerTap.release()
         scope.coroutineContext[Job]?.cancel()
         abandonAudioFocus()
         if (::playerA.isInitialized) {

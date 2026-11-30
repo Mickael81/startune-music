@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a Jump back in section on Home showing the four most recently played albums, artists, playlists and mixes.
 - The full player now shows the playback source under Now Playing, such as the album, artist, playlist or mix the queue came from.
 - The Jump back in section on Home no longer shows its title, and the gap to For You Mix is tighter.
+- The full player can now show audio bars behind its bottom controls, off by default and switchable in Settings under Playback.
+- Fixed the audio visualizer showing no bars on devices where audio offload is on, by switching offload off while the visualizer is enabled.
+- Replaced the audio visualizer capture with a direct tap of the player's own audio stream, after the system visualizer effect proved unreliable on this device.
+- Reworked the audio visualizer into one continuous log-frequency spectrum, so bass blends into mids and treble with no separate bands and quiet frequencies stay visible.
+- The audio visualizer is now a mirrored spectrum with the bass at the centre and the treble at both edges, with a gentle treble lift and a wider dynamic range so high frequencies stay visible.
 - Tapping the playback source under Now Playing opens that album, artist, playlist or mix, and a source name too long for the bar now scrolls instead of cutting off.
 
 ## [2.0.1] - 2026-11-24

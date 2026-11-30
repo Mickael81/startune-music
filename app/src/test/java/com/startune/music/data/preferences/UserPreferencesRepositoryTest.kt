@@ -34,6 +34,28 @@ class UserPreferencesRepositoryTest {
     }
 
     @Test
+    fun `audio visualizer is opt-in and persists`() = runTest {
+        val tempDir = Files.createTempDirectory("user-preferences-repository-test")
+        try {
+            val repository = UserPreferencesRepository(
+                dataStore = PreferenceDataStoreFactory.create(
+                    scope = backgroundScope,
+                    produceFile = { tempDir.resolve("settings.preferences_pb").toFile() }
+                ),
+                json = Json
+            )
+
+            assertEquals(false, repository.audioVisualizerEnabledFlow.first())
+
+            repository.setAudioVisualizerEnabled(true)
+
+            assertTrue(repository.audioVisualizerEnabledFlow.first())
+        } finally {
+            tempDir.toFile().deleteRecursively()
+        }
+    }
+
+    @Test
     fun `clearPreferencesExceptKeys preserves initial setup completion`() = runTest {
         val tempDir = Files.createTempDirectory("user-preferences-repository-test")
         try {

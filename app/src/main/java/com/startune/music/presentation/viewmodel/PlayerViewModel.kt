@@ -1,4 +1,4 @@
-﻿package com.startune.music.presentation.viewmodel
+package com.startune.music.presentation.viewmodel
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -511,6 +511,15 @@ class PlayerViewModel @Inject constructor(
             started = SharingStarted.Eagerly,
             initialValue = false
         )
+
+    val audioVisualizerEnabled: StateFlow<Boolean> = userPreferencesRepository.audioVisualizerEnabledFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = false
+        )
+
+    val visualizerBarMagnitudes: StateFlow<FloatArray> = dualPlayerEngine.visualizerBarMagnitudes
 
     val swipeToQueueAction: StateFlow<SwipeToQueueAction> = userPreferencesRepository.swipeToQueueActionFlow
         .stateIn(

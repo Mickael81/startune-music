@@ -233,6 +233,12 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.hilt.work)
+
+    // Apache Commons Math is vendored as a jar because the release builds
+    // run offline and cannot fetch it from Maven Central. It provides the
+    // FFT for the audio visualizer. If the visualizer ships, move it to the
+    // version catalog as a Maven dependency instead.
+    implementation(files("libs/commons-math3-3.5.jar"))
     ksp(libs.androidx.hilt.compiler)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.navigation.runtime.ktx)

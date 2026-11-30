@@ -93,6 +93,7 @@ import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Gradient
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DeleteForever
@@ -1137,6 +1138,28 @@ fun SettingsCategoryScreen(
                                     },
                                     modifier = Modifier.settingHighlight(
                                         "item_playback_restore_last_position",
+                                        highlightKey,
+                                    ),
+                                )
+                            }
+
+                            SettingsSubsection(title = stringResource(R.string.setcat_full_player)) {
+                                SwitchSettingItem(
+                                    title = stringResource(R.string.setcat_audio_visualizer_title),
+                                    subtitle = stringResource(R.string.setcat_audio_visualizer_subtitle),
+                                    checked = uiState.audioVisualizerEnabled,
+                                    onCheckedChange = {
+                                        settingsViewModel.setAudioVisualizerEnabled(it)
+                                    },
+                                    leadingIcon = {
+                                        Icon(
+                                            Icons.Rounded.GraphicEq,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.secondary,
+                                        )
+                                    },
+                                    modifier = Modifier.settingHighlight(
+                                        "item_playback_audio_visualizer",
                                         highlightKey,
                                     ),
                                 )

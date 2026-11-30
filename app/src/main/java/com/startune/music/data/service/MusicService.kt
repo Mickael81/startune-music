@@ -1,4 +1,4 @@
-﻿package com.startune.music.data.service
+package com.startune.music.data.service
 
 import android.app.BackgroundServiceStartNotAllowedException
 import android.app.ForegroundServiceStartNotAllowedException
@@ -490,6 +490,12 @@ class MusicService : MediaSessionService() {
         serviceScope.launch {
             userPreferencesRepository.audioOutputModeFlow.collect { mode ->
                 engine.setAudioOutputMode(mode)
+            }
+        }
+
+        serviceScope.launch {
+            userPreferencesRepository.audioVisualizerEnabledFlow.collect { enabled ->
+                engine.setAudioVisualizerEnabled(enabled)
             }
         }
 

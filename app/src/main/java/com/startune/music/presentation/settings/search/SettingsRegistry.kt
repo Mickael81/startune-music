@@ -563,6 +563,18 @@ object SettingsRegistry {
                 onToggle = { viewModel, checked -> viewModel.setKeepPlayingInBackground(checked) }
             ),
             SettingSpec(
+                id = "playback_audio_visualizer",
+                itemKey = "item_playback_audio_visualizer",
+                titleRes = R.string.setcat_audio_visualizer_title,
+                subtitleRes = R.string.setcat_audio_visualizer_subtitle,
+                category = SettingsCategory.PLAYBACK,
+                subscreenRoute = Screen.SettingsCategory.createRoute("playback"),
+                type = SettingType.SWITCH,
+                keywordsStatic = listOf("visualizer", "audio bars", "bars", "waveform", "spectrum", "full player"),
+                getValue = { it.audioVisualizerEnabled },
+                onToggle = { viewModel, checked -> viewModel.setAudioVisualizerEnabled(checked) }
+            ),
+            SettingSpec(
                 id = "playback_restore_last_position",
                 itemKey = "item_playback_restore_last_position",
                 titleRes = R.string.setcat_restore_last_position_title,

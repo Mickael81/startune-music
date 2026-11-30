@@ -180,6 +180,7 @@ constructor(
         val KEEP_SCREEN_AWAKE_WHILE_PLAYING =
                 booleanPreferencesKey("keep_screen_awake_while_playing")
         val IS_CROSSFADE_ENABLED = booleanPreferencesKey("is_crossfade_enabled")
+        val AUDIO_VISUALIZER_ENABLED = booleanPreferencesKey("audio_visualizer_enabled")
         val AUDIO_OUTPUT_MODE = stringPreferencesKey("audio_output_mode_v1")
         val SMART_CROSSFADE_ENABLED = booleanPreferencesKey("smart_crossfade_enabled")
         val HI_FI_MODE_ENABLED = booleanPreferencesKey("hi_fi_mode_enabled")
@@ -1330,6 +1331,11 @@ constructor(
                 preferences[PreferencesKeys.QUEUE_AWARE_NEXT] ?: false
             }
 
+    val audioVisualizerEnabledFlow: Flow<Boolean> =
+            dataStore.data.map { preferences ->
+                preferences[PreferencesKeys.AUDIO_VISUALIZER_ENABLED] ?: false
+            }
+
     val keepScreenAwakeWhilePlayingFlow: Flow<Boolean> =
             dataStore.data.map { preferences ->
                 preferences[PreferencesKeys.KEEP_SCREEN_AWAKE_WHILE_PLAYING] ?: false
@@ -2110,6 +2116,12 @@ constructor(
     suspend fun setQueueAwareNext(enabled: Boolean) {
         dataStore.edit { preferences ->
             preferences[PreferencesKeys.QUEUE_AWARE_NEXT] = enabled
+        }
+    }
+
+    suspend fun setAudioVisualizerEnabled(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[PreferencesKeys.AUDIO_VISUALIZER_ENABLED] = enabled
         }
     }
 
