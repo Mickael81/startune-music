@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -46,6 +47,7 @@ import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -192,23 +194,14 @@ private fun RecapSummaryCard(slide: RecapSlide.Summary, palette: RecapPalette) {
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(20.dp)
-                                .clip(MaterialShapes.Cookie9Sided.toShape())
-                                .background(ink),
-                        )
-                        Spacer(Modifier.size(8.dp))
-                        Text(
-                            text = stringResource(R.string.recap_intro_kicker),
-                            style = MaterialTheme.typography.labelLarge,
-                            fontFamily = rememberRecapFlexFont(weight = 680, width = 110f),
-                            color = ink.copy(alpha = 0.85f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
+                    Text(
+                        text = stringResource(R.string.recap_intro_kicker),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontFamily = rememberRecapFlexFont(weight = 680, width = 110f),
+                        color = ink.copy(alpha = 0.85f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                     RecapHeadline(
                         text = recapSummaryTitle(slide.range, slide.year, slide.endDate, slide.isSoFar),
                         color = ink,
@@ -242,13 +235,15 @@ private fun RecapSummaryCard(slide: RecapSlide.Summary, palette: RecapPalette) {
                             style = MaterialTheme.typography.labelLarge,
                             color = ink.copy(alpha = 0.78f)
                         )
-                        Text(
+                        // A headline stat, so it shrinks to fit like the
+                        // minutes next to it instead of cutting off.
+                        RecapHeadline(
                             text = genre,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontFamily = rememberRecapFlexFont(weight = 800, width = 108f),
                             color = ink,
+                            maxFontSize = 22.sp,
+                            minFontSize = 14.sp,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            weight = 800
                         )
                     }
                 }
@@ -275,16 +270,30 @@ private fun RecapSummaryCard(slide: RecapSlide.Summary, palette: RecapPalette) {
                     }
                 }
             }
-            Text(
-                text = stringResource(R.string.recap_summary_footer),
-                style = MaterialTheme.typography.labelMedium,
-                fontFamily = rememberRecapFlexFont(weight = 700, width = 110f),
-                color = ink.copy(alpha = 0.6f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
+            // Brand lockup: the app mark left of the wordmark, in the same ink.
+            // The monochrome mark fills ~85% of its canvas, so at 16.dp the
+            // visible mark matches the label text beside it.
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    painter = painterResource(R.mipmap.ic_launcher_monochrome),
+                    contentDescription = null,
+                    tint = ink.copy(alpha = 0.6f),
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = stringResource(R.string.recap_summary_footer),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontFamily = rememberRecapFlexFont(weight = 700, width = 110f),
+                    color = ink.copy(alpha = 0.6f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             }
     }
 }

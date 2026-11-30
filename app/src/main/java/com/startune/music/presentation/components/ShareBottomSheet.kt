@@ -885,6 +885,9 @@ private fun ShareableCard(
             Spacer(Modifier.height(12.dp))
 
             // ── STARTUNE MUSIC watermark pill ───────────────────────────
+            // The app mark sits left of the wordmark, inside the same pill.
+            // The monochrome mark fills ~85% of its canvas, so at 14.dp the
+            // visible mark matches the 11.sp text beside it.
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
@@ -892,13 +895,24 @@ private fun ShareableCard(
                     .padding(horizontal = 12.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "STARTUNE MUSIC",
-                    fontFamily = RoundedSans,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 11.sp,
-                    color = cardScheme.onSurface
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        painter = painterResource(R.mipmap.ic_launcher_monochrome),
+                        contentDescription = null,
+                        tint = cardScheme.onSurface,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        text = "STARTUNE MUSIC",
+                        fontFamily = RoundedSans,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp,
+                        color = cardScheme.onSurface
+                    )
+                }
             }
         }
     }

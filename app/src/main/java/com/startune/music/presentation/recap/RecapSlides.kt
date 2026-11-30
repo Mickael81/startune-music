@@ -169,11 +169,13 @@ private fun IntroSlide(
             contentAlignment = Alignment.Center
         ) {
             RecapMorphBlob(color = palette.accent, active = isActive, modifier = Modifier.fillMaxSize())
+            // The floor must fit the longest month name: at 48.sp "November"
+            // did not fit the blob and cut off with an ellipsis.
             RecapHeadline(
                 text = recapHeroLabel(slide.range, slide.year, slide.endDate),
                 color = palette.onAccent,
                 maxFontSize = 104.sp,
-                minFontSize = 48.sp,
+                minFontSize = 24.sp,
                 maxLines = 1,
                 weight = 950,
                 textAlign = TextAlign.Center,
