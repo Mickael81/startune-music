@@ -211,6 +211,22 @@ class DailyMixStateHolder @Inject constructor(
     }
 
 
+    fun updateYourMix(
+        favoriteSongIdsFlow: kotlinx.coroutines.flow.Flow<Set<String>>,
+        limit: Int
+    ) {
+        updateJob?.cancel()
+        updateJob = scope?.launch(Dispatchers.IO) {
+            val allSongs = musicRepository.getAllSongsOnce()
+            if (allSongs.isNotEmpty()) {
+                val favoriteIds = favoriteSongIdsFlow.first()
+                val yourMix = generateYourMixExcludingRemoved(allSongs, favoriteIds, limit)
+                _yourMixSongs.value = yourMix.toImmutableList()
+                userPreferencesRepository.saveYourMixSongIds(yourMix.map { it.id })
+            }
+        }
+    }
+
     /**
      * Update the daily mix with new songs.
      * Uses getAllSongsOnce() to load songs on-demand instead of keeping a permanent subscription.
@@ -246,7 +262,7 @@ class DailyMixStateHolder @Inject constructor(
                 }
             }
 
-            val yourMixLimit = 60
+            val yourMixLimit = userPreferencesRepository.forYouMixSongCountFlow.first()
             val yourMix = generateYourMixExcludingRemoved(allSongs, favoriteIds, yourMixLimit)
             _yourMixSongs.value = yourMix.toImmutableList()
             userPreferencesRepository.saveYourMixSongIds(yourMix.map { it.id })

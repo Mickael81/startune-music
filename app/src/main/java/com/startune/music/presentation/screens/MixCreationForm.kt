@@ -283,7 +283,8 @@ fun EditMixForm(
     onDismiss: () -> Unit,
     onSave: (String, MixRule, Int, List<Long>, List<String>, String?, Int?, String?, Float, Float, Float) -> Unit,
     playerViewModel: PlayerViewModel,
-    initial: MixFormInitial = MixFormInitial()
+    initial: MixFormInitial = MixFormInitial(),
+    isForYouMix: Boolean = false
 ) {
     val transitionState = remember { MutableTransitionState(false) }
     transitionState.targetState = visible
@@ -307,7 +308,8 @@ fun EditMixForm(
                     onCreate = onSave,
                     playerViewModel = playerViewModel,
                     initial = initial,
-                    isEdit = true
+                    isEdit = true,
+                    isForYouMix = isForYouMix
                 )
             }
         }
@@ -355,7 +357,8 @@ private fun CreateMixFormContent(
     onCreate: (String, MixRule, Int, List<Long>, List<String>, String?, Int?, String?, Float, Float, Float) -> Unit,
     playerViewModel: PlayerViewModel,
     initial: MixFormInitial = MixFormInitial(),
-    isEdit: Boolean = false
+    isEdit: Boolean = false,
+    isForYouMix: Boolean = false
 ) {
     val context = LocalContext.current
     val artists by playerViewModel.artistsFlow.collectAsStateWithLifecycle()
@@ -399,9 +402,9 @@ private fun CreateMixFormContent(
 
 
 
-    val canCreate = mixName.isNotBlank() &&
+    val canCreate = isForYouMix || (mixName.isNotBlank() &&
         (selectedRule != MixRule.ARTISTS || selectedArtistIds.isNotEmpty()) &&
-        (selectedRule != MixRule.GENRES || effectiveGenres.isNotEmpty())
+        (selectedRule != MixRule.GENRES || effectiveGenres.isNotEmpty()))
 
 
     Scaffold(
@@ -482,6 +485,7 @@ private fun CreateMixFormContent(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
+                if (!isForYouMix) {
                 OutlinedTextField(
                     value = mixName,
                     onValueChange = { mixName = it },
@@ -502,6 +506,7 @@ private fun CreateMixFormContent(
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
+                }
 
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -581,6 +586,7 @@ private fun CreateMixFormContent(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                if (!isForYouMix) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -611,6 +617,7 @@ private fun CreateMixFormContent(
                         onRuleSelected = { selectedRule = it },
                         onDismiss = { showRuleSheet = false }
                     )
+                }
                 }
 
                 AnimatedVisibility(visible = selectedRule == MixRule.ARTISTS) {

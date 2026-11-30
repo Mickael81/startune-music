@@ -1442,8 +1442,18 @@ class PlayerViewModel @Inject constructor(
         dailyMixStateHolder.removeSongsFromDailyMix(songIds)
     }
 
+    val forYouMixSongCount: StateFlow<Int> = userPreferencesRepository.forYouMixSongCountFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 60)
+
     fun removeFromYourMix(songId: String) {
         dailyMixStateHolder.removeFromYourMix(songId, favoriteSongIds)
+    }
+
+    fun setForYouMixSongCount(count: Int) {
+        viewModelScope.launch {
+            userPreferencesRepository.setForYouMixSongCount(count)
+            dailyMixStateHolder.updateYourMix(favoriteSongIds, count)
+        }
     }
 
     /**

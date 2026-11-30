@@ -30,7 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added an opt-in setting to group local albums by title instead of by album artist.
 - Album titles now scroll when they are too long to fit, in lists and on detail screens.
 - The add-to-playlist picker now offers a grid view with checkboxes.
-- For You Mix is now fully automatic with a fixed size, and its song-count edit is removed.
 - On wide screens the Your Mix header and album collage now sit side by side.
 
 ## [2.0.1] - 2026-11-24
