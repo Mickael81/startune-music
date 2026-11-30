@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.shape.CircleShape
@@ -134,6 +135,16 @@ fun HomeGradientTopBar(
                     ),
                     onClick = onBetaClick
                 ) {
+                    // The app mark sits left of the wordmark, inside the same pill.
+                    // The monochrome mark fills ~85% of its canvas, so at 18.dp the
+                    // visible mark matches the title text beside it.
+                    Icon(
+                        painter = painterResource(R.mipmap.ic_launcher_monochrome),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
                     Text(
                         text = stringResource(R.string.app_name),
                         style = MaterialTheme.typography.titleSmall,
