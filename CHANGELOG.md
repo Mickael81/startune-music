@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Share cards now show the app icon next to the Startune Music wordmark.
 - The recap share card no longer shows the decorative shape beside the Startune Recap label.
 - The Home header pill now shows the app icon next to the Startune Music wordmark.
+- The gaps between the Home sections now match at 24.dp.
 - Tapping the playback source under Now Playing opens that album, artist, playlist or mix, and a source name too long for the bar now scrolls instead of cutting off.
 
 ## [2.0.1] - 2026-11-24

@@ -825,16 +825,19 @@ fun YourMixHeader(
 
     val titleStyle = rememberYourMixTitleStyle()
 
+    // The header carries no vertical inset: the list spacing alone is the
+    // section gap, so Jump back in to For You reads the same 24.dp as every
+    // other section gap below it.
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(256.dp)
-            .padding(16.dp)
+            .padding(horizontal = 16.dp)
     ) {
         Column(
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(top = 16.dp, start = 12.dp)
+                .padding(start = 12.dp)
                 .clickable(onClick = onOpenDetails)
         ) {
             Text(
