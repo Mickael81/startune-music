@@ -1,8 +1,22 @@
 ﻿# Release Checklist
 
 Startune Music releases are shipped from `main` by the release
-workflow: checks first, then the release. The release
-candidate passes local checks and a basic device smoke test before tagging.
+workflow after merging pending Crowdin translations: checks first, then
+the release. The release candidate passes local checks and a basic
+device smoke test before tagging.
+
+## Translations (Crowdin GitHub Integration)
+
+Translations are synced via Crowdin's native [GitHub Integration](https://support.crowdin.com/github-integration/)
+using `crowdin.yml` in the repository root:
+
+- Source XML changes pushed to `main` sync to Crowdin automatically.
+- Crowdin pushes updated translations to the `l10n_main` service branch and
+  opens a pull request against `main` (commit messages include `[ci skip]` to
+  avoid unnecessary intermediate builds).
+- Before cutting a release, review and **squash-merge** the `l10n_main` PR into
+  `main`, then delete the `l10n_main` branch (Crowdin recreates it on the next
+  sync). Treat Crowdin as the source of truth after the initial one-time import.
 
 ## Release Workflow
 

@@ -35,7 +35,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The search bar on the Search page now lines up with the content below it at 20.dp on both sides, and the search results list and filter chips use the same 20.dp inset.
 - The beta info sheet now shows the installed version in its welcome title and tells beta builds apart from stable releases by version instead of build type.
 - The nightly builds section in the beta info sheet now describes the weekly beta builds instead.
-- The Help translate link is removed from About, and Crowdin is no longer used for translations.
 - Genre cards now have a randomized corner radius per card, between slightly rounded and very rounded, so each genre has its own outline.
 - The queue list scrollbar now stays visible, like the Library and playlist lists, instead of fading out when idle.
 - The Library Artists, Playlists and Genres grids now show a scrollbar like their list views, instead of never showing one.

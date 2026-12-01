@@ -142,10 +142,11 @@ android {
     lint {
         checkReleaseBuilds = false
         // Baseline snapshots the pre-existing lint state (2026-11-11:
-        // 1829 MissingTranslation, 146 ExtraTranslation, plus upstream
-        // issues). The checks workflow fails only on NEW issues.
-        // Regenerate with ./gradlew :app:updateLintBaseline after
-        // translations change, never hand-edit it.
+        // 1829 MissingTranslation, 146 ExtraTranslation from the stale
+        // Crowdin translations, plus upstream issues). The checks
+        // workflow fails only on NEW issues. Regenerate with
+        // ./gradlew :app:updateLintBaseline after Crowdin sync
+        // refreshes translations, never hand-edit it.
         baseline = file("lint-baseline.xml")
     }
 

@@ -549,6 +549,8 @@
     <string name="toast_download_started">Download started</string>
     <string name="toast_removed_dislike">Removed dislike</string>
     <string name="about_link_source_subtitle" translatable="false">github.com/abdrhmniqbal/startune-music</string>
+    <string name="about_link_translate_title">Help translate</string>
+    <string name="about_link_translate_subtitle">Contribute translations on Crowdin</string>
     <string name="about_link_source_title">Source code</string>
     <string name="about_project_subtitle">Source, releases, and community entry points.</string>
     <string name="about_project_title">Project</string>
