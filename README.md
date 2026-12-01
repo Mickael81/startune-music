@@ -145,8 +145,6 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:lintDebug
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:testDebugUnitTest
 ```
 
-Translations are managed on Crowdin: https://crowdin.com/project/startune-music/
-
 Release process: [docs/RELEASE.md](docs/RELEASE.md)
 
 Privacy policy: [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md)

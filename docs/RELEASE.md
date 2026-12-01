@@ -1,7 +1,7 @@
 ﻿# Release Checklist
 
 Startune Music releases are shipped from `main` by the release
-workflow: Crowdin sync first, then checks, then the release. The release
+workflow: checks first, then the release. The release
 candidate passes local checks and a basic device smoke test before tagging.
 
 ## Release Workflow
@@ -10,17 +10,14 @@ Run the `Release` workflow from the Actions tab on the `main`
 branch, with the version from `gradle.properties` (for example `2.0.0-beta`).
 It runs, in order:
 
-1. **Crowdin sync**: uploads the current `res/values` strings and downloads
-   the latest translations, committing them to `main`.
-2. **Checks**: compile, lint, unit tests (the same gate as PR checks).
-3. **Release**: verifies the input version matches `gradle.properties`,
+1. **Checks**: compile, lint, unit tests (the same gate as PR checks).
+2. **Release**: verifies the input version matches `gradle.properties`,
    builds the signed ABI-split release APKs, creates the `v<version>` tag
    and the GitHub release, then attaches the `CHANGELOG.md` section for
    the version as the release notes.
 
 Required repository secrets:
 
-- `CROWDIN_PROJECT_ID` and `CROWDIN_PERSONAL_TOKEN` (Crowdin project API).
 - Signing, one keystore for beta and stable (Iqbal's decision
   2026-11-11): `ANDROID_KEYSTORE_BASE64` + `ANDROID_KEYSTORE_PASSWORD` +
   `ANDROID_KEY_ALIAS` + `ANDROID_KEY_PASSWORD` in the `main` environment.

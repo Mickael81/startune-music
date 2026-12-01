@@ -50,7 +50,6 @@ import androidx.compose.material.icons.rounded.Balance
 import androidx.compose.material.icons.rounded.DeveloperBoard
 import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -164,7 +163,6 @@ private val AboutMaintainers = listOf(
 )
 
 private const val SourceRepoUrl = "https://github.com/abdrhmniqbal/startune-music"
-private const val CrowdinUrl = "https://crowdin.com/project/startune-music/"
 
 private data class ProjectLink(
     val id: String,
@@ -200,13 +198,6 @@ fun AboutScreen(
             subtitle = stringResource(R.string.about_link_source_subtitle),
             iconRes = R.drawable.github,
             url = SourceRepoUrl,
-        ),
-        ProjectLink(
-            id = "translate",
-            title = stringResource(R.string.about_link_translate_title),
-            subtitle = stringResource(R.string.about_link_translate_subtitle),
-            iconVector = Icons.Outlined.Language,
-            url = CrowdinUrl,
         ),
     )
 
