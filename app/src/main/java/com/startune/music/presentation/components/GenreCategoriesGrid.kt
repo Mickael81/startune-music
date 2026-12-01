@@ -40,7 +40,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.random.Random
 import androidx.media3.common.util.UnstableApi
 import com.startune.music.data.model.Genre
 import com.startune.music.presentation.components.MiniPlayerHeight
@@ -148,7 +150,7 @@ private fun GenreCard(
     val backgroundColor = themeColor.container
     val onBackgroundColor = themeColor.onContainer
 
-    val shape = RoundedCornerShape(20.dp)
+    val shape = remember(genre.id) { randomizedGenreCardShape(genre.id) }
 
     val cardModifier = if (isGridView) {
         Modifier.aspectRatio(1.2f)
@@ -170,7 +172,7 @@ private fun GenreCard(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .clip(RoundedCornerShape(20.dp))
+                .clip(shape)
                 .background(backgroundColor)
         ) {
             val showMoreOptions = onMoreOptionsClick != null && !isSelectionMode
@@ -286,4 +288,21 @@ private fun GenreCard(
             }
         }
     }
+}
+
+/**
+ * One random corner radius per corner, between slightly rounded and very
+ * rounded, so every genre card has its own outline like the design
+ * reference. Seeded from the genre id, so a genre keeps the same shape
+ * across recompositions, scrolling and restarts instead of reshuffling.
+ */
+private fun randomizedGenreCardShape(genreId: String): RoundedCornerShape {
+    val random = Random(genreId.hashCode())
+    fun corner(): Dp = random.nextInt(8, 29).dp
+    return RoundedCornerShape(
+        topStart = corner(),
+        topEnd = corner(),
+        bottomEnd = corner(),
+        bottomStart = corner()
+    )
 }
