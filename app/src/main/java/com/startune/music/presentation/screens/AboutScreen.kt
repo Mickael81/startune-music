@@ -122,6 +122,7 @@ import com.startune.music.presentation.navigation.navigateSafely
 import com.startune.music.presentation.viewmodel.AppUpdateViewModel
 import com.startune.music.presentation.viewmodel.PlayerViewModel
 import kotlinx.coroutines.launch
+import org.json.JSONArray
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 import kotlin.math.roundToInt
 
@@ -147,11 +148,21 @@ private val CoreMaintainer = Contributor(
     githubUrl = "https://github.com/abdrhmniqbal",
 )
 
+private val PixelPlayerOssMaintainer = Contributor(
+    id = "lostf1sh",
+    displayName = "@lostf1sh",
+    role = "PixelPlayerOSS Maintainer",
+    detail = "Maintains PixelPlayerOSS, the open-source fork Startune Music is based on. GitHub and Telegram: @lostf1sh.",
+    avatarUrl = "https://github.com/lostf1sh.png",
+    iconRes = R.drawable.round_developer_board_24,
+    githubUrl = "https://github.com/lostf1sh",
+)
+
 private val OriginalAuthor = Contributor(
     id = "theovilardo",
     displayName = "@theovilardo",
-    role = "Author",
-    detail = "Author of the original PixelPlayer, including the open-source PixelPlayerOSS release.",
+    role = "Author / Non-FOSS Maintainer",
+    detail = "Author and maintainer of the original Google Play / non-FOSS PixelPlayer release.",
     badge = "Original app",
     avatarUrl = "https://github.com/theovilardo.png",
     iconRes = R.drawable.round_developer_board_24,
@@ -160,8 +171,84 @@ private val OriginalAuthor = Contributor(
 
 private val AboutMaintainers = listOf(
     CoreMaintainer,
+    PixelPlayerOssMaintainer,
     OriginalAuthor,
 )
+
+private val MaintainerIds = AboutMaintainers.map { it.id.lowercase() }.toSet()
+
+private data class BundledContributor(
+    val id: String,
+    val displayName: String,
+    val avatarUrl: String?,
+    val profileUrl: String?,
+    val isGitHub: Boolean,
+    val isCrowdin: Boolean,
+    val contributions: Int?,
+)
+
+private fun loadBundledContributors(context: Context): List<BundledContributor> {
+    val rawJson = try {
+        context.assets.open("contributors.json").bufferedReader().use { it.readText() }
+    } catch (_: Exception) {
+        return emptyList()
+    }
+    val array = try {
+        JSONArray(rawJson)
+    } catch (_: Exception) {
+        return emptyList()
+    }
+    val merged = linkedMapOf<String, BundledContributor>()
+    for (i in 0 until array.length()) {
+        val obj = array.optJSONObject(i) ?: continue
+        val rawId = obj.optString("id").trim().lowercase()
+        if (rawId.isEmpty() || rawId in MaintainerIds) continue
+
+        val sourcesArray = obj.optJSONArray("sources")
+        var hasGitHub = false
+        var hasCrowdin = false
+        if (sourcesArray != null) {
+            for (j in 0 until sourcesArray.length()) {
+                when (sourcesArray.optString(j).lowercase()) {
+                    "github" -> hasGitHub = true
+                    "crowdin" -> hasCrowdin = true
+                }
+            }
+        }
+        if (!hasGitHub && !hasCrowdin) continue
+
+        val displayName = obj.optString("displayName").trim().ifEmpty { "@$rawId" }
+        val avatarUrl = obj.optString("avatarUrl").trim().ifEmpty { null }
+        val profileUrl = obj.optString("profileUrl").trim().ifEmpty { null }
+        val contributions = if (obj.has("contributions") && !obj.isNull("contributions")) {
+            obj.optInt("contributions").takeIf { it > 0 }
+        } else {
+            null
+        }
+
+        val existing = merged[rawId]
+        if (existing != null) {
+            merged[rawId] = existing.copy(
+                avatarUrl = existing.avatarUrl ?: avatarUrl,
+                profileUrl = existing.profileUrl ?: profileUrl,
+                isGitHub = existing.isGitHub || hasGitHub,
+                isCrowdin = existing.isCrowdin || hasCrowdin,
+                contributions = existing.contributions ?: contributions,
+            )
+        } else {
+            merged[rawId] = BundledContributor(
+                id = rawId,
+                displayName = displayName,
+                avatarUrl = avatarUrl,
+                profileUrl = profileUrl,
+                isGitHub = hasGitHub,
+                isCrowdin = hasCrowdin,
+                contributions = contributions,
+            )
+        }
+    }
+    return merged.values.toList()
+}
 
 private const val SourceRepoUrl = "https://github.com/abdrhmniqbal/startune-music"
 private const val CrowdinUrl = "https://crowdin.com/project/startune-music/"
@@ -191,6 +278,29 @@ fun AboutScreen(
         packageInfo.versionName ?: "N/A"
     } catch (_: Exception) {
         "N/A"
+    }
+
+    val bundledContributors = remember(context) { loadBundledContributors(context) }
+    val contributorRoleText = stringResource(R.string.about_role_contributor)
+    val translatorRoleText = stringResource(R.string.about_role_translator)
+    val bothRoleText = stringResource(R.string.about_role_contributor_and_translator)
+    val aboutContributors = remember(bundledContributors, contributorRoleText, translatorRoleText, bothRoleText) {
+        bundledContributors.map { item ->
+            val roleLabel = when {
+                item.isGitHub && item.isCrowdin -> bothRoleText
+                item.isGitHub -> contributorRoleText
+                else -> translatorRoleText
+            }
+            Contributor(
+                id = item.id,
+                displayName = item.displayName,
+                role = roleLabel,
+                avatarUrl = item.avatarUrl,
+                iconRes = R.drawable.rounded_person_24,
+                githubUrl = item.profileUrl,
+                contributions = item.contributions,
+            )
+        }
     }
 
     val projectLinks = listOf(
@@ -462,6 +572,34 @@ fun AboutScreen(
                     showContributionCount = false,
                     onCardClick = contributor.githubUrl?.let { url -> { openUrl(context, url) } },
                 )
+            }
+
+            if (aboutContributors.isNotEmpty()) {
+                item(key = "contributor_title") {
+                    AboutSectionHeader(
+                        title = stringResource(R.string.about_contributor_title),
+                        subtitle = stringResource(R.string.about_contributor_subtitle),
+                        modifier = Modifier.padding(top = 24.dp),
+                    )
+                }
+
+                itemsIndexed(
+                    items = aboutContributors,
+                    key = { _, contributor -> "contributor_${contributor.id}" },
+                ) { index, contributor ->
+                    val isCrowdinOnly = contributor.githubUrl?.contains("crowdin.com", ignoreCase = true) == true
+                    ContributorCard(
+                        contributor = contributor,
+                        shape = expressiveListShape(index = index, count = aboutContributors.size),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                            .padding(top = if (index == 0) 0.dp else 3.dp),
+                        showContributionCount = contributor.contributions != null,
+                        trailingIconVector = if (isCrowdinOnly) Icons.Outlined.Language else null,
+                        onCardClick = contributor.githubUrl?.let { url -> { openUrl(context, url) } },
+                    )
+                }
             }
 
             item(key = "bottom_spacer") {
@@ -757,6 +895,7 @@ private fun ContributorCard(
     shape: AbsoluteSmoothCornerShape,
     modifier: Modifier = Modifier,
     showContributionCount: Boolean,
+    trailingIconVector: ImageVector? = null,
     onCardClick: (() -> Unit)? = null,
 ) {
     val clickableModifier = if (onCardClick != null) {
@@ -844,11 +983,25 @@ private fun ContributorCard(
                 }
             }
 
-            SocialIconButton(
-                painterRes = R.drawable.github,
-                contentDescription = stringResource(R.string.cd_open_github_profile),
-                url = contributor.githubUrl,
-            )
+            if (trailingIconVector != null && !contributor.githubUrl.isNullOrBlank()) {
+                val context = LocalContext.current
+                IconButton(
+                    onClick = { openUrl(context, contributor.githubUrl) },
+                    modifier = Modifier.size(40.dp),
+                ) {
+                    Icon(
+                        imageVector = trailingIconVector,
+                        contentDescription = stringResource(R.string.cd_open_profile),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            } else {
+                SocialIconButton(
+                    painterRes = R.drawable.github,
+                    contentDescription = stringResource(R.string.cd_open_github_profile),
+                    url = contributor.githubUrl,
+                )
+            }
         }
     }
 }
