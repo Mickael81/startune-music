@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Genre cards now have a randomized corner radius per card, between slightly rounded and very rounded, so each genre has its own outline.
 - The queue list scrollbar now stays visible, like the Library and playlist lists, instead of fading out when idle.
 - The Library Artists, Playlists and Genres grids now show a scrollbar like their list views, instead of never showing one.
+- The For You Mix hero on Home now uses a dedicated layout per collage pattern, with its own title style, shuffle placement and album-art arrangement, instead of one shared header and collage.
 - Album titles now scroll when they are too long to fit, in lists and on detail screens.
 - The add-to-playlist picker now offers a grid view with checkboxes.
 - On wide screens the Your Mix header and album collage now sit side by side.

@@ -34,7 +34,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeExtendedFloatingActionButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -61,17 +60,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.ExperimentalTextApi
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavController
@@ -85,7 +77,7 @@ import com.startune.music.data.model.PlaybackSource
 import com.startune.music.data.model.PlayedEntityType
 import com.startune.music.data.preferences.CollagePattern
 import com.startune.music.data.stats.StatsTimeRange
-import com.startune.music.presentation.components.AlbumArtCollage
+import com.startune.music.presentation.components.YourMixHeroSection
 import com.startune.music.presentation.components.AutoScrollingText
 import com.startune.music.presentation.components.BetaInfoBottomSheet
 import com.startune.music.presentation.components.ChangelogBottomSheet
@@ -486,10 +478,10 @@ fun HomeScreen(
                                 )
                             }
                         }
-                    } else if (useNavigationRail) {
+                    } else {
                         item(
-                            key = "your_mix_hero_wide",
-                            contentType = "your_mix_hero_wide"
+                            key = "your_mix_hero",
+                            contentType = "your_mix_hero"
                         ) {
                             val basePattern = settingsUiState.collagePattern
                             val isAutoRotate = settingsUiState.collageAutoRotate
@@ -505,62 +497,12 @@ fun HomeScreen(
                                 basePattern
                             }
 
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(modifier = Modifier.weight(0.46f)) {
-                                    YourMixHeader(
-                                        song = yourMixSubtitle,
-                                        isShuffleEnabled = isShuffleEnabled,
-                                        onOpenDetails = {
-                                            navController.navigateSafely(Screen.MixDetail.createRoute(MixIds.FOR_YOU))
-                                        },
-                                        onPlayShuffled = {
-                                            if (usesFallbackHomeMix) {
-                                                playerViewModel.shuffleAllSongs(queueName = "For You Mix", playbackSource = forYouMixSource)
-                                            } else {
-                                                playerViewModel.playSongsShuffled(
-                                                    songsToPlay = yourMixSongs,
-                                                    queueName = "For You Mix",
-                                                    startAtZero = true,
-                                                    playbackSource = forYouMixSource,
-                                                )
-                                            }
-                                        }
-                                    )
-                                }
-                                Box(modifier = Modifier.weight(0.54f)) {
-                                    AlbumArtCollage(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        songs = yourMixSongs,
-                                        padding = 12.dp,
-                                        height = 290.dp,
-                                        pattern = activePattern,
-                                        onSongLongClick = { song ->
-                                            songForOptions = HomeSongOptions(song, yourMixSongs, "For You Mix", forYouMixSource)
-                                        },
-                                        onSongClick = { song ->
-                                            if (usesFallbackHomeMix) {
-                                                playerViewModel.showAndPlaySongFromLibrary(song, queueName = "For You Mix", playbackSource = forYouMixSource)
-                                            } else {
-                                                playerViewModel.showAndPlaySong(song, yourMixSongs, "For You Mix", playbackSource = forYouMixSource)
-                                            }
-                                        }
-                                    )
-                                }
-                            }
-                        }
-                    } else {
-                        item(
-                            key = "your_mix_header",
-                            contentType = "your_mix_header"
-                        ) {
-                            YourMixHeader(
-                                song = yourMixSubtitle,
+                            YourMixHeroSection(
+                                songs = yourMixSongs,
+                                subtitle = yourMixSubtitle,
+                                pattern = activePattern,
                                 isShuffleEnabled = isShuffleEnabled,
+                                isWideLayout = useNavigationRail,
                                 onOpenDetails = {
                                     navController.navigateSafely(Screen.MixDetail.createRoute(MixIds.FOR_YOU))
                                 },
@@ -575,33 +517,7 @@ fun HomeScreen(
                                             playbackSource = forYouMixSource,
                                         )
                                     }
-                                }
-                            )
-                        }
-                        item(
-                            key = "album_art_collage",
-                            contentType = "album_art_collage"
-                        ) {
-                            val basePattern = settingsUiState.collagePattern
-                            val isAutoRotate = settingsUiState.collageAutoRotate
-                            val patterns = remember { CollagePattern.entries }
-
-                            val activePattern = if (isAutoRotate) {
-                                var rotationIndex by rememberSaveable { mutableIntStateOf(-1) }
-                                LaunchedEffect(Unit) { rotationIndex++ }
-                                remember(rotationIndex) {
-                                    patterns[rotationIndex.coerceAtLeast(0) % patterns.size]
-                                }
-                            } else {
-                                basePattern
-                            }
-
-                            AlbumArtCollage(
-                                modifier = Modifier.fillMaxWidth(),
-                                songs = yourMixSongs,
-                                padding = 14.dp,
-                                height = 400.dp,
-                                pattern = activePattern,
+                                },
                                 onSongClick = { song ->
                                     if (usesFallbackHomeMix) {
                                         playerViewModel.showAndPlaySongFromLibrary(song, queueName = "For You Mix", playbackSource = forYouMixSource)
@@ -890,76 +806,6 @@ private fun YourMixEmptyPlaceholder(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun YourMixHeader(
-    song: String,
-    isShuffleEnabled: Boolean = false,
-    onOpenDetails: () -> Unit,
-    onPlayShuffled: () -> Unit
-) {
-    val buttonCorners = 68.dp
-    val colors = MaterialTheme.colorScheme
-
-    val titleStyle = rememberYourMixTitleStyle()
-
-    // The header carries no vertical inset: the list spacing alone is the
-    // section gap, so Jump back in to For You reads the same 24.dp as every
-    // other section gap below it.
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(256.dp)
-            .padding(horizontal = 16.dp)
-    ) {
-        Column(
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(start = 12.dp)
-                .clickable(onClick = onOpenDetails)
-        ) {
-            Text(
-                text = stringResource(R.string.home_your_mix_title),
-                style = titleStyle,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier
-            )
-
-            Text(
-                text = song,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                modifier = Modifier.padding(start = 8.dp)
-            )
-        }
-        LargeExtendedFloatingActionButton(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 12.dp),
-            onClick = onPlayShuffled,
-            containerColor = if (isShuffleEnabled) colors.primary else colors.tertiaryContainer,
-            contentColor = if (isShuffleEnabled) colors.onPrimary else colors.onTertiaryContainer,
-            shape = AbsoluteSmoothCornerShape(
-                cornerRadiusTL = buttonCorners,
-                smoothnessAsPercentTR = 60,
-                cornerRadiusBR = buttonCorners,
-                smoothnessAsPercentTL = 60,
-                cornerRadiusBL = buttonCorners,
-                smoothnessAsPercentBR = 60,
-                cornerRadiusTR = buttonCorners,
-                smoothnessAsPercentBL = 60,
-            )
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.rounded_shuffle_24),
-                contentDescription = stringResource(R.string.cd_shuffle_play),
-                modifier = Modifier.size(36.dp)
-            )
-        }
-    }
-}
-
-
 @Composable
 fun SongListItemFavs(
     modifier: Modifier = Modifier,
@@ -1060,30 +906,4 @@ fun SongListItemFavsWrapper(
         isCurrentSong = song.id == stablePlayerState.currentSong?.id,
         onClick = onClick
     )
-}
-
-
-@OptIn(ExperimentalTextApi::class)
-@Composable
-private fun rememberYourMixTitleStyle(): TextStyle {
-    return remember {
-        TextStyle(
-            fontFamily = FontFamily(
-                Font(
-                    resId = R.font.gflex_variable,
-                    variationSettings = FontVariation.Settings(
-                        FontVariation.weight(636),
-                        FontVariation.width(152f),
-                        FontVariation.Setting("ROND", 50f),
-                        FontVariation.Setting("XTRA", 520f),
-                        FontVariation.Setting("YOPQ", 90f),
-                        FontVariation.Setting("YTLC", 505f)
-                    )
-                )
-            ),
-            fontWeight = FontWeight(760),
-            fontSize = 64.sp,
-            lineHeight = 62.sp
-        )
-    }
 }
