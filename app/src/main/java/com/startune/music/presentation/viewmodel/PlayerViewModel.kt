@@ -4308,7 +4308,7 @@ class PlayerViewModel @Inject constructor(
                         ),
                     )
                     .setMessage(context.getString(R.string.delete_songs_permanent_message))
-                    .setPositiveButton(context.getString(R.string.delete_action)) { _, _ ->
+                    .setPositiveButton(context.getString(R.string.action_delete)) { _, _ ->
                         userChoice.complete(true)
                     }
                     .setNegativeButton(context.getString(R.string.cancel)) { _, _ ->

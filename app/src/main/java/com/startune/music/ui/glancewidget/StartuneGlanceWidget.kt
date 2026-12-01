@@ -1240,7 +1240,7 @@ class StartuneGlanceWidget : GlanceAppWidget() {
         ) {
             Image(
                 provider = ImageProvider(if (isPlaying) R.drawable.rounded_pause_24 else R.drawable.rounded_play_arrow_24),
-                contentDescription = context.getString(if (isPlaying) R.string.cd_pause else R.string.cd_play),
+                contentDescription = context.getString(if (isPlaying) R.string.cd_pause else R.string.play_playback),
                 modifier = GlanceModifier.size(iconSize),
                 colorFilter = ColorFilter.tint(iconColor)
             )

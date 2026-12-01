@@ -780,7 +780,7 @@ fun ExperimentalSettingsScreen(
                                        if (isSelected) {
                                             Icon(
                                                 imageVector = Icons.Rounded.LinearScale,
-                                                contentDescription = stringResource(R.string.presentation_batch_f_cd_selected),
+                                                contentDescription = stringResource(R.string.color_scheme_selected),
                                                 tint = MaterialTheme.colorScheme.primary
                                             )
                                        }
@@ -811,7 +811,7 @@ fun ExperimentalSettingsScreen(
         }
 
         CollapsibleCommonTopBar(
-            title = stringResource(R.string.presentation_batch_f_exp_screen_title),
+            title = stringResource(R.string.setcat_experimental_title),
             collapseFraction = collapseFraction,
             headerHeight = currentTopBarHeightDp,
             onBackClick = onNavigationIconClick

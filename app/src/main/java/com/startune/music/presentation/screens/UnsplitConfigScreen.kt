@@ -397,7 +397,7 @@ private fun UnsplitChip(
         trailingIcon = {
             Icon(
                 imageVector = Icons.Rounded.Close,
-                contentDescription = stringResource(R.string.cd_remove),
+                contentDescription = stringResource(R.string.cloud_remove_download),
                 modifier = Modifier.size(18.dp)
             )
         },

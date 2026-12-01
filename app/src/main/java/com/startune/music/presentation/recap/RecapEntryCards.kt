@@ -213,7 +213,7 @@ fun RecapHomeCard(
                 .align(Alignment.TopEnd)
                 .padding(6.dp)
         ) {
-            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.recap_home_card_dismiss))
+            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.dismiss))
         }
     }
 }

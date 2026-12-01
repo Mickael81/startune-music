@@ -500,7 +500,7 @@ fun SettingsCategoryScreen(
                         SettingsCategory.LIBRARY -> {
                             SettingsSubsection(title = stringResource(R.string.setcat_library_structure)) {
                                 SettingsItem(
-                                    title = stringResource(R.string.setcat_excluded_directories_title),
+                                    title = stringResource(R.string.setup_excluded_folders_title),
                                     subtitle = stringResource(R.string.setcat_excluded_directories_subtitle),
                                     leadingIcon = { Icon(Icons.Outlined.Folder, null, tint = MaterialTheme.colorScheme.secondary) },
                                     trailingIcon = { Icon(Icons.Rounded.ChevronRight, stringResource(R.string.cd_open), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
@@ -920,7 +920,7 @@ fun SettingsCategoryScreen(
                                     description = stringResource(R.string.setcat_player_theme_desc),
                                     options = mapOf(
                                         ThemePreference.ALBUM_ART to stringResource(R.string.setcat_player_theme_album_art),
-                                        ThemePreference.DYNAMIC to stringResource(R.string.setcat_player_theme_dynamic)
+                                        ThemePreference.DYNAMIC to stringResource(R.string.setcat_color_scheme_title)
                                     ),
                                     selectedKey = uiState.playerThemePreference,
                                     onSelectionChanged = { settingsViewModel.setPlayerThemePreference(it) },
@@ -1106,7 +1106,7 @@ fun SettingsCategoryScreen(
                                 ThemeSelectorItem(
                                     label = stringResource(R.string.setcat_keep_playing_label),
                                     description = stringResource(R.string.setcat_keep_playing_desc),
-                                    options = mapOf("true" to stringResource(R.string.label_on), "false" to stringResource(R.string.label_off)),
+                                    options = mapOf("true" to stringResource(R.string.a11y_toggle_on), "false" to stringResource(R.string.a11y_toggle_off)),
                                     selectedKey = if (uiState.keepPlayingInBackground) "true" else "false",
                                     onSelectionChanged = { settingsViewModel.setKeepPlayingInBackground(it.toBoolean()) },
                                     leadingIcon = { Icon(Icons.Rounded.MusicNote, null, tint = MaterialTheme.colorScheme.secondary) },
@@ -1346,7 +1346,7 @@ fun SettingsCategoryScreen(
                                     ThemeSelectorItem(
                                         label = stringResource(R.string.setcat_gain_mode_label),
                                         description = stringResource(R.string.setcat_gain_mode_desc),
-                                        options = mapOf("track" to stringResource(R.string.setcat_gain_mode_track), "album" to stringResource(R.string.setcat_gain_mode_album)),
+                                        options = mapOf("track" to stringResource(R.string.player_default_track_title), "album" to stringResource(R.string.cd_album_icon)),
                                         selectedKey = if (uiState.replayGainUseAlbumGain) "album" else "track",
                                         onSelectionChanged = { settingsViewModel.setReplayGainUseAlbumGain(it == "album") },
                                         leadingIcon = { Icon(painterResource(R.drawable.rounded_volume_down_24), null, tint = MaterialTheme.colorScheme.secondary) },
@@ -1413,7 +1413,7 @@ fun SettingsCategoryScreen(
                                     description = stringResource(R.string.setcat_audio_output_mode_description),
                                     options = linkedMapOf(
                                         AudioOutputMode.SYSTEM_DEFAULT.storageKey to
-                                            stringResource(R.string.setcat_audio_output_mode_system_default),
+                                            stringResource(R.string.setcat_language_system),
                                         AudioOutputMode.DIRECT.storageKey to
                                             stringResource(R.string.setcat_audio_output_mode_direct),
                                         AudioOutputMode.PCM_FLOAT.storageKey to
@@ -1481,7 +1481,7 @@ fun SettingsCategoryScreen(
                         }
                         SettingsCategory.NOTIFICATIONS -> {
                             SettingsSubsection(
-                                title = stringResource(R.string.setcat_notifications_title)
+                                title = stringResource(R.string.setup_permission_notifications_title)
                             ) {
                                 SwitchSettingItem(
                                     title = stringResource(R.string.setcat_app_update_notifications_title),
@@ -1517,7 +1517,7 @@ fun SettingsCategoryScreen(
                         }
                         SettingsCategory.BEHAVIOR -> {
                             SettingsSubsection(
-                                title = stringResource(R.string.setcat_folders)
+                                title = stringResource(R.string.manage_folders_title)
                             ) {
                                 SwitchSettingItem(
                                     title = stringResource(R.string.setcat_folder_back_gesture_title),
@@ -1562,11 +1562,11 @@ fun SettingsCategoryScreen(
                                     description = stringResource(R.string.setcat_swipe_to_queue_description),
                                     options = linkedMapOf(
                                         SwipeToQueueAction.ADD_TO_QUEUE.storageKey to
-                                            stringResource(R.string.setcat_swipe_to_queue_add),
+                                            stringResource(R.string.action_add_to_queue),
                                         SwipeToQueueAction.PLAY_NEXT.storageKey to
-                                            stringResource(R.string.setcat_swipe_to_queue_next),
+                                            stringResource(R.string.detail_hero_play_next),
                                         SwipeToQueueAction.OFF.storageKey to
-                                            stringResource(R.string.setcat_swipe_to_queue_off)
+                                            stringResource(R.string.a11y_toggle_off)
                                     ),
                                     optionDescriptions = mapOf(
                                         SwipeToQueueAction.ADD_TO_QUEUE.storageKey to
@@ -1604,7 +1604,7 @@ fun SettingsCategoryScreen(
                                         PreviousButtonBehavior.RESTART_TRACK.storageKey to
                                             stringResource(R.string.setcat_previous_button_restart_track),
                                         PreviousButtonBehavior.PREVIOUS_TRACK.storageKey to
-                                            stringResource(R.string.setcat_previous_button_previous_track)
+                                            stringResource(R.string.previous_track)
                                     ),
                                     optionDescriptions = mapOf(
                                         PreviousButtonBehavior.RESTART_TRACK.storageKey to
@@ -1651,7 +1651,7 @@ fun SettingsCategoryScreen(
                                             tint = MaterialTheme.colorScheme.secondary
                                         )
                                     },
-                                    primaryActionLabel = stringResource(R.string.auto_backup_choose_folder),
+                                    primaryActionLabel = stringResource(R.string.cloud_download_export_choose_folder),
                                     onPrimaryAction = { dataStorageFolderPicker.launch(null) },
                                     modifier = Modifier.settingHighlight("item_data_storage_root", highlightKey)
                                 )
@@ -1678,7 +1678,7 @@ fun SettingsCategoryScreen(
                                 label = stringResource(R.string.cache_limit_title),
                                 description = stringResource(R.string.cache_limit_description),
                                 options = mapOf(
-                                    "0" to stringResource(R.string.cache_limit_off),
+                                    "0" to stringResource(R.string.a11y_toggle_off),
                                     "100" to stringResource(R.string.cache_limit_mb, 100),
                                     "250" to stringResource(R.string.cache_limit_mb, 250),
                                     "500" to stringResource(R.string.cache_limit_mb, 500),
@@ -1722,7 +1722,7 @@ fun SettingsCategoryScreen(
                             }
 
                             SettingsSubsection(
-                                title = stringResource(R.string.setcat_restore_backup_section),
+                                title = stringResource(R.string.setup_restore_backup_title),
                             ) {
                                 ActionSettingsItem(
                                     title = stringResource(R.string.setcat_import_backup_title),
@@ -1749,7 +1749,7 @@ fun SettingsCategoryScreen(
                                     label = stringResource(R.string.auto_backup_title),
                                     description = stringResource(R.string.auto_backup_hint),
                                     options = mapOf(
-                                        "0" to stringResource(R.string.auto_backup_off),
+                                        "0" to stringResource(R.string.a11y_toggle_off),
                                         "12" to stringResource(R.string.auto_backup_every_12_hours),
                                         "24" to stringResource(R.string.auto_backup_every_24_hours),
                                         "72" to stringResource(R.string.auto_backup_every_3_days),
@@ -1787,7 +1787,7 @@ fun SettingsCategoryScreen(
                                 )
                             }
 
-                            SettingsSubsection(title = stringResource(R.string.data_storage_section_downloads)) {
+                            SettingsSubsection(title = stringResource(R.string.cloud_downloads_title)) {
                                 SettingsItem(
                                     title = stringResource(R.string.data_storage_manage_downloads_title),
                                     subtitle = stringResource(R.string.cloud_downloads_settings_subtitle),
@@ -1810,7 +1810,7 @@ fun SettingsCategoryScreen(
                                 )
                             }
 
-                            SettingsSubsection(title = stringResource(R.string.data_storage_section_dictionaries)) {
+                            SettingsSubsection(title = stringResource(R.string.dictionaries_title)) {
                                 SettingsItem(
                                     title = stringResource(R.string.dictionaries_title),
                                     subtitle = stringResource(R.string.dictionaries_subtitle),
@@ -1903,7 +1903,7 @@ fun SettingsCategoryScreen(
                                     modifier = Modifier.settingHighlight("item_developer_clear_search_history", highlightKey)
                                 )
                                 SettingsItem(
-                                    title = stringResource(R.string.setcat_battery_optimization_title),
+                                    title = stringResource(R.string.setup_battery_optimization_title),
                                     subtitle = stringResource(R.string.setcat_battery_optimization_subtitle),
                                     leadingIcon = {
                                         Icon(
@@ -2856,7 +2856,7 @@ private fun BackupTransferProgressDialog(progress: BackupTransferProgressUpdate)
         else -> stringResource(R.string.backup_importing)
     }
     val stepText = stringResource(
-        R.string.backup_step_format,
+        R.string.setup_step_format,
         progress.step.coerceAtLeast(1),
         progress.totalSteps
     )
@@ -2904,7 +2904,7 @@ private fun BackupTransferProgressDialog(progress: BackupTransferProgressUpdate)
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = stringResource(R.string.presentation_batch_f_percent, progressPercent),
+                        text = stringResource(R.string.ui_format_percent_d, progressPercent),
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontSize = MaterialTheme.typography.labelLarge.fontSize * 1.4f
                         ),
@@ -3021,7 +3021,7 @@ private fun ImportFileSelectionDialog(
                             CenterAlignedTopAppBar(
                                 title = {
                                     Text(
-                                        text = stringResource(R.string.import_backup_toolbar_title),
+                                        text = stringResource(R.string.setcat_import_backup_title),
                                         style = MaterialTheme.typography.titleMedium.copy(
                                             fontSize = 24.sp,
                                             textGeometricTransform = TextGeometricTransform(scaleX = 1.2f),
@@ -3354,7 +3354,7 @@ private fun PaletteRegenerateSongSheetContent(
                         onClick = onClearSearch,
                         enabled = !isRunning
                     ) {
-                        Icon(Icons.Outlined.ClearAll, contentDescription = stringResource(R.string.cd_clear_search))
+                        Icon(Icons.Outlined.ClearAll, contentDescription = stringResource(R.string.cd_clear_search_query))
                     }
                 }
             },

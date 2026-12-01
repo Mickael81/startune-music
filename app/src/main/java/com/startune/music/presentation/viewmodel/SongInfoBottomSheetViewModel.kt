@@ -152,7 +152,7 @@ class SongInfoBottomSheetViewModel @Inject constructor(
         val provider = getCloudProviderLabel(song.contentUriString)
         return if (provider != null) {
             SongLocationInfo(
-                labelRes = R.string.song_info_label_provider,
+                labelRes = R.string.cd_provider_icon,
                 value = provider,
                 isCloud = true,
             )

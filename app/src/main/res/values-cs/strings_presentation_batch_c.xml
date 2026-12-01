@@ -1,15 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_songs">Skladby</string>
     <string name="library_tab_albums">Alba</string>
-    <string name="library_tab_artists">Interpreti</string>
-    <string name="library_tab_playlists">Playlisty</string>
-    <string name="library_tab_folders">Složky</string>
     <string name="library_tab_liked">Oblíbené</string>
     <string name="library_error_loading_songs">Chyba při načítání skladeb</string>
     <string name="library_error_loading_albums">Chyba při načítání alb</string>
     <string name="library_error_loading_artists">Chyba při načítání interpretů</string>
-    <string name="library_retry">Zkusit znovu</string>
     <string name="library_no_songs_in_library_message">V knihovně se nenašly žádné skladby.</string>
     <string name="library_no_songs_rescan_hint">Pokud máte v zařízení hudbu, zkuste knihovnu znovu prohledat v nastavení.</string>
     <string name="cd_no_songs_in_library">Žádné skladby nenalezeny</string>
@@ -17,7 +12,6 @@
     <string name="cd_create_new_playlist">Vytvořit nový playlist</string>
     <string name="cd_import_m3u_playlist">Importovat playlist M3U</string>
     <string name="cd_locate_current_song">Najít aktuální skladbu</string>
-    <string name="library_storage_filter_all_songs">Všechny skladby</string>
     <string name="library_storage_filter_online">V cloudu</string>
     <string name="library_storage_filter_offline">Místní</string>
     <string name="cd_sort_options">Možnosti řazení</string>
@@ -27,7 +21,6 @@
     <string name="cd_confirm_add_songs">Přidat vybrané skladby</string>
     <string name="song_picker_action_add">Přidat</string>
     <string name="song_picker_search_label">Hledat nebo filtrovat skladby…</string>
-    <string name="song_picker_filter_favorites">Oblíbené</string>
     <string name="song_picker_error_load_failed">Skladby se nepodařilo načíst</string>
     <string name="song_picker_load_more">Načíst další</string>
     <string name="lib_empty_songs_all_title">Zatím žádné skladby</string>

@@ -110,7 +110,7 @@ fun TopTracksScreen(
     statsViewModel: StatsViewModel = hiltViewModel(),
     navController: NavController
 ) = traceSection("TopTracksScreen.Composition") {
-    val queueTopTracks = stringResource(R.string.top_songs_queue_name)
+    val queueTopTracks = stringResource(R.string.top_songs_title)
     val uiState by statsViewModel.uiState.collectAsStateWithLifecycle()
     val topTracks = uiState.topTracks
 

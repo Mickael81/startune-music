@@ -184,7 +184,7 @@ fun CrashReportDialog(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.action_share))
+                        Text(stringResource(R.string.share_sheet_title))
                     }
                 }
             }

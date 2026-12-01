@@ -13,7 +13,7 @@ object SettingsRegistry {
             SettingSpec(
                 id = "library_excluded_directories",
                 itemKey = "item_library_excluded_directories",
-                titleRes = R.string.setcat_excluded_directories_title,
+                titleRes = R.string.setup_excluded_folders_title,
                 subtitleRes = R.string.setcat_excluded_directories_subtitle,
                 category = SettingsCategory.LIBRARY,
                 subscreenRoute = Screen.SettingsCategory.createRoute("library"),
@@ -59,7 +59,7 @@ object SettingsRegistry {
             SettingSpec(
                 id = "artist_word_delimiters",
                 itemKey = "item_artist_word_delimiters",
-                titleRes = R.string.presentation_batch_g_artist_item_word_delimiters,
+                titleRes = R.string.word_delimiters_screen_title,
                 subtitleRes = R.string.setcat_artists_subtitle,
                 category = SettingsCategory.LIBRARY,
                 subscreenRoute = Screen.ArtistSettings.createRoute(),
@@ -712,7 +712,7 @@ object SettingsRegistry {
             SettingSpec(
                 id = "playback_battery_optimization",
                 itemKey = "item_playback_battery_optimization",
-                titleRes = R.string.setcat_battery_optimization_title,
+                titleRes = R.string.setup_battery_optimization_title,
                 subtitleRes = R.string.setcat_battery_optimization_subtitle,
                 category = SettingsCategory.DEVELOPER,
                 subscreenRoute = Screen.SettingsCategory.createRoute("developer"),
@@ -1129,7 +1129,7 @@ object SettingsRegistry {
             SettingSpec(
                 id = "equalizer_main",
                 itemKey = "item_equalizer_main",
-                titleRes = R.string.settings_category_equalizer_title,
+                titleRes = R.string.backup_section_equalizer_label,
                 subtitleRes = R.string.settings_category_equalizer_subtitle,
                 category = SettingsCategory.EQUALIZER,
                 subscreenRoute = Screen.Equalizer.createRoute(),

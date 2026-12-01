@@ -42,7 +42,7 @@ fun SmartMixHost(
 
     val snackbarState = remember { SnackbarHostState() }
     val dailyMixUpdatedMessage = stringResource(R.string.mix_daily_updated)
-    val undoLabel = stringResource(R.string.mix_undo)
+    val undoLabel = stringResource(R.string.action_undo)
     LaunchedEffect(dailyMixUndoId) {
         val undoId = dailyMixUndoId ?: return@LaunchedEffect
         val result = snackbarState.showSnackbar(

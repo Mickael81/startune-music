@@ -54,13 +54,4 @@
     <plurals name="song_count">
         <item quantity="other">%d Bài hát</item>
     </plurals>
-    <plurals name="time_ago_minutes">
-        <item quantity="other">%d phút trước</item>
-    </plurals>
-    <plurals name="time_ago_hours">
-        <item quantity="other">%d giờ trước</item>
-    </plurals>
-    <plurals name="time_ago_days">
-        <item quantity="other">%d ngày trước</item>
-    </plurals>
 </resources>

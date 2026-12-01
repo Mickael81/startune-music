@@ -353,8 +353,8 @@ private fun JumpBackInArtCollage(
 
 private val PlayedEntityType.typeLabelRes: Int
     get() = when (this) {
-        PlayedEntityType.ALBUM -> R.string.jump_back_in_type_album
-        PlayedEntityType.ARTIST -> R.string.jump_back_in_type_artist
-        PlayedEntityType.PLAYLIST -> R.string.jump_back_in_type_playlist
+        PlayedEntityType.ALBUM -> R.string.cd_album_icon
+        PlayedEntityType.ARTIST -> R.string.cd_artist_icon
+        PlayedEntityType.PLAYLIST -> R.string.shortcut_playlist_short
         PlayedEntityType.MIX -> R.string.jump_back_in_type_mix
     }

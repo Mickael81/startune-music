@@ -407,7 +407,7 @@ private fun ResultItemCard(
                 }
                 Text(
                     text = stringResource(
-                        R.string.presentation_batch_g_list_song_artist_album,
+                        R.string.presentation_batch_f_status_bullet_step,
                         result.record.artistName,
                         result.record.albumName
                     ),

@@ -28,7 +28,7 @@ sealed class SortOption(
         storageKey = "song_title_az",
         displayName = "Title (A-Z)",
         methodLabel = "Title",
-        methodLabelRes = R.string.sort_method_title,
+        methodLabelRes = R.string.song_field_title,
         methodKey = "song_title",
         direction = SortDirection.Ascending
     )
@@ -36,7 +36,7 @@ sealed class SortOption(
         storageKey = "song_title_za",
         displayName = "Title (Z-A)",
         methodLabel = "Title",
-        methodLabelRes = R.string.sort_method_title,
+        methodLabelRes = R.string.song_field_title,
         methodKey = "song_title",
         direction = SortDirection.Descending
     )
@@ -44,7 +44,7 @@ sealed class SortOption(
         storageKey = "song_artist",
         displayName = "Artist",
         methodLabel = "Artist",
-        methodLabelRes = R.string.sort_method_artist,
+        methodLabelRes = R.string.cd_artist_icon,
         methodKey = "song_artist",
         direction = SortDirection.Ascending
     )
@@ -52,7 +52,7 @@ sealed class SortOption(
         storageKey = "song_artist_desc",
         displayName = "Artist (Z-A)",
         methodLabel = "Artist",
-        methodLabelRes = R.string.sort_method_artist,
+        methodLabelRes = R.string.cd_artist_icon,
         methodKey = "song_artist",
         direction = SortDirection.Descending
     )
@@ -60,7 +60,7 @@ sealed class SortOption(
         storageKey = "song_album",
         displayName = "Album",
         methodLabel = "Album",
-        methodLabelRes = R.string.sort_method_album,
+        methodLabelRes = R.string.cd_album_icon,
         methodKey = "song_album",
         direction = SortDirection.Ascending
     )
@@ -68,7 +68,7 @@ sealed class SortOption(
         storageKey = "song_album_desc",
         displayName = "Album (Z-A)",
         methodLabel = "Album",
-        methodLabelRes = R.string.sort_method_album,
+        methodLabelRes = R.string.cd_album_icon,
         methodKey = "song_album",
         direction = SortDirection.Descending
     )
@@ -108,7 +108,7 @@ sealed class SortOption(
         storageKey = "song_duration",
         displayName = "Duration",
         methodLabel = "Duration",
-        methodLabelRes = R.string.sort_method_duration,
+        methodLabelRes = R.string.cd_duration_icon,
         methodKey = "song_duration",
         direction = SortDirection.Descending
     )
@@ -116,7 +116,7 @@ sealed class SortOption(
         storageKey = "song_duration_asc",
         displayName = "Duration (Shortest First)",
         methodLabel = "Duration",
-        methodLabelRes = R.string.sort_method_duration,
+        methodLabelRes = R.string.cd_duration_icon,
         methodKey = "song_duration",
         direction = SortDirection.Ascending
     )
@@ -141,7 +141,7 @@ sealed class SortOption(
         storageKey = "album_title_az",
         displayName = "Title (A-Z)",
         methodLabel = "Title",
-        methodLabelRes = R.string.sort_method_title,
+        methodLabelRes = R.string.song_field_title,
         methodKey = "album_title",
         direction = SortDirection.Ascending
     )
@@ -149,7 +149,7 @@ sealed class SortOption(
         storageKey = "album_title_za",
         displayName = "Title (Z-A)",
         methodLabel = "Title",
-        methodLabelRes = R.string.sort_method_title,
+        methodLabelRes = R.string.song_field_title,
         methodKey = "album_title",
         direction = SortDirection.Descending
     )
@@ -157,7 +157,7 @@ sealed class SortOption(
         storageKey = "album_artist",
         displayName = "Artist",
         methodLabel = "Artist",
-        methodLabelRes = R.string.sort_method_artist,
+        methodLabelRes = R.string.cd_artist_icon,
         methodKey = "album_artist",
         direction = SortDirection.Ascending
     )
@@ -165,7 +165,7 @@ sealed class SortOption(
         storageKey = "album_artist_desc",
         displayName = "Artist (Z-A)",
         methodLabel = "Artist",
-        methodLabelRes = R.string.sort_method_artist,
+        methodLabelRes = R.string.cd_artist_icon,
         methodKey = "album_artist",
         direction = SortDirection.Descending
     )
@@ -214,7 +214,7 @@ sealed class SortOption(
         storageKey = "artist_name_az",
         displayName = "Name (A-Z)",
         methodLabel = "Name",
-        methodLabelRes = R.string.sort_method_name,
+        methodLabelRes = R.string.color_scheme_name_label,
         methodKey = "artist_name",
         direction = SortDirection.Ascending
     )
@@ -222,7 +222,7 @@ sealed class SortOption(
         storageKey = "artist_name_za",
         displayName = "Name (Z-A)",
         methodLabel = "Name",
-        methodLabelRes = R.string.sort_method_name,
+        methodLabelRes = R.string.color_scheme_name_label,
         methodKey = "artist_name",
         direction = SortDirection.Descending
     )
@@ -247,7 +247,7 @@ sealed class SortOption(
         storageKey = "playlist_name_az",
         displayName = "Name (A-Z)",
         methodLabel = "Name",
-        methodLabelRes = R.string.sort_method_name,
+        methodLabelRes = R.string.color_scheme_name_label,
         methodKey = "playlist_name",
         direction = SortDirection.Ascending
     )
@@ -255,7 +255,7 @@ sealed class SortOption(
         storageKey = "playlist_name_za",
         displayName = "Name (Z-A)",
         methodLabel = "Name",
-        methodLabelRes = R.string.sort_method_name,
+        methodLabelRes = R.string.color_scheme_name_label,
         methodKey = "playlist_name",
         direction = SortDirection.Descending
     )
@@ -280,7 +280,7 @@ sealed class SortOption(
         storageKey = "genre_name_az",
         displayName = "Name (A-Z)",
         methodLabel = "Name",
-        methodLabelRes = R.string.sort_method_name,
+        methodLabelRes = R.string.color_scheme_name_label,
         methodKey = "genre_name",
         direction = SortDirection.Ascending
     )
@@ -288,7 +288,7 @@ sealed class SortOption(
         storageKey = "genre_name_za",
         displayName = "Name (Z-A)",
         methodLabel = "Name",
-        methodLabelRes = R.string.sort_method_name,
+        methodLabelRes = R.string.color_scheme_name_label,
         methodKey = "genre_name",
         direction = SortDirection.Descending
     )
@@ -297,7 +297,7 @@ sealed class SortOption(
         storageKey = "liked_title_az",
         displayName = "Title (A-Z)",
         methodLabel = "Title",
-        methodLabelRes = R.string.sort_method_title,
+        methodLabelRes = R.string.song_field_title,
         methodKey = "liked_title",
         direction = SortDirection.Ascending
     )
@@ -305,7 +305,7 @@ sealed class SortOption(
         storageKey = "liked_title_za",
         displayName = "Title (Z-A)",
         methodLabel = "Title",
-        methodLabelRes = R.string.sort_method_title,
+        methodLabelRes = R.string.song_field_title,
         methodKey = "liked_title",
         direction = SortDirection.Descending
     )
@@ -313,7 +313,7 @@ sealed class SortOption(
         storageKey = "liked_artist",
         displayName = "Artist",
         methodLabel = "Artist",
-        methodLabelRes = R.string.sort_method_artist,
+        methodLabelRes = R.string.cd_artist_icon,
         methodKey = "liked_artist",
         direction = SortDirection.Ascending
     )
@@ -321,7 +321,7 @@ sealed class SortOption(
         storageKey = "liked_artist_desc",
         displayName = "Artist (Z-A)",
         methodLabel = "Artist",
-        methodLabelRes = R.string.sort_method_artist,
+        methodLabelRes = R.string.cd_artist_icon,
         methodKey = "liked_artist",
         direction = SortDirection.Descending
     )
@@ -329,7 +329,7 @@ sealed class SortOption(
         storageKey = "liked_album",
         displayName = "Album",
         methodLabel = "Album",
-        methodLabelRes = R.string.sort_method_album,
+        methodLabelRes = R.string.cd_album_icon,
         methodKey = "liked_album",
         direction = SortDirection.Ascending
     )
@@ -337,7 +337,7 @@ sealed class SortOption(
         storageKey = "liked_album_desc",
         displayName = "Album (Z-A)",
         methodLabel = "Album",
-        methodLabelRes = R.string.sort_method_album,
+        methodLabelRes = R.string.cd_album_icon,
         methodKey = "liked_album",
         direction = SortDirection.Descending
     )
@@ -362,7 +362,7 @@ sealed class SortOption(
         storageKey = "folder_name_az",
         displayName = "Name (A-Z)",
         methodLabel = "Name",
-        methodLabelRes = R.string.sort_method_name,
+        methodLabelRes = R.string.color_scheme_name_label,
         methodKey = "folder_name",
         direction = SortDirection.Ascending
     )
@@ -370,7 +370,7 @@ sealed class SortOption(
         storageKey = "folder_name_za",
         displayName = "Name (Z-A)",
         methodLabel = "Name",
-        methodLabelRes = R.string.sort_method_name,
+        methodLabelRes = R.string.color_scheme_name_label,
         methodKey = "folder_name",
         direction = SortDirection.Descending
     )
@@ -412,7 +412,7 @@ sealed class SortOption(
         storageKey = "folder_song_title_az",
         displayName = "Title (A-Z)",
         methodLabel = "Title",
-        methodLabelRes = R.string.sort_method_title,
+        methodLabelRes = R.string.song_field_title,
         methodKey = "folder_song_title",
         direction = SortDirection.Ascending
     )
@@ -420,7 +420,7 @@ sealed class SortOption(
         storageKey = "folder_song_title_za",
         displayName = "Title (Z-A)",
         methodLabel = "Title",
-        methodLabelRes = R.string.sort_method_title,
+        methodLabelRes = R.string.song_field_title,
         methodKey = "folder_song_title",
         direction = SortDirection.Descending
     )
@@ -444,7 +444,7 @@ sealed class SortOption(
         storageKey = "folder_song_artist",
         displayName = "Artist",
         methodLabel = "Artist",
-        methodLabelRes = R.string.sort_method_artist,
+        methodLabelRes = R.string.cd_artist_icon,
         methodKey = "folder_song_artist",
         direction = SortDirection.Ascending
     )
@@ -452,7 +452,7 @@ sealed class SortOption(
         storageKey = "folder_song_artist_desc",
         displayName = "Artist (Z-A)",
         methodLabel = "Artist",
-        methodLabelRes = R.string.sort_method_artist,
+        methodLabelRes = R.string.cd_artist_icon,
         methodKey = "folder_song_artist",
         direction = SortDirection.Descending
     )
@@ -460,7 +460,7 @@ sealed class SortOption(
         storageKey = "folder_song_album",
         displayName = "Album",
         methodLabel = "Album",
-        methodLabelRes = R.string.sort_method_album,
+        methodLabelRes = R.string.cd_album_icon,
         methodKey = "folder_song_album",
         direction = SortDirection.Ascending
     )
@@ -468,7 +468,7 @@ sealed class SortOption(
         storageKey = "folder_song_album_desc",
         displayName = "Album (Z-A)",
         methodLabel = "Album",
-        methodLabelRes = R.string.sort_method_album,
+        methodLabelRes = R.string.cd_album_icon,
         methodKey = "folder_song_album",
         direction = SortDirection.Descending
     )
@@ -524,7 +524,7 @@ sealed class SortOption(
         storageKey = "folder_song_duration",
         displayName = "Duration",
         methodLabel = "Duration",
-        methodLabelRes = R.string.sort_method_duration,
+        methodLabelRes = R.string.cd_duration_icon,
         methodKey = "folder_song_duration",
         direction = SortDirection.Descending
     )
@@ -532,7 +532,7 @@ sealed class SortOption(
         storageKey = "folder_song_duration_asc",
         displayName = "Duration (Shortest First)",
         methodLabel = "Duration",
-        methodLabelRes = R.string.sort_method_duration,
+        methodLabelRes = R.string.cd_duration_icon,
         methodKey = "folder_song_duration",
         direction = SortDirection.Ascending
     )

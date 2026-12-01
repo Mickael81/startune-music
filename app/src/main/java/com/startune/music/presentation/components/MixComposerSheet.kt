@@ -345,7 +345,7 @@ fun MixComposerSheet(
                                     Text(stringResource(R.string.mix_length), style = MaterialTheme.typography.titleMedium)
                                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         listOf(null, 15, 25, 50).forEach { count ->
-                                            NeuralMixChoice(if (count == null) stringResource(R.string.mix_auto) else stringResource(R.string.mix_up_to, count),
+                                            NeuralMixChoice(if (count == null) stringResource(R.string.color_scheme_auto) else stringResource(R.string.mix_up_to, count),
                                                 selectedCount == count, true, onClick = { haptics.perform(MixHapticLevel.Tick); selectedCount = count; onClearError() })
                                         }
                                     }
@@ -355,7 +355,7 @@ fun MixComposerSheet(
                                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Text(stringResource(R.string.mix_energy), style = MaterialTheme.typography.titleMedium)
                                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        listOf(null to R.string.mix_auto, 85 to R.string.mix_energy_calm, 120 to R.string.mix_energy_steady, 165 to R.string.mix_energy_energetic).forEach { (bpm, label) ->
+                                        listOf(null to R.string.color_scheme_auto, 85 to R.string.mix_energy_calm, 120 to R.string.mix_energy_steady, 165 to R.string.mix_energy_energetic).forEach { (bpm, label) ->
                                             NeuralMixChoice(stringResource(label), selectedEnergy == bpm, true,
                                                 onClick = { haptics.perform(MixHapticLevel.Tick); selectedEnergy = bpm; onClearError() })
                                         }
@@ -365,7 +365,7 @@ fun MixComposerSheet(
                             Text(stringResource(R.string.mix_refine_hint), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
                         }
                         NeuralMixButton({ haptics.perform(MixHapticLevel.Light); back() }, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp)) {
-                            Text(stringResource(R.string.mix_done), fontFamily = RoundedSans)
+                            Text(stringResource(R.string.action_done), fontFamily = RoundedSans)
                         }
                     }
                     MixComposerPage.Preview -> {
@@ -457,9 +457,9 @@ private class SlackAroundFirst(
 @Composable
 private fun MixRefineRow(selectedCount: Int?, selectedEnergy: Int?, enabled: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val length = selectedCount?.let { stringResource(R.string.mix_up_to, it) } ?: stringResource(R.string.mix_auto)
+    val length = selectedCount?.let { stringResource(R.string.mix_up_to, it) } ?: stringResource(R.string.color_scheme_auto)
     val energy = stringResource(when (selectedEnergy) {
-        85 -> R.string.mix_energy_calm; 120 -> R.string.mix_energy_steady; 165 -> R.string.mix_energy_energetic; else -> R.string.mix_auto
+        85 -> R.string.mix_energy_calm; 120 -> R.string.mix_energy_steady; 165 -> R.string.mix_energy_energetic; else -> R.string.color_scheme_auto
     })
     val summary = stringResource(R.string.mix_selection_summary, length, energy)
     // Anchored to the card's lower-left corner with the same 20 dp inset as the sides.
@@ -523,7 +523,7 @@ private fun MixPreviewList(
                 }
                 if (!isDailyMix && preview.savedName == null) {
                     TextField(playlistName, onValueChange = onNameChange,
-                        modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.mix_playlist_name)) },
+                        modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.create_playlist_name_label)) },
                         shape = RoundedCornerShape(28.dp), colors = fieldColors, singleLine = true, enabled = !isSaving,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                         keyboardActions = KeyboardActions(onDone = { onNameDone() }))
@@ -571,7 +571,7 @@ private fun MixPreviewActionBar(
     // Medium FAB corners (20 dp) round into a circle on press, on the expressive fast spatial spring.
     val fabCorner by animateDpAsState(if (fabPressed) PreviewFabSize / 2 else 20.dp, motion.fastSpatialSpec(), label = "mix_fab_shape")
     val fabShape = RoundedCornerShape(fabCorner.coerceAtLeast(0.dp))
-    val primaryLabel = stringResource(if (isDailyMix) R.string.mix_use_today else R.string.mix_play)
+    val primaryLabel = stringResource(if (isDailyMix) R.string.mix_use_today else R.string.play_playback)
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Surface(
             modifier = Modifier.weight(1f).height(PreviewBarHeight),
@@ -609,7 +609,7 @@ private fun MixPreviewActionBar(
                         }
                     }
                     Spacer(Modifier.width(8.dp))
-                    Text(stringResource(if (saved) R.string.mix_saved_action else R.string.mix_save), fontFamily = RoundedSans,
+                    Text(stringResource(if (saved) R.string.playlist_saved_toast else R.string.mix_save), fontFamily = RoundedSans,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
@@ -656,7 +656,7 @@ internal fun MixSuggestion.requestText(resources: android.content.res.Resources)
     is MixSuggestion.Artist -> name
     is MixSuggestion.Genre -> name
     is MixSuggestion.DecadeGenre -> resources.getStringArray(R.array.mix_decades).getOrNull((decade - 1950) / 10)
-        ?.let { resources.getString(R.string.mix_suggest_decade_genre, it, genre) } ?: genre
+        ?.let { resources.getString(R.string.backup_manifest_device_line, it, genre) } ?: genre
     is MixSuggestion.Moment -> resources.getString(moment.label)
 }
 

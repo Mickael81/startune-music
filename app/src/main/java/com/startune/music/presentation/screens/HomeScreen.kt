@@ -173,7 +173,7 @@ fun HomeScreen(
         val byId = homeTopTrackSourceSongs.orEmpty().associateBy { it.id }
         homeTopTracks.mapNotNull { byId[it.songId] }.toImmutableList()
     }
-    val topTracksQueueName = stringResource(R.string.top_songs_queue_name)
+    val topTracksQueueName = stringResource(R.string.top_songs_title)
     val forYouMixName = stringResource(R.string.mix_for_you_title)
     val forYouMixSource = PlaybackSource.Mix(MixIds.FOR_YOU, forYouMixName)
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -264,7 +264,7 @@ fun HomeScreen(
     val useNavigationRail =
         windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val yourMixSubtitle = stringResource(R.string.home_your_mix_subtitle)
-    val recentlyPlayedQueueName = stringResource(R.string.presentation_batch_b_queue_recently_played)
+    val recentlyPlayedQueueName = stringResource(R.string.mix_rule_recently_played_title)
 
     // Seed with the live value: starting from null made the bottom padding grow one frame
     // after returning to Home, once the scroll position was already restored, which left the

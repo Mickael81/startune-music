@@ -227,7 +227,7 @@ fun PlayPauseButton(
             else R.drawable.rounded_play_arrow_filled_24
         ),
         contentDescription = context.getString(
-            if (isPlaying) R.string.cd_pause else R.string.cd_play
+            if (isPlaying) R.string.cd_pause else R.string.play_playback
         ),
         iconSize = iconSize,
         cornerRadius = cornerRadius

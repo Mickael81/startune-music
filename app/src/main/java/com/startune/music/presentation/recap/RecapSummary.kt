@@ -114,7 +114,7 @@ internal fun RecapSummarySlide(
                 Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.size(8.dp))
                 Text(
-                    text = stringResource(R.string.recap_share),
+                    text = stringResource(R.string.share_sheet_title),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

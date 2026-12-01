@@ -1,5 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">PixelPlayerOSS</string>
     <string name="app_name_change_title">Alterar nome do aplicativo</string>
     <string name="app_name_change_message">Este aplicativo agora é o PixelPlayerOSS. Continue ouvindo!</string>
     <string name="do_not_show_again">Não mostrar novamente</string>
@@ -27,20 +27,16 @@
     <string name="accounts_listenbrainz_scrobble_jellyfin">Registrar audições do streaming do Jellyfin</string>
     <string name="accounts_listenbrainz_toggle_hint">Se o seu servidor já envia registros de audição ao ListenBrainz, desative essa origem aqui para evitar registros duplicados.</string>
     <string name="accounts_listenbrainz_stat_listens">Total de audições</string>
-    <string name="accounts_listenbrainz_stat_queued">Na fila</string>
     <string name="accounts_listenbrainz_now_playing_label">Registrando audição agora</string>
-    <string name="accounts_listenbrainz_now_playing_format">%1$s — %2$s</string>
     <string name="accounts_listenbrainz_now_playing_idle">Nenhuma música em reprodução no momento</string>
     <string name="accounts_available_services">Serviços disponíveis</string>
     <string name="import_file">Importar</string>
     <string name="tab_home">Início</string>
     <string name="search">Pesquisar</string>
     <string name="tab_library">Biblioteca</string>
-
     <string name="lyrics">Letras</string>
     <string name="loading_lyrics">Carregando letras…</string>
     <string name="lyrics_provided_by">Letras fornecidas por</string>
-    <string name="lrclib_uri" translatable="false">https://lrclib.net/</string>
     <string name="lyrics_not_found">Letras não encontradas</string>
     <string name="search_lyrics_online_prompt">Deseja pesquisar letras na internet?</string>
     <string name="lyrics_custom_search_hint">Não foi possível encontrar a letra automaticamente. Você pode editar o título ou o artista e tentar pesquisar manualmente.</string>
@@ -51,7 +47,6 @@
     <string name="lyrics_server_error">Erro no servidor (código %d). Tente novamente mais tarde.</string>
     <string name="lyrics_remote_disabled">A busca de letras na internet está desativada nas configurações.</string>
     <string name="found_n_matches_format">Resultados encontrados: %d</string>
-    <string name="searched_for_x_format">Pesquisa por \"%s\"</string>
     <string name="searching_lyrics">Pesquisando letras…</string>
     <string name="lyrics_already_available">As letras já estão disponíveis. A busca online foi ignorada.</string>
     <string name="lyrics_embedded_already_available">Já foram encontradas letras incorporadas ao arquivo. A busca online foi ignorada.</string>
@@ -66,11 +61,9 @@
     <string name="lyrics_save_failed">Não foi possível salvar a letra</string>
     <string name="no_lyrics_to_save">Não há letras disponíveis para salvar</string>
     <string name="reset_imported_lyrics">Redefinir letras importadas</string>
-
     <string name="sync_scanning">Verificando arquivos de música…</string>
     <string name="sync_processing">Processando arquivos…</string>
     <string name="sync_files_progress">%1$d de %2$d arquivos</string>
-    <string name="sync_in_progress">Sincronizando biblioteca…</string>
     <string name="sync_complete">Sincronização concluída</string>
     <string name="sync_pending">Aguardando…</string>
     <string name="syncing_library">Sincronizando biblioteca…</string>
@@ -96,17 +89,12 @@
     <string name="play_playback">Reproduzir</string>
     <string name="playlist_not_found">Playlist não encontrada.</string>
     <string name="disc_number_header">Disco %d</string>
-
-
-
     <string name="shortcut_shuffle_short">Aleatório</string>
     <string name="shortcut_shuffle_long">Reproduzir todas as músicas aleatoriamente</string>
     <string name="shortcut_playlist_short">Playlist</string>
-
     <string name="tile_shuffle_all">Reprodução aleatória</string>
     <string name="tile_last_playlist">Última playlist</string>
     <string name="tile_last_playlist_unavailable">Não há nenhuma playlist disponível para abrir</string>
-
     <string name="invalid_album_id">ID de álbum inválido</string>
     <string name="album_id_not_found">ID do álbum não encontrado</string>
     <string name="error_loading_album">Erro ao carregar os dados do álbum: %s</string>
@@ -116,26 +104,17 @@
     <string name="error_loading_artist">Erro ao carregar os dados do artista: %s</string>
     <string name="could_not_find_artist">Não foi possível encontrar o artista</string>
     <string name="no_valid_songs">Nenhuma música válida encontrada para reproduzir</string>
-
     <string name="glance_widget_description">Widget que se adapta ao próprio tamanho</string>
     <string name="widget_bar_4x1_desc">Barra compacta do reprodutor</string>
     <string name="widget_control_4x2_desc">Controles completos com reprodução aleatória e repetição</string>
     <string name="widget_grid_2x2_desc">Reprodutor quadrado minimalista</string>
-
     <string name="playlist_none_to_share">Não há playlists para compartilhar</string>
     <string name="playlist_share_chooser_title">Compartilhar playlists</string>
     <string name="playlist_share_failed">Não foi possível compartilhar: %1$s</string>
     <string name="playlist_none_to_export">Não há playlists para exportar</string>
-    <string name="playlist_export_failed">Falha ao exportar: %1$s</string>
-    <string name="playlist_export_folder_display" translatable="false">Music/PixelPlayerOSS Exports</string>
     <string name="error_unknown">Erro desconhecido</string>
-
-
-
     <string name="backup_invalid_format">Backup inválido: %1$s</string>
-    <string name="backup_progress_preparing_restore">Preparando a restauração</string>
     <string name="backup_progress_starting_task">Iniciando a tarefa de restauração.</string>
-    <string name="backup_progress_preparing_backup">Preparando o backup</string>
     <string name="backup_progress_starting_backup_task">Iniciando a tarefa de backup.</string>
     <string name="restore_completed_success">Backup restaurado com sucesso</string>
     <string name="restore_completed_partial_issues">Restauração concluída com alguns problemas não resolvidos.</string>
@@ -146,7 +125,6 @@
     <string name="data_restored_successfully">Dados restaurados com sucesso</string>
     <string name="restore_partial_unresolved_format">Restauração concluída com problemas não resolvidos. Falhas: %1$s</string>
     <string name="dev_test_crash_message">Falha de teste iniciada em Opções do desenvolvedor. Isso é intencional e serve para testar o sistema de relatório de falhas.</string>
-
     <string name="player_song_not_found_in_list">Música não encontrada na lista atual</string>
     <string name="player_could_not_locate_song">Não foi possível localizar a música</string>
     <string name="player_no_songs_in_library_toast">Nenhuma música encontrada na biblioteca</string>
@@ -199,8 +177,6 @@
     <string name="player_batch_genre_updated_partial">%1$d músicas atualizadas. Falhas: %2$d</string>
     <string name="playlist_restored_toast">Playlist restaurada</string>
     <string name="delete_songs_permanent_message">Essas músicas serão excluídas permanentemente do seu dispositivo e não poderão ser recuperadas.</string>
-    <string name="delete_action">Excluir</string>
-
     <string name="sleep_timer_n_minutes_format">%1$d minutos</string>
     <string name="sleep_timer_display_eot">Fim da faixa</string>
     <string name="sleep_timer_set_for_minutes_toast">Temporizador definido para %1$d minutos.</string>
@@ -208,7 +184,6 @@
     <string name="sleep_timer_eot_no_song_toast">Não é possível ativar o fim da faixa: nenhuma música está em reprodução.</string>
     <string name="sleep_timer_eot_song_changed_toast">Temporizador de fim da faixa desativado: a música mudou de %1$s para %2$s.</string>
     <string name="sleep_timer_eot_stop_at_end_toast">A reprodução será interrompida ao fim da faixa.</string>
-    <string name="sleep_timer_label_previous_track">Faixa anterior</string>
     <string name="sleep_timer_label_current_track">Faixa atual</string>
     <string name="sleep_timer_ui_title">Temporizador</string>
     <string name="sleep_timer_ui_slider_label_timer">Temporizador</string>
@@ -222,7 +197,6 @@
     <string name="ui_format_percent_d">%1$d%%</string>
     <string name="backup_manifest_schema_v">v%1$d</string>
     <string name="backup_manifest_device_line">%1$s %2$s</string>
-
     <string name="batch_edit_toolbar_title">Editar %d músicas</string>
     <string name="batch_edit_info_message">Somente os campos alterados serão atualizados. Deixe os campos vazios para manter os valores atuais.</string>
     <string name="batch_edit_mixed_values">(Valores diferentes)</string>
@@ -230,21 +204,16 @@
     <string name="batch_edit_success">%d músicas atualizadas com sucesso</string>
     <string name="batch_edit_partial_success">%1$d de %2$d músicas atualizadas. Não foi possível editar alguns arquivos.</string>
     <string name="batch_edit_failed">Não foi possível atualizar as músicas</string>
-
     <string name="batch_edit_cover_art_heading">Edição de capas em lote</string>
     <string name="batch_edit_cover_art_hint">Isso substituirá a capa de todas as %d músicas selecionadas</string>
     <string name="batch_edit_set_cover_art">Definir capa para todas</string>
     <string name="batch_edit_remove_all_art">Remover todas as capas</string>
     <string name="batch_edit_multiple_covers">(Várias capas diferentes)</string>
-
     <string name="player_error_skipping">Não foi possível reproduzir esta faixa. Pulando para a próxima.</string>
     <string name="sync_failed_toast">Falha ao sincronizar a biblioteca. Puxe a tela para baixo para atualizar e tente novamente.</string>
-
     <string name="a11y_toggle_on">Ativado</string>
     <string name="a11y_toggle_off">Desativado</string>
-
     <string name="setcat_playback_speed">Velocidade de reprodução</string>
-
     <string name="duplicates_title">Faixas duplicadas</string>
     <string name="duplicates_none">Nenhuma faixa duplicada encontrada.</string>
     <string name="duplicates_summary">%1$d grupos · %2$d faixas</string>
@@ -252,11 +221,9 @@
     <string name="duplicates_group_title_format">%1$s — %2$s</string>
     <string name="setcat_find_duplicates_title">Encontrar faixas duplicadas</string>
     <string name="setcat_find_duplicates_subtitle">Verificar se há faixas repetidas na sua biblioteca.</string>
-
     <string name="cloud_download_action">Baixar</string>
     <string name="cloud_download_queued">Na fila</string>
     <string name="cloud_downloading">Baixando…</string>
-    <string name="cloud_download_progress">%1$d%%</string>
     <string name="cloud_remove_download">Remover download</string>
     <string name="cloud_download_retry">Tentar novamente</string>
     <string name="cloud_album_download">Baixar álbum</string>
@@ -270,24 +237,18 @@
     <string name="cloud_downloads_failed_section">Com falha</string>
     <string name="cloud_downloads_completed_section">Concluídos</string>
     <string name="cloud_downloads_section_count">%1$s · %2$d</string>
-    <string name="cloud_downloads_unknown_track">Faixa desconhecida</string>
     <string name="cloud_downloads_downloaded_size">Tamanho baixado · %1$s</string>
     <string name="cloud_downloads_failed_fallback">Falha no download</string>
     <string name="cloud_downloads_empty_title">Nenhum download offline</string>
     <string name="cloud_downloads_empty_subtitle">As músicas da nuvem que você baixar aparecerão aqui.</string>
-    <string name="cloud_download_selected">Baixar músicas selecionadas da nuvem</string>
     <string name="cloud_download_selected_count">Baixar %1$d músicas da nuvem</string>
-
     <string name="setup_gate_preparing">Preparando a configuração…</string>
-    <string name="song_info_label_provider">Provedor</string>
     <string name="song_info_label_path">Caminho</string>
-    <string name="cd_playlist_artwork">Capa da playlist</string>
     <string name="home_your_mix_subtitle">Seu mix de hoje</string>
     <string name="queue_name_liked_songs">Músicas favoritas</string>
     <string name="queue_name_all_songs_shuffled">Todas as músicas (ordem aleatória)</string>
     <string name="queue_name_liked_songs_shuffled">Músicas favoritas (ordem aleatória)</string>
     <string name="queue_name_selected_songs">Músicas selecionadas</string>
-
     <string name="cd_player_sheet_collapsed">Painel do reprodutor do PixelPlayer recolhido, %1$s</string>
     <string name="cd_player_sheet_expanded">Painel do reprodutor do PixelPlayer expandido, %1$s</string>
     <string name="cd_player_sheet_collapsed_no_track">Painel do reprodutor do PixelPlayer recolhido</string>
@@ -295,13 +256,10 @@
     <string name="mini_player_connecting_device">Conectando ao dispositivo…</string>
     <string name="mini_player_preparing_playback">Preparando a reprodução…</string>
     <string name="mini_player_loading_audio">Carregando áudio…</string>
-    <string name="cd_shuffle">Reprodução aleatória</string>
     <string name="cd_playback_position">Posição de reprodução</string>
-    <string name="add_bookmark_title">Salvar marcador</string>
     <string name="add_bookmark_saved_point">Ponto de reprodução salvo</string>
     <string name="add_bookmark_use_lyric_line">Usar linha da letra</string>
     <string name="add_bookmark_default_name">Marcador @ %1$s</string>
-
     <string name="collage_pattern_cosmic_swirl">Redemoinho cósmico</string>
     <string name="collage_pattern_honeycomb_groove">Ritmo em colmeia</string>
     <string name="collage_pattern_vinyl_stack">Pilha de vinis</string>
@@ -312,18 +270,13 @@
     <string name="collage_pattern_sunny_bloom">Flor ao sol</string>
     <string name="collage_pattern_pixel_cookie">Biscoito pixelado</string>
     <string name="collage_pattern_heart_garden">Jardim de corações</string>
-
     <string name="setcat_group_local_albums_by_title">Agrupar álbuns locais por título</string>
     <string name="setcat_group_local_albums_by_title_subtitle">Combina faixas locais com o mesmo título de álbum, mesmo quando os artistas do álbum são diferentes. Isso também pode combinar álbuns diferentes com o mesmo título.</string>
-    <string name="presentation_batch_d_cd_open_album_title">Abrir álbum %1$s</string>
     <string name="dash_jellyfin_sync_favorites_title">Sincronizar favoritos</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Sincronização bidirecional de músicas curtidas com os favoritos do Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_synced">Favoritos sincronizados com o Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_failed">Não foi possível sincronizar os favoritos com o Jellyfin</string>
-    <string name="home_recently_added_title">Adicionados recentemente</string>
-    <string name="home_recently_added_play_cd">Reproduzir músicas adicionadas recentemente</string>
     <string name="setcat_audio_output_mode_bit_perfect_usb">USB bit-perfect (experimental)</string>
     <string name="setcat_audio_output_mode_bit_perfect_usb_description">Envia cada faixa sem alterações para um DAC USB em sua própria taxa de amostragem. Requer celular e DAC compatíveis com saída USB bit-perfect; caso contrário, usa o caminho normal. O volume passa a ser controlado pelo DAC e ativar o equalizador altera o sinal.</string>
     <string name="setcat_audio_output_mode_bit_perfect_usb_unsupported">Requer Android 14 ou superior e suporte à saída PCM_FLOAT.</string>
 </resources>
-

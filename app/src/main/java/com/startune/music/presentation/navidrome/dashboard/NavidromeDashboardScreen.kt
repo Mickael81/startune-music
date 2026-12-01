@@ -83,7 +83,7 @@ fun NavidromeDashboardScreen(
             TopAppBar(
                 title = {
                     Text(
-                        stringResource(R.string.screen_subsonic_dashboard_title),
+                        stringResource(R.string.cd_subsonic_logo),
                         fontFamily = RoundedSans,
                         fontWeight = FontWeight.Bold
                     )
@@ -305,7 +305,7 @@ private fun DashboardContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = stringResource(R.string.dash_title_playlists),
+                text = stringResource(R.string.backup_section_playlists_label),
                 style = MaterialTheme.typography.titleMedium,
                 fontFamily = RoundedSans,
                 fontWeight = FontWeight.Bold
@@ -318,7 +318,7 @@ private fun DashboardContent(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.dash_action_sync), fontFamily = RoundedSans, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.cd_sync), fontFamily = RoundedSans, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -1024,7 +1024,7 @@ private fun PlaylistCard(
                 ) {
                     Icon(
                         Icons.Rounded.Delete,
-                        contentDescription = stringResource(R.string.cd_remove),
+                        contentDescription = stringResource(R.string.cloud_remove_download),
                         modifier = Modifier.size(20.dp)
                     )
                 }

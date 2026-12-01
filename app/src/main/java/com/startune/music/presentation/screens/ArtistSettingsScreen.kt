@@ -206,7 +206,7 @@ fun ArtistSettingsScreen(
                     exit = shrinkVertically() + fadeOut()
                 ) {
                     RescanRequiredBanner(
-                        title = stringResource(R.string.presentation_batch_g_artist_rescan_banner_title),
+                        title = stringResource(R.string.manage_folders_rescan_banner_title),
                         body = stringResource(R.string.presentation_batch_g_artist_rescan_banner_body),
                         rescanText = stringResource(R.string.presentation_batch_g_artist_rescan),
                         scanningText = stringResource(R.string.presentation_batch_g_artist_rescan_scanning),
@@ -218,7 +218,7 @@ fun ArtistSettingsScreen(
 
             item {
                 SettingsSection(
-                    title = stringResource(R.string.presentation_batch_g_artist_section_multi_parsing),
+                    title = stringResource(R.string.mix_artists_label),
                     icon = {
                         Icon(
                             imageVector = Icons.Outlined.Person,
@@ -234,7 +234,7 @@ fun ArtistSettingsScreen(
                         SettingsItem(
                             title = stringResource(R.string.presentation_batch_g_artist_item_char_delimiters),
                             subtitle = stringResource(
-                                R.string.presentation_batch_g_artist_item_char_delimiters_current,
+                                R.string.presentation_batch_g_artist_word_current_prefix,
                                 uiState.artistDelimiters.joinToString(", ")
                             ),
                             leadingIcon = {
@@ -258,7 +258,7 @@ fun ArtistSettingsScreen(
                         )
 
                         SettingsItem(
-                            title = stringResource(R.string.presentation_batch_g_artist_item_word_delimiters),
+                            title = stringResource(R.string.word_delimiters_screen_title),
                             subtitle = if (uiState.wordDelimiters.isEmpty()) {
                                 stringResource(R.string.presentation_batch_g_artist_word_none)
                             } else {
@@ -305,7 +305,7 @@ fun ArtistSettingsScreen(
                         )
 
                         SettingsItem(
-                            title = stringResource(R.string.presentation_batch_g_artist_item_unsplit_artists),
+                            title = stringResource(R.string.unsplit_artists_toolbar_title),
                             subtitle = if (uiState.unsplitArtists.isEmpty()) {
                                 stringResource(R.string.presentation_batch_g_artist_word_none)
                             } else {
@@ -340,7 +340,7 @@ fun ArtistSettingsScreen(
 
             item {
                 SettingsSection(
-                    title = stringResource(R.string.presentation_batch_g_genre_section),
+                    title = stringResource(R.string.mix_genres_label),
                     icon = {
                         Icon(
                             imageVector = Icons.Rounded.MusicNote,
@@ -356,7 +356,7 @@ fun ArtistSettingsScreen(
                         SettingsItem(
                             title = stringResource(R.string.presentation_batch_g_genre_item_split_symbols),
                             subtitle = stringResource(
-                                R.string.presentation_batch_g_artist_item_char_delimiters_current,
+                                R.string.presentation_batch_g_artist_word_current_prefix,
                                 uiState.genreDelimiters.joinToString(", ")
                             ),
                             leadingIcon = {
@@ -379,7 +379,7 @@ fun ArtistSettingsScreen(
                         )
 
                         SettingsItem(
-                            title = stringResource(R.string.presentation_batch_g_genre_item_unsplit_genres),
+                            title = stringResource(R.string.unsplit_genres_toolbar_title),
                             subtitle = if (uiState.unsplitGenres.isEmpty()) {
                                 stringResource(R.string.presentation_batch_g_artist_word_none)
                             } else {

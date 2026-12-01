@@ -17,7 +17,7 @@ enum class LibraryTabId(
 ) {
     Songs(
         stableKey = "SONGS",
-        labelRes = R.string.library_tab_songs,
+        labelRes = R.string.artist_songs_title,
         sortOptions = listOf(
             SortOption.SongTitleAZ,
             SortOption.SongTitleZA,
@@ -48,7 +48,7 @@ enum class LibraryTabId(
     ),
     Artists(
         stableKey = "ARTIST",
-        labelRes = R.string.library_tab_artists,
+        labelRes = R.string.mix_artists_label,
         sortOptions = listOf(
             SortOption.ArtistNameAZ,
             SortOption.ArtistNameZA,
@@ -68,7 +68,7 @@ enum class LibraryTabId(
     ),
     Playlists(
         stableKey = "PLAYLISTS",
-        labelRes = R.string.library_tab_playlists,
+        labelRes = R.string.backup_section_playlists_label,
         sortOptions = listOf(
             SortOption.PlaylistNameAZ,
             SortOption.PlaylistNameZA,
@@ -88,7 +88,7 @@ enum class LibraryTabId(
     ),
     Folders(
         stableKey = "FOLDERS",
-        labelRes = R.string.library_tab_folders,
+        labelRes = R.string.manage_folders_title,
         sortOptions = listOf(
             SortOption.FolderNameAZ,
             SortOption.FolderNameZA,
@@ -114,7 +114,7 @@ enum class LibraryTabId(
     ),
     Genres(
         stableKey = "GENRES",
-        labelRes = R.string.library_tab_genres,
+        labelRes = R.string.mix_genres_label,
         sortOptions = listOf(SortOption.GenreNameAZ)
     );
 

@@ -94,7 +94,7 @@ fun RecentlyAddedScreen(
     playlistViewModel: PlaylistViewModel = hiltViewModel(),
     navController: NavController
 ) = traceSection("RecentlyAddedScreen.Composition") {
-    val queueRecentlyAdded = stringResource(R.string.presentation_batch_b_queue_recently_added)
+    val queueRecentlyAdded = stringResource(R.string.recently_added_title)
     val allSongs by playerViewModel.allSongsFlow.collectAsStateWithLifecycle()
     val recentlyAddedSongs = remember(allSongs) {
         allSongs.sortedByDescending { it.dateAdded }.take(RecentlyAddedScreenLimit).toImmutableList()

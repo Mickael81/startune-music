@@ -92,7 +92,7 @@ fun FavoritesToRevisitSection(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = stringResource(R.string.presentation_batch_b_play_it),
+                    text = stringResource(R.string.action_play_all),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold
                 )

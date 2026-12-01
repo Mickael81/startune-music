@@ -261,7 +261,7 @@ fun AlbumDetailScreen(
                             style = MaterialTheme.typography.bodyLarge
                         )
                         FilledTonalButton(onClick = { viewModel.retry() }) {
-                            Text(stringResource(R.string.library_retry))
+                            Text(stringResource(R.string.cloud_download_retry))
                         }
                     }
                 }
@@ -1405,7 +1405,7 @@ private fun AlbumDetailOptionsSheet(
                     }
                 )
                 MoreMenuListRow(
-                    label = stringResource(R.string.detail_hero_add_to_queue),
+                    label = stringResource(R.string.action_add_to_queue),
                     icon = Icons.AutoMirrored.Rounded.QueueMusic,
                     onClick = {
                         onAddToQueueClick()
@@ -1421,7 +1421,7 @@ private fun AlbumDetailOptionsSheet(
                     }
                 )
                 MoreMenuListRow(
-                    label = stringResource(R.string.detail_hero_add_to_playlist),
+                    label = stringResource(R.string.cd_add_to_playlist),
                     icon = Icons.AutoMirrored.Rounded.PlaylistAdd,
                     onClick = {
                         onAddToPlaylistClick()

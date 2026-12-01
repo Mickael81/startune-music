@@ -1618,7 +1618,7 @@ private fun SongMetadataDisplaySection(
             ) {
                 Icon(
                     painter = painterResource(R.drawable.rounded_lyrics_24),
-                    contentDescription = stringResource(R.string.presentation_batch_g_player_cd_lyrics),
+                    contentDescription = stringResource(R.string.lyrics),
                     tint = chipContentColor
                 )
             }
@@ -2664,7 +2664,7 @@ private fun BottomToggleRow(
                 inactiveContentColor = LocalMaterialTheme.current.onSecondaryFixed,
                 onClick = onShuffleToggle,
                 iconId = R.drawable.rounded_shuffle_24,
-                contentDesc = stringResource(R.string.cd_shuffle)
+                contentDesc = stringResource(R.string.shortcut_shuffle_short)
             )
             val repeatActive = repeatMode != Player.REPEAT_MODE_OFF
             val repeatIcon = when (repeatMode) {

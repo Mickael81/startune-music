@@ -198,7 +198,7 @@ fun FolderFilterContent(
                             IconButton(onClick = { onRemoveFolder(path) }) {
                                 Icon(
                                     imageVector = Icons.Rounded.Close,
-                                    contentDescription = stringResource(R.string.cd_remove),
+                                    contentDescription = stringResource(R.string.cloud_remove_download),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }

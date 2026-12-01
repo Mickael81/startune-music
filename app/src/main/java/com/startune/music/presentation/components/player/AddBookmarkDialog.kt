@@ -93,7 +93,7 @@ fun AddBookmarkDialog(
         },
         title = {
             Text(
-                text = stringResource(R.string.add_bookmark_title),
+                text = stringResource(R.string.audio_bookmarks_cd_add),
                 style = MaterialTheme.typography.titleLarge
             )
         },

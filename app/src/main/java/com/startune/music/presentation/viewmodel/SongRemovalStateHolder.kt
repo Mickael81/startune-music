@@ -36,7 +36,7 @@ class SongRemovalStateHolder @Inject constructor(
                             song.displayArtist
                         )
                     )
-                    .setPositiveButton(activity.getString(R.string.delete_action)) { _, _ ->
+                    .setPositiveButton(activity.getString(R.string.action_delete)) { _, _ ->
                         userChoice.complete(true)
                     }
                     .setNegativeButton(activity.getString(R.string.cancel)) { _, _ ->

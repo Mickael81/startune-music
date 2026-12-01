@@ -338,7 +338,7 @@ fun GenreDetailListScreen(
                                 style = MaterialTheme.typography.bodyLarge
                             )
                             FilledTonalButton(onClick = { viewModel.retry() }) {
-                                Text(stringResource(R.string.library_retry))
+                                Text(stringResource(R.string.cloud_download_retry))
                             }
                         }
                     }
@@ -347,7 +347,7 @@ fun GenreDetailListScreen(
                     val title = when (view) {
                         GenreDetailView.Songs -> stringResource(R.string.top_songs_title)
                         GenreDetailView.Albums -> stringResource(R.string.library_tab_albums)
-                        else -> stringResource(R.string.library_tab_artists)
+                        else -> stringResource(R.string.mix_artists_label)
                     }
 
                     if (view == GenreDetailView.Songs) {

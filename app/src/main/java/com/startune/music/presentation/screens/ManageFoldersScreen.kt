@@ -195,7 +195,7 @@ fun ManageFoldersScreen(
         }
 
         CollapsibleCommonTopBar(
-            title = stringResource(R.string.setcat_excluded_directories_title),
+            title = stringResource(R.string.setup_excluded_folders_title),
             collapseFraction = collapseFraction,
             headerHeight = currentTopBarHeightDp,
             onBackClick = { navController.popBackStack() }

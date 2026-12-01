@@ -235,7 +235,7 @@ class SleepTimerStateHolder @Inject constructor(
                         ) {
 
                         val oldSongTitle = songTitleResolver?.invoke(EotStateHolder.eotTargetSongId.value)
-                            ?: context.getString(R.string.sleep_timer_label_previous_track)
+                            ?: context.getString(R.string.previous_track)
                         val newSongTitle = songTitleResolver?.invoke(newSongId)
                             ?: context.getString(R.string.sleep_timer_label_current_track)
 

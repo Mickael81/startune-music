@@ -52,7 +52,7 @@ fun MixCover(
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.QueueMusic,
-                contentDescription = stringResource(R.string.mix_cover_cd),
+                contentDescription = stringResource(R.string.jump_back_in_type_mix),
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(12.dp),

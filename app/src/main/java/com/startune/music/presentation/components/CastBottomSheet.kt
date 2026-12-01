@@ -304,14 +304,14 @@ fun CastBottomSheet(
             isConnecting = isCastConnecting,
             volume = routeVolume.toFloat().coerceAtLeast(0f),
             volumeRange = 0f..remoteRoute.volumeMax.toFloat().coerceAtLeast(1f),
-            connectionLabel = if (isCastConnecting) stringResource(R.string.presentation_batch_g_cast_connecting) else stringResource(R.string.presentation_batch_g_cast_connected)
+            connectionLabel = if (isCastConnecting) stringResource(R.string.presentation_batch_g_cast_connecting) else stringResource(R.string.provider_connected)
         )
     } else {
         val isBluetoothAudio = isBluetoothEnabled && !activeBluetoothName.isNullOrEmpty()
         ActiveDeviceUi(
             id = "phone",
-            title = if (isBluetoothAudio) activeBluetoothName else stringResource(R.string.presentation_batch_g_cast_this_phone),
-            subtitle = if (isBluetoothAudio) stringResource(R.string.presentation_batch_g_cast_bluetooth_audio) else stringResource(R.string.presentation_batch_g_cast_local_playback),
+            title = if (isBluetoothAudio) activeBluetoothName else stringResource(R.string.player_audio_output_this_phone),
+            subtitle = if (isBluetoothAudio) stringResource(R.string.device_capabilities_output_bluetooth) else stringResource(R.string.presentation_batch_g_cast_local_playback),
             isRemote = false,
             icon = if (isBluetoothAudio) Icons.Rounded.Bluetooth else Icons.Rounded.Headphones,
             isConnecting = false,
@@ -490,7 +490,7 @@ private fun CastPermissionStep(
             ) {
                 PermissionHighlight(
                     icon = Icons.Rounded.Bluetooth,
-                    title = stringResource(R.string.presentation_batch_g_cast_perm_nearby_title),
+                    title = stringResource(R.string.presentation_batch_g_cast_nearby_devices),
                     description = stringResource(R.string.presentation_batch_g_cast_perm_nearby_desc)
                 )
                 PermissionHighlight(
@@ -696,7 +696,7 @@ private fun CastSheetContent(
         ) {
             TabAnimation(
                 index = 0,
-                title = stringResource(R.string.presentation_batch_g_cast_tab_controls),
+                title = stringResource(R.string.lyrics_more_controls),
                 selectedIndex = pagerState.currentPage,
                 onClick = {
                     scope.launch {
@@ -708,7 +708,7 @@ private fun CastSheetContent(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         Icons.Rounded.Speaker,
-                        contentDescription = stringResource(R.string.presentation_batch_g_cast_tab_controls),
+                        contentDescription = stringResource(R.string.lyrics_more_controls),
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
                     Spacer(Modifier.width(4.dp))
@@ -1392,12 +1392,12 @@ private fun ActiveDeviceHero(
                             Icon(
                                 modifier = Modifier.size(22.dp),
                                 painter = painterResource(R.drawable.rounded_mimo_disconnect_24),
-                                contentDescription = stringResource(R.string.presentation_batch_g_cast_cd_disconnect_icon),
+                                contentDescription = stringResource(R.string.dash_action_disconnect),
                             )
                             Spacer(
                                 modifier = Modifier.width(6.dp)
                             )
-                            Text(stringResource(R.string.presentation_batch_g_cast_disconnect))
+                            Text(stringResource(R.string.dash_action_disconnect))
                         }
                     }
                 }
@@ -1629,10 +1629,10 @@ private fun CastDeviceRow(
 
                 val statusText = when {
                     device.isBluetooth &&
-                        device.connectionState == MediaRouter.RouteInfo.CONNECTION_STATE_CONNECTED -> stringResource(R.string.presentation_batch_g_cast_status_connected)
+                        device.connectionState == MediaRouter.RouteInfo.CONNECTION_STATE_CONNECTED -> stringResource(R.string.provider_connected)
                     device.isBluetooth -> stringResource(R.string.presentation_batch_g_cast_status_available_connect)
-                    device.isSelected && device.connectionState == MediaRouter.RouteInfo.CONNECTION_STATE_CONNECTED -> stringResource(R.string.presentation_batch_g_cast_status_connected)
-                    device.isSelected && device.connectionState == MediaRouter.RouteInfo.CONNECTION_STATE_CONNECTING -> stringResource(R.string.presentation_batch_g_cast_status_connecting)
+                    device.isSelected && device.connectionState == MediaRouter.RouteInfo.CONNECTION_STATE_CONNECTED -> stringResource(R.string.provider_connected)
+                    device.isSelected && device.connectionState == MediaRouter.RouteInfo.CONNECTION_STATE_CONNECTING -> stringResource(R.string.presentation_batch_g_cast_connecting)
                     else -> stringResource(R.string.presentation_batch_g_cast_status_available)
                 }
 
@@ -1697,7 +1697,7 @@ private fun BluetoothMetricIndicator(
         }
 
         Text(
-            text = stringResource(R.string.presentation_batch_g_sync_percent, value),
+            text = stringResource(R.string.ui_format_percent_d, value),
             style = MaterialTheme.typography.labelSmall,
             color = contentColor
         )
@@ -1757,9 +1757,9 @@ private fun QuickSettingsRow(
         QuickSettingTile(
             label = if (wifiConnected && !wifiSsid.isNullOrEmpty()) wifiSsid else stringResource(R.string.presentation_batch_g_cast_wifi),
             subtitle = when {
-                !wifiOn -> stringResource(R.string.presentation_batch_g_cast_wifi_off)
-                wifiConnected -> stringResource(R.string.presentation_batch_g_cast_wifi_connected)
-                else -> stringResource(R.string.presentation_batch_g_cast_wifi_on)
+                !wifiOn -> stringResource(R.string.a11y_toggle_off)
+                wifiConnected -> stringResource(R.string.provider_connected)
+                else -> stringResource(R.string.a11y_toggle_on)
             },
             icon = if (wifiOn) Icons.Rounded.Wifi else Icons.Rounded.WifiOff,
             isActive = wifiOn,
@@ -1769,8 +1769,8 @@ private fun QuickSettingsRow(
         QuickSettingTile(
             label = if (bluetoothEnabled && !bluetoothName.isNullOrEmpty()) bluetoothName else stringResource(R.string.presentation_batch_g_cast_bluetooth),
             subtitle = if (bluetoothEnabled) {
-                if (!bluetoothName.isNullOrEmpty()) stringResource(R.string.presentation_batch_g_cast_bt_connected) else stringResource(R.string.presentation_batch_g_cast_bt_on)
-            } else stringResource(R.string.presentation_batch_g_cast_bt_off),
+                if (!bluetoothName.isNullOrEmpty()) stringResource(R.string.provider_connected) else stringResource(R.string.a11y_toggle_on)
+            } else stringResource(R.string.a11y_toggle_off),
             icon = if (bluetoothEnabled) Icons.Rounded.Bluetooth else Icons.Rounded.BluetoothDisabled,
             isActive = bluetoothEnabled,
             onClick = onBluetoothClick,

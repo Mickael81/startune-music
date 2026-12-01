@@ -12,36 +12,26 @@
     <string name="settings_accounts_row_title">Účty</string>
     <string name="settings_accounts_row_subtitle">Spravujte služby Navidrome a Jellyfin</string>
     <string name="settings_search_hint">Hľadať v nastaveniach</string>
-    <string name="settings_search_no_results">Žiadne výsledky pre „%1$s“</string>
     <string name="settings_search_section_top_matches">Najlepšie zhody</string>
     <string name="settings_search_section_related">Súvisiace nastavenia</string>
     <string name="settings_category_library_title">Správa hudby</string>
     <string name="settings_category_library_subtitle">Správa priečinkov, obnovenie knižnice a rozpoznávanie metadát</string>
-    <string name="settings_category_appearance_title">Vzhľad</string>
     <string name="settings_category_appearance_subtitle">Motívy, rozloženie a vizuálne štýly</string>
-    <string name="settings_category_playback_title">Prehrávanie</string>
     <string name="settings_category_playback_subtitle">Nastavenia zvuku, prelínanie a prehrávanie na pozadí</string>
     <string name="settings_category_behavior_title">Správanie</string>
     <string name="settings_category_behavior_subtitle">Gestá, vibrácie a správanie navigácie</string>
-    <string name="settings_category_backup_title">Zálohovanie a obnovenie</string>
-    <string name="settings_category_backup_subtitle">Export a obnovenie osobných údajov aplikácie</string>
     <string name="settings_category_developer_title">Možnosti pre vývojárov</string>
     <string name="settings_category_developer_subtitle">Experimentálne funkcie a ladenie</string>
-    <string name="settings_category_equalizer_title">Ekvalizér</string>
     <string name="settings_category_equalizer_subtitle">Nastavte zvukové frekvencie a predvoľby</string>
     <string name="settings_category_device_capabilities_title">Možnosti zariadenia</string>
     <string name="settings_category_device_capabilities_subtitle">Parametre zvuku, kodeky a údaje o dekodéroch</string>
-    <string name="settings_category_about_title">O aplikácii</string>
     <string name="settings_category_about_subtitle">Informácie o aplikácii, verzia a autori</string>
-    <string name="label_on">Zapnuté</string>
-    <string name="label_off">Vypnuté</string>
     <string name="label_enabled">Povolené</string>
     <string name="label_disabled">Zakázané</string>
     <string name="cd_open">Otvoriť</string>
     <string name="cd_select_all">Vybrať všetko</string>
     <string name="cd_clear_selection">Zrušiť výber</string>
     <string name="setcat_library_structure">Štruktúra knižnice</string>
-    <string name="setcat_excluded_directories_title">Vylúčené priečinky</string>
     <string name="setcat_excluded_directories_subtitle">Tieto priečinky sa pri prehľadávaní knižnice vynechajú.</string>
     <string name="setcat_artists_title">Interpreti</string>
     <string name="setcat_artists_subtitle">Možnosti rozpoznávania viacerých interpretov a ich usporiadania.</string>
@@ -76,7 +66,6 @@
     <string name="setcat_reset_imported_lyrics_title">Odstrániť importované texty</string>
     <string name="setcat_reset_imported_lyrics_subtitle">Odstrániť všetky importované texty skladieb z databázy.</string>
     <string name="setcat_lyrics_font_size_title">Veľkosť textu</string>
-    <string name="setcat_lyrics_font_size_subtitle">Veľkosť písma synchronizovaných aj obyčajných textov</string>
     <string name="setcat_global_theme">Motív celej aplikácie</string>
     <string name="setcat_app_language_label">Jazyk aplikácie</string>
     <string name="setcat_app_language_desc">Vyberte jazyk rozhrania aplikácie.</string>
@@ -85,7 +74,6 @@
     <string name="setcat_app_theme_desc">Vyberte svetlý alebo tmavý motív, prípadne podľa systému.</string>
     <string name="setcat_global_now_playing_theme_title">Používať farby prehrávača v celej aplikácii</string>
     <string name="setcat_global_now_playing_theme_subtitle">Celá aplikácia prevezme farby z obalu albumu aktuálnej skladby. Svetlý a tmavý režim sa naďalej rešpektujú.</string>
-    <string name="setcat_theme_preset_desc">Predvolený motív preberá farby z tapety. Motív AMOLED používa čisto čierne pozadie a zostáva vždy tmavý.</string>
     <string name="setcat_theme_light">Svetlý motív</string>
     <string name="setcat_theme_dark">Tmavý motív</string>
     <string name="setcat_theme_follow_system">Podľa systému</string>
@@ -97,7 +85,6 @@
     <string name="setcat_player_theme_label">Motív prehrávača</string>
     <string name="setcat_player_theme_desc">Vyberte vzhľad plávajúceho prehrávača.</string>
     <string name="setcat_player_theme_album_art">Obal albumu</string>
-    <string name="setcat_player_theme_dynamic">Dynamické farby systému</string>
     <string name="setcat_show_player_file_info_title">Zobraziť údaje o súbore v prehrávači</string>
     <string name="setcat_show_player_file_info_subtitle">Pri ukazovateli priebehu zobraziť kodek, dátový tok a vzorkovaciu frekvenciu.</string>
     <string name="setcat_album_art_palette_title">Štýl palety obalu albumu</string>
@@ -142,14 +129,12 @@
     <string name="setcat_keep_playing_desc">Ak je táto možnosť vypnutá, odstránenie aplikácie zo zoznamu posledných aplikácií zastaví prehrávanie.</string>
     <string name="setcat_keep_screen_awake_title">Nezhasínať obrazovku počas prehrávania</string>
     <string name="setcat_keep_screen_awake_subtitle">Obrazovka zostane zapnutá, keď hrá hudba a aplikácia je zobrazená.</string>
-    <string name="setcat_battery_optimization_title">Optimalizácia batérie</string>
     <string name="setcat_battery_optimization_subtitle">Vypnutím optimalizácie batérie predídete prerušeniam prehrávania.</string>
     <string name="setcat_replaygain_section">Vyrovnávanie hlasitosti (ReplayGain)</string>
     <string name="setcat_replaygain_enable_title">Zapnúť ReplayGain</string>
     <string name="setcat_replaygain_enable_subtitle">Vyrovnávať hlasitosť pomocou metadát ReplayGain zo zvukových súborov.</string>
     <string name="setcat_gain_mode_label">Režim vyrovnávania</string>
     <string name="setcat_gain_mode_desc">Skladba: vyrovnávať každú skladbu. Album: vyrovnávať po albumoch.</string>
-    <string name="setcat_gain_mode_track">Skladba</string>
     <string name="setcat_headphones">Slúchadlá</string>
     <string name="setcat_headphones_resume_title">Pokračovať po opätovnom pripojení slúchadiel</string>
     <string name="setcat_headphones_resume_subtitle">Ak sa prehrávanie pozastavilo pri odpojení slúchadiel, automaticky pokračovať po ich opätovnom pripojení.</string>
@@ -161,7 +146,6 @@
     <string name="setcat_smart_crossfade_subtitle">Prispôsobiť dĺžku prelínania tempu skladieb, ak sú ich údaje o BPM kompatibilné.</string>
     <string name="setcat_audio_output_mode_title">Režim zvukového výstupu</string>
     <string name="setcat_audio_output_mode_description">Vyberte spôsob odosielania dekódovaného PCM do Androidu. Zmena režimu na chvíľu preruší zvukový výstup.</string>
-    <string name="setcat_audio_output_mode_system_default">Predvolené nastavenie systému</string>
     <string name="setcat_audio_output_mode_system_default_description">Najlepšia kompatibilita. Android môže zvuk miešať alebo prevzorkovať.</string>
     <string name="setcat_audio_output_mode_direct">Priamy výstup (experimentálne)</string>
     <string name="setcat_audio_output_mode_direct_description">Na väčšine zariadení sa pokúsi použiť pôvodnú vzorkovaciu frekvenciu zvuku, aby sa predišlo zbytočnému prevzorkovaniu.</string>
@@ -175,7 +159,6 @@
     <string name="setcat_persistent_shuffle_subtitle">Zachovať nastavenie náhodného prehrávania aj po zatvorení aplikácie.</string>
     <string name="setcat_show_queue_history_title">Zobraziť históriu frontu</string>
     <string name="setcat_show_queue_history_subtitle">Zobraziť vo fronte už prehraté skladby.</string>
-    <string name="setcat_folders">Priečinky</string>
     <string name="setcat_folder_back_gesture_title">Gestom späť prechádzať priečinkami</string>
     <string name="setcat_folder_back_gesture_subtitle">Na karte Priečinky sa gesto späť najprv vráti o priečinok vyššie, až potom opustí knižnicu.</string>
     <string name="setcat_player_gestures">Gestá prehrávača</string>
@@ -202,7 +185,6 @@
     <string name="setcat_create_backup">Vytvoriť zálohu</string>
     <string name="setcat_export_backup_title">Exportovať zálohu</string>
     <string name="setcat_export_backup_subtitle">%1$s Vytvorí sa súbor zálohy .pxpl.</string>
-    <string name="setcat_restore_backup_section">Obnovenie zálohy</string>
     <string name="setcat_import_backup_title">Importovať zálohu</string>
     <string name="setcat_import_backup_subtitle">Vyberte súbor alebo nedávnu zálohu. Vybrané údaje nahradia aktuálne údaje.</string>
     <string name="setcat_experiments">Experimenty</string>
@@ -229,7 +211,6 @@
     <string name="backup_importing">Importuje sa</string>
     <string name="backup_dialog_creating">Vytvára sa záloha</string>
     <string name="backup_dialog_restoring">Obnovuje sa záloha</string>
-    <string name="backup_step_format">Krok %1$d z %2$d</string>
     <string name="backup_entries_will_replace">Počet položiek: %1$d · Nahradia aktuálne údaje</string>
     <string name="backup_encrypt_title">Zašifrovať zálohu</string>
     <string name="backup_encrypt_subtitle">Chráňte súbor heslom (AES-256). Pri obnovení ho budete potrebovať.</string>
@@ -271,7 +252,6 @@
     <string name="setcat_choose_song">Vybrať skladbu</string>
     <string name="setcat_select_export">Vybrať a exportovať</string>
     <string name="setcat_select_restore">Vybrať a obnoviť</string>
-    <string name="import_backup_toolbar_title">Importovať zálohu</string>
     <string name="import_inspecting">Kontroluje sa…</string>
     <string name="import_browse_file">Vyhľadať súbor</string>
     <string name="import_backup_hint">Vyberte súbor zálohy .pxpl. V nasledujúcom kroku vyberiete sekcie, ktoré sa majú obnoviť.</string>
@@ -284,7 +264,6 @@
     <string name="palette_regenerating_progress">Paleta sa vytvára znova…</string>
     <string name="search_no_songs_match">Vyhľadávaniu nezodpovedajú žiadne skladby.</string>
     <string name="cd_remove_from_history">Odstrániť z histórie</string>
-    <string name="cd_clear_search">Vymazať hľadaný výraz</string>
     <string name="backup_history_modules_line">Moduly: %1$d · v%2$s · Schéma v%3$d</string>
     <string name="updates_title">Aktualizácie</string>
     <string name="updates_settings_subtitle">Kontrola verzie a kanál vydaní</string>
@@ -297,5 +276,4 @@
     <string name="updates_action_check_again">Skontrolovať znova</string>
     <string name="updates_action_install">Stiahnuť a nainštalovať</string>
     <string name="updates_action_release_notes">Poznámky k vydaniu</string>
-    <string name="updates_action_dismiss">Zavrieť</string>
 </resources>

@@ -544,7 +544,7 @@ fun BrickBreakerOverlay(
                     ) {
                         Icon(
                             Icons.Outlined.Close,
-                            contentDescription = stringResource(R.string.presentation_batch_g_brick_cd_close),
+                            contentDescription = stringResource(R.string.cd_close),
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -881,7 +881,7 @@ private fun PreLaunchMenu(
                 )
             ) {
                 Text(
-                    text = stringResource(R.string.presentation_batch_g_brick_play),
+                    text = stringResource(R.string.play_playback),
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold

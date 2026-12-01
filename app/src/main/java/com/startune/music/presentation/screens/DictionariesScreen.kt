@@ -155,7 +155,7 @@ private fun DictionaryPackCard(
     // either: its Download button says it.
     val statusText: String? = when (packState.status) {
         DictionaryStatus.DOWNLOADED -> if (packState.hasUpdate) {
-            stringResource(R.string.dictionaries_update_available)
+            stringResource(R.string.update_sheet_title)
         } else {
             null
         }
@@ -163,7 +163,7 @@ private fun DictionaryPackCard(
             R.string.dictionaries_downloading,
             ((packState.downloadProgress ?: 0f) * 100).toInt()
         )
-        DictionaryStatus.FAILED -> stringResource(R.string.dictionaries_download_failed)
+        DictionaryStatus.FAILED -> stringResource(R.string.update_download_failed)
         DictionaryStatus.NOT_DOWNLOADED -> null
     }
     val statusIcon = when (packState.status) {
@@ -240,7 +240,7 @@ private fun DictionaryPackCard(
             when (packState.status) {
                 DictionaryStatus.DOWNLOADING -> {
                     TextButton(onClick = onCancel) {
-                        Text(stringResource(R.string.dictionaries_cancel))
+                        Text(stringResource(R.string.cancel))
                     }
                 }
                 DictionaryStatus.DOWNLOADED -> {
@@ -266,7 +266,7 @@ private fun DictionaryPackCard(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.dictionaries_delete))
+                        Text(stringResource(R.string.action_delete))
                     }
                 }
                 DictionaryStatus.FAILED -> {
@@ -274,7 +274,7 @@ private fun DictionaryPackCard(
                         onClick = onDownload,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(stringResource(R.string.dictionaries_retry))
+                        Text(stringResource(R.string.cloud_download_retry))
                     }
                 }
                 DictionaryStatus.NOT_DOWNLOADED -> {
@@ -282,7 +282,7 @@ private fun DictionaryPackCard(
                         onClick = onDownload,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(stringResource(R.string.dictionaries_download))
+                        Text(stringResource(R.string.cloud_download_action))
                     }
                 }
             }

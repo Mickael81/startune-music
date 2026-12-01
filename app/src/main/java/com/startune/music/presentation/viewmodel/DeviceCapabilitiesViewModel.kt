@@ -373,7 +373,7 @@ class DeviceCapabilitiesViewModel @Inject constructor(
         // Fallback so the card never renders empty: the primary external storage.
         return listOf(
             MountedVolume(
-                label = context.getString(R.string.device_capabilities_storage_internal),
+                label = context.getString(R.string.manage_folders_internal_storage),
                 isRemovable = false,
                 directory = Environment.getExternalStorageDirectory()
             )

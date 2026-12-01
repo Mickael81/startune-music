@@ -333,7 +333,7 @@ class SetupViewModel @Inject constructor(
                         operation = BackupOperationType.IMPORT,
                         step = 0,
                         totalSteps = 1,
-                        title = context.getString(R.string.backup_progress_preparing_restore),
+                        title = context.getString(R.string.backup_restore_preparing_title),
                         detail = context.getString(R.string.backup_progress_starting_task),
                     )
                 )

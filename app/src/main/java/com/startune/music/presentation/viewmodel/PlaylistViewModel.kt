@@ -1304,7 +1304,7 @@ class PlaylistViewModel @Inject constructor(
 
             } catch (e: Exception) {
                 Timber.tag("PlaylistViewModel").e(e, "Error exporting playlists")
-                Toast.makeText(context, context.getString(R.string.playlist_export_failed, e.message ?: ""), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, context.getString(R.string.export_failed_format, e.message ?: ""), Toast.LENGTH_SHORT).show()
             }
         }
     }

@@ -915,7 +915,7 @@ fun LibraryScreen(
                         } else {
                             Text(
                                 modifier = Modifier.padding(start = 8.dp),
-                                text = stringResource(R.string.presentation_batch_d_library_title),
+                                text = stringResource(R.string.tab_library),
                                 fontFamily = RoundedSans,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -967,7 +967,7 @@ fun LibraryScreen(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.rounded_settings_24),
-                                contentDescription = stringResource(R.string.presentation_batch_d_open_settings_cd)
+                                contentDescription = stringResource(R.string.settings_top_bar_title)
                             )
                         }
                     },
@@ -1021,7 +1021,7 @@ fun LibraryScreen(
                         }
                         TabAnimation(
                             index = -1,
-                            title = stringResource(R.string.presentation_batch_d_edit_library_tabs_cd),
+                            title = stringResource(R.string.color_scheme_edit),
                             selectedIndex = currentTabIndex,
                             onClick = { showReorderTabsSheet = true }
                         ) {
@@ -1431,10 +1431,10 @@ fun LibraryScreen(
                                     else playerViewModel.sortFolderSongs(option)
                                 },
                                 primaryTargetLabel = stringResource(
-                                    if (isSongsTab) R.string.sort_primary else R.string.library_tab_folders
+                                    if (isSongsTab) R.string.color_scheme_role_primary else R.string.manage_folders_title
                                 ),
                                 secondaryTargetLabel = stringResource(
-                                    if (isSongsTab) R.string.sort_secondary else R.string.library_tab_songs
+                                    if (isSongsTab) R.string.color_scheme_role_secondary else R.string.artist_songs_title
                                 ),
                                 initiallyShowSecondary = showsFolderSongs &&
                                     playerUiState.currentFolder?.songs?.isNotEmpty() == true,
@@ -1484,7 +1484,7 @@ fun LibraryScreen(
                                                         playerViewModel.setFoldersSource(FolderSource.SD_CARD)
                                                     }
                                                 },
-                                                text = stringResource(R.string.presentation_batch_d_storage_sd_card)
+                                                text = stringResource(R.string.storage_sd_card)
                                             )
                                         }
                                         if (!playerUiState.isSdCardAvailable) {
@@ -1719,7 +1719,7 @@ fun LibraryScreen(
                                         val currentFolder = playerUiState.currentFolder
                                         val isLoading = playerUiState.isLoadingLibraryCategories
                                         val stablePlayerState by playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
-                                        val defaultFolderName = stringResource(R.string.presentation_batch_d_folder_name_fallback)
+                                        val defaultFolderName = stringResource(R.string.presentation_batch_d_cd_folder)
 
                                         LibraryFoldersTab(
                                             onFolderMoreOptionsClick = { folder -> itemOptionsTarget = ItemOptionsTarget.Folder(folder) },
@@ -2360,7 +2360,7 @@ private fun LibraryInlineSyncIndicator(
             SyncProgress.SyncPhase.SYNCING_CLOUD ->
                 stringResource(R.string.library_background_sync_cloud)
             else ->
-                stringResource(R.string.sync_in_progress)
+                stringResource(R.string.syncing_library)
         }
 
         Column(
@@ -2764,7 +2764,7 @@ private fun LibraryTabSwitcherSheet(
                                 contentDescription = null
                             )
                             Spacer(modifier = Modifier.width(10.dp))
-                            Text(stringResource(R.string.presentation_batch_d_reorder_tabs_label))
+                            Text(stringResource(R.string.presentation_batch_d_reorder_tabs_cd))
                         }
                     }
                 }
@@ -3677,7 +3677,7 @@ fun ArtistListItem(
                         } else {
                             Icon(
                                 painter = painterResource(R.drawable.rounded_artist_24),
-                                contentDescription = stringResource(R.string.presentation_batch_d_cd_artist),
+                                contentDescription = stringResource(R.string.cd_artist_icon),
                                 modifier = Modifier.padding(8.dp),
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer
                             )
@@ -3844,7 +3844,7 @@ fun ArtistGridItem(
                         } else {
                             Icon(
                                 imageVector = Icons.Rounded.CheckCircle,
-                                contentDescription = stringResource(R.string.presentation_batch_g_list_cd_selected),
+                                contentDescription = stringResource(R.string.color_scheme_selected),
                                 tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(20.dp)
                             )

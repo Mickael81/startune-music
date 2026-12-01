@@ -664,7 +664,7 @@ private fun HeroActionGroup(
                     content = colors.onSurface,
                     interactionSource = shuffleInteraction,
                     motionScheme = motionScheme,
-                    contentDescription = stringResource(R.string.detail_hero_shuffle),
+                    contentDescription = stringResource(R.string.shortcut_shuffle_short),
                     modifier = Modifier
                         .weight(1f)
                         .animateWidth(shuffleInteraction)
@@ -725,8 +725,8 @@ private fun HeroActionGroup(
                             glyphInsets = if (isPause) PauseGlyphInsets else PlayGlyphInsets,
                             text = stringResource(
                                 when (state) {
-                                    HeroPlayState.Idle -> R.string.detail_hero_play
-                                    HeroPlayState.Playing -> R.string.detail_hero_pause
+                                    HeroPlayState.Idle -> R.string.play_playback
+                                    HeroPlayState.Playing -> R.string.cd_pause
                                     HeroPlayState.Paused -> R.string.detail_hero_resume
                                 }
                             )
@@ -996,9 +996,9 @@ fun rememberSongCollectionMenuActions(
     onPlayNext: () -> Unit,
     onAddToQueue: () -> Unit,
 ): ImmutableList<DetailHeroMenuAction> {
-    val addToPlaylist = stringResource(R.string.detail_hero_add_to_playlist)
+    val addToPlaylist = stringResource(R.string.cd_add_to_playlist)
     val playNext = stringResource(R.string.detail_hero_play_next)
-    val addToQueue = stringResource(R.string.detail_hero_add_to_queue)
+    val addToQueue = stringResource(R.string.action_add_to_queue)
     return remember(addToPlaylist, playNext, addToQueue, onAddToPlaylist, onPlayNext, onAddToQueue) {
         persistentListOf(
             DetailHeroMenuAction(addToPlaylist, Icons.AutoMirrored.Rounded.PlaylistAdd, onAddToPlaylist),

@@ -269,7 +269,7 @@ private fun EditMultipleSongsContent(
                     BatchEditField(
                         value = artist ?: "",
                         onValueChange = { artist = it.ifBlank { null } },
-                        label = stringResource(R.string.song_field_artist),
+                        label = stringResource(R.string.cd_artist_icon),
                         placeholder = if (artistField.isMixed)
                             stringResource(R.string.batch_edit_mixed_values)
                         else
@@ -285,7 +285,7 @@ private fun EditMultipleSongsContent(
                     BatchEditField(
                         value = album ?: "",
                         onValueChange = { album = it.ifBlank { null } },
-                        label = stringResource(R.string.song_field_album),
+                        label = stringResource(R.string.cd_album_icon),
                         placeholder = if (albumField.isMixed)
                             stringResource(R.string.batch_edit_mixed_values)
                         else
@@ -317,7 +317,7 @@ private fun EditMultipleSongsContent(
                     BatchEditField(
                         value = genre ?: "",
                         onValueChange = { genre = it.ifBlank { null } },
-                        label = stringResource(R.string.song_field_genre),
+                        label = stringResource(R.string.cd_genre_icon),
                         placeholder = if (genreField.isMixed)
                             stringResource(R.string.batch_edit_mixed_values)
                         else
@@ -587,7 +587,7 @@ private fun BatchCoverArtEditorCard(
                             Icon(Icons.Rounded.Restore, contentDescription = null)
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                stringResource(R.string.action_reset),
+                                stringResource(R.string.cd_reset),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )

@@ -133,7 +133,7 @@ fun ArtistArtworkSheet(
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Rounded.Search,
-                        contentDescription = stringResource(R.string.cd_search_icon),
+                        contentDescription = stringResource(R.string.search),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 },
@@ -152,7 +152,7 @@ fun ArtistArtworkSheet(
                         IconButton(onClick = { viewModel.setArtworkSearchQuery("") }) {
                             Icon(
                                 Icons.Rounded.Close,
-                                contentDescription = stringResource(R.string.cd_clear_search)
+                                contentDescription = stringResource(R.string.cd_clear_search_query)
                             )
                         }
                     }
@@ -473,7 +473,7 @@ fun ArtistImageOptionsSheet(
                     }
                 )
                 MoreMenuListRow(
-                    label = stringResource(R.string.detail_hero_add_to_queue),
+                    label = stringResource(R.string.action_add_to_queue),
                     icon = Icons.AutoMirrored.Rounded.QueueMusic,
                     onClick = {
                         onAddToQueueClick()
@@ -481,7 +481,7 @@ fun ArtistImageOptionsSheet(
                     }
                 )
                 MoreMenuListRow(
-                    label = stringResource(R.string.detail_hero_add_to_playlist),
+                    label = stringResource(R.string.cd_add_to_playlist),
                     icon = Icons.AutoMirrored.Rounded.PlaylistAdd,
                     onClick = {
                         onAddToPlaylistClick()

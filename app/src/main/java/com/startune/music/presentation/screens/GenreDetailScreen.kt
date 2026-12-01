@@ -493,7 +493,7 @@ fun GenreDetailScreen(
                                 }
                             ),
                             DetailHeroMenuAction(
-                                label = stringResource(R.string.detail_hero_add_to_queue),
+                                label = stringResource(R.string.action_add_to_queue),
                                 icon = Icons.AutoMirrored.Rounded.QueueMusic,
                                 onClick = {
                                     playerViewModel.addSelectedToQueue(uiState.songs)
@@ -509,7 +509,7 @@ fun GenreDetailScreen(
                                 }
                             ),
                             DetailHeroMenuAction(
-                                label = stringResource(R.string.detail_hero_add_to_playlist),
+                                label = stringResource(R.string.cd_add_to_playlist),
                                 icon = Icons.AutoMirrored.Rounded.PlaylistAdd,
                                 onClick = { showGenrePlaylistSheet = true }
                             )
@@ -1165,7 +1165,7 @@ private fun GenreArtistsSection(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         GenreSectionHeader(
-            title = stringResource(R.string.library_tab_artists),
+            title = stringResource(R.string.mix_artists_label),
             onViewMoreClick = onViewMoreClick
         )
         val listState = rememberLazyListState()

@@ -81,7 +81,7 @@ fun SettingsSearchResultsContent(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = stringResource(R.string.settings_search_no_results, query),
+                    text = stringResource(R.string.search_no_results_for_query, query),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium

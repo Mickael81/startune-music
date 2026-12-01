@@ -451,14 +451,14 @@ fun SongInfoBottomSheet(
                                     val downloadLabel = when (offlineDownload?.status) {
                                         OfflineDownloadStatus.QUEUED -> stringResource(R.string.cloud_download_queued)
                                         OfflineDownloadStatus.DOWNLOADING -> offlineDownload?.progress
-                                            ?.let { stringResource(R.string.cloud_download_progress, (it * 100).toInt()) }
+                                            ?.let { stringResource(R.string.ui_format_percent_d, (it * 100).toInt()) }
                                             ?: stringResource(R.string.cloud_downloading)
                                         OfflineDownloadStatus.COMPLETE -> stringResource(R.string.cloud_remove_download)
                                         OfflineDownloadStatus.FAILED -> stringResource(R.string.cloud_download_retry)
                                         null -> if (isCloudSong) {
                                             stringResource(R.string.cloud_download_action)
                                         } else {
-                                            stringResource(R.string.delete_action)
+                                            stringResource(R.string.action_delete)
                                         }
                                     }
                                     LazyColumn(
@@ -577,7 +577,7 @@ fun SongInfoBottomSheet(
                                                 ) {
                                                     Icon(Icons.Rounded.Link, contentDescription = null)
                                                     Spacer(Modifier.width(8.dp))
-                                                    Text(stringResource(R.string.song_info_open_source))
+                                                    Text(stringResource(R.string.about_signal_open_source))
                                                 }
                                             }
                                         }
@@ -602,7 +602,7 @@ fun SongInfoBottomSheet(
                                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                                             ) {
                                                 SongInfoSegmentedListItem(
-                                                    headline = stringResource(R.string.song_info_label_duration),
+                                                    headline = stringResource(R.string.cd_duration_icon),
                                                     supporting = formatDuration(song.duration),
                                                     icon = Icons.Rounded.Schedule,
                                                     iconDescription = stringResource(R.string.cd_duration_icon),
@@ -611,7 +611,7 @@ fun SongInfoBottomSheet(
 
                                                 if (!song.genre.isNullOrEmpty()) {
                                                     SongInfoSegmentedListItem(
-                                                        headline = stringResource(R.string.song_field_genre),
+                                                        headline = stringResource(R.string.cd_genre_icon),
                                                         supporting = song.genre,
                                                         icon = Icons.Rounded.MusicNote,
                                                         iconDescription = stringResource(R.string.cd_genre_icon),
@@ -621,7 +621,7 @@ fun SongInfoBottomSheet(
                                                 }
 
                                                 SongInfoSegmentedListItem(
-                                                    headline = stringResource(R.string.song_field_album),
+                                                    headline = stringResource(R.string.cd_album_icon),
                                                     supporting = song.album,
                                                     icon = Icons.Rounded.Album,
                                                     iconDescription = stringResource(R.string.cd_album_icon),
@@ -630,7 +630,7 @@ fun SongInfoBottomSheet(
                                                 )
 
                                                 SongInfoSegmentedListItem(
-                                                    headline = stringResource(R.string.song_field_artist),
+                                                    headline = stringResource(R.string.cd_artist_icon),
                                                     supporting = song.displayArtist,
                                                     icon = Icons.Rounded.Person,
                                                     iconDescription = stringResource(R.string.cd_artist_icon),
@@ -707,7 +707,7 @@ fun SongInfoBottomSheet(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 Icons.Rounded.Menu,
-                                contentDescription = stringResource(R.string.cd_options),
+                                contentDescription = stringResource(R.string.song_info_tab_options),
                                 modifier = Modifier.padding(horizontal = 4.dp)
                             )
                             Spacer(Modifier.width(4.dp))
@@ -721,7 +721,7 @@ fun SongInfoBottomSheet(
 
                     TabAnimation(
                         index = 1,
-                        title = stringResource(R.string.song_info_tab_details),
+                        title = stringResource(R.string.cd_details_tab),
                         selectedIndex = pagerState.currentPage,
                         onClick = {
                             scope.launch {

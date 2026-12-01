@@ -76,7 +76,7 @@ fun MorphingPlayPauseIcon(
     val contentDesc = if (isPlaying) {
         stringResource(R.string.cd_pause)
     } else {
-        stringResource(R.string.cd_play)
+        stringResource(R.string.play_playback)
     }
 
     Canvas(

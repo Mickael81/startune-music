@@ -164,7 +164,7 @@ class DictionaryDownloadWorker @AssistedInject constructor(
             .setContentTitle(applicationContext.getString(R.string.dictionaries_notification_title))
             .setContentText(
                 applicationContext.getString(
-                    R.string.dictionaries_notification_downloading,
+                    R.string.dictionaries_downloading,
                     (progress * 100).toInt()
                 )
             )
@@ -190,7 +190,7 @@ class DictionaryDownloadWorker @AssistedInject constructor(
                 .setContentTitle(applicationContext.getString(R.string.dictionaries_notification_title))
                 .setContentText(
                     applicationContext.getString(
-                        R.string.dictionaries_notification_downloading,
+                        R.string.dictionaries_downloading,
                         (progress * 100).toInt()
                     )
                 )

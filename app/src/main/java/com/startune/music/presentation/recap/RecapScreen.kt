@@ -480,7 +480,7 @@ private fun RecapChrome(
                     Icon(
                         imageVector = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
                         contentDescription = stringResource(
-                            if (isPaused) R.string.recap_cd_resume else R.string.recap_cd_pause
+                            if (isPaused) R.string.detail_hero_resume else R.string.cd_pause
                         )
                     )
                 }
@@ -554,7 +554,7 @@ private fun RecapNotEnoughData(range: StatsTimeRange, year: Int, endDate: LocalD
         )
         Spacer(Modifier.height(4.dp))
         FilledTonalButton(onClick = onClose) {
-            Text(stringResource(R.string.recap_close))
+            Text(stringResource(R.string.cd_close))
         }
     }
 }

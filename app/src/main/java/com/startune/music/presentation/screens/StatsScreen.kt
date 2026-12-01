@@ -938,7 +938,7 @@ private fun ListeningHabitsGrid(
                     } else {
                         emDash
                     },
-                    label = stringResource(R.string.presentation_batch_g_stats_habit_longest_session),
+                    label = stringResource(R.string.recap_dedication_longest_session),
                     supporting = null,
                     shape = bentoShape(2),
                     modifier = Modifier
@@ -1763,17 +1763,17 @@ private enum class RotationDimension(
         R.string.presentation_batch_g_stats_empty_no_tracks_subtitle
     ),
     Artists(
-        R.string.presentation_batch_g_stats_tab_artists,
+        R.string.mix_artists_label,
         R.string.presentation_batch_g_stats_empty_no_artists_title,
         R.string.presentation_batch_g_stats_empty_no_artists_subtitle
     ),
     Albums(
-        R.string.presentation_batch_g_stats_tab_albums,
+        R.string.library_tab_albums,
         R.string.presentation_batch_g_stats_empty_no_albums_title,
         R.string.presentation_batch_g_stats_empty_no_albums_subtitle
     ),
     Genres(
-        R.string.presentation_batch_g_stats_tab_genres,
+        R.string.mix_genres_label,
         R.string.presentation_batch_g_stats_empty_no_category_title,
         R.string.presentation_batch_g_stats_empty_no_category_subtitle
     );
@@ -2327,7 +2327,7 @@ private fun MonogramArtwork(
     large: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val placeholder = stringResource(R.string.presentation_batch_g_stats_avatar_placeholder)
+    val placeholder = stringResource(R.string.presentation_batch_f_unknown_short)
     val initials = remember(text, placeholder) {
         text.split(" ")
             .filter { it.isNotBlank() }
@@ -2455,7 +2455,7 @@ private fun ListeningVarietyCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 VarietyMetricPill(
-                    value = stringResource(R.string.presentation_batch_g_stats_percent, (topThreeShare * 100f).roundToInt()),
+                    value = stringResource(R.string.ui_format_percent_d, (topThreeShare * 100f).roundToInt()),
                     label = stringResource(R.string.presentation_batch_g_stats_top_three_share_label),
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,

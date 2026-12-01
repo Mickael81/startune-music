@@ -24,13 +24,10 @@
     <string name="accounts_listenbrainz_needs_reauth">Mã khóa không còn hợp lệ — kết nối lại để tiếp tục gửi lịch sử nghe. Các lượt nghe trong hàng đợi được giữ lại.</string>
     <string name="accounts_listenbrainz_reconnect">Kết nối lại</string>
     <string name="accounts_listenbrainz_scrobble_local">Gửi lịch sử nghe tệp cục bộ</string>
-    <string name="accounts_listenbrainz_scrobble_navidrome">Gửi lịch sử phát trực tuyến Subsonic</string>
     <string name="accounts_listenbrainz_scrobble_jellyfin">Gửi lịch sử phát trực tuyến Jellyfin</string>
     <string name="accounts_listenbrainz_toggle_hint">Nếu máy chủ của bạn đã tự gửi lịch sử tới ListenBrainz, hãy tắt nguồn đó tại đây để tránh trùng lặp.</string>
     <string name="accounts_listenbrainz_stat_listens">Tổng lượt nghe</string>
-    <string name="accounts_listenbrainz_stat_queued">Đang chờ gửi</string>
     <string name="accounts_listenbrainz_now_playing_label">Đang gửi bài đang phát</string>
-    <string name="accounts_listenbrainz_now_playing_format">%1$s — %2$s</string>
     <string name="accounts_listenbrainz_now_playing_idle">Hiện không phát bài nào</string>
     <string name="accounts_available_services">Các dịch vụ khả dụng</string>
     <string name="import_file">Nhập tệp</string>
@@ -48,7 +45,6 @@
     <string name="lyrics_server_error">Lỗi máy chủ (mã %d). Vui lòng thử lại sau.</string>
     <string name="lyrics_remote_disabled">Lời bài hát trực tuyến đã bị tắt trong cài đặt.</string>
     <string name="found_n_matches_format">Tìm thấy %d kết quả phù hợp</string>
-    <string name="searched_for_x_format">Đã tìm kiếm "%s"</string>
     <string name="searching_lyrics">Đang tìm kiếm lời bài hát…</string>
     <string name="lyrics_already_available">Lời bài hát đã có sẵn. Đã bỏ qua tìm kiếm trực tuyến.</string>
     <string name="lyrics_embedded_already_available">Đã tìm thấy lời bài hát nhúng. Bỏ qua tìm kiếm trực tuyến.</string>
@@ -66,7 +62,6 @@
     <string name="sync_scanning">Đang quét thư viện…</string>
     <string name="sync_processing">Đang xử lý các bài hát…</string>
     <string name="sync_files_progress">%1$d trên %2$d tệp</string>
-    <string name="sync_in_progress">Đang đồng bộ thư viện…</string>
     <string name="sync_complete">Đồng bộ thư viện hoàn tất</string>
     <string name="sync_pending">Đang chờ đồng bộ…</string>
     <string name="syncing_library">Đang đồng bộ thư viện…</string>
@@ -115,12 +110,9 @@
     <string name="playlist_share_chooser_title">Chia sẻ danh sách phát qua</string>
     <string name="playlist_share_failed">Chia sẻ thất bại: %1$s</string>
     <string name="playlist_none_to_export">Không có danh sách phát nào để xuất</string>
-    <string name="playlist_export_failed">Xuất thất bại: %1$s</string>
     <string name="error_unknown">Lỗi không xác định</string>
     <string name="backup_invalid_format">Bản sao lưu không hợp lệ: %1$s</string>
-    <string name="backup_progress_preparing_restore">Đang chuẩn bị khôi phục…</string>
     <string name="backup_progress_starting_task">Đang bắt đầu sao lưu…</string>
-    <string name="backup_progress_preparing_backup">Đang chuẩn bị sao lưu…</string>
     <string name="backup_progress_starting_backup_task">Đang bắt đầu sao lưu…</string>
     <string name="restore_completed_success">Khôi phục dữ liệu thành công</string>
     <string name="restore_completed_partial_issues">Khôi phục hoàn tất nhưng có một số vấn đề</string>
@@ -183,7 +175,6 @@
     <string name="player_batch_genre_updated_partial">Đã cập nhật %1$d bài hát. Thất bại: %2$d</string>
     <string name="playlist_restored_toast">Đã khôi phục danh sách phát</string>
     <string name="delete_songs_permanent_message">Thao tác này sẽ xóa vĩnh viễn các bài hát đã chọn khỏi thiết bị của bạn.</string>
-    <string name="delete_action">Xóa</string>
     <string name="sleep_timer_n_minutes_format">%1$d phút</string>
     <string name="sleep_timer_display_eot">Hết bài hát hiện tại</string>
     <string name="sleep_timer_set_for_minutes_toast">Đã hẹn giờ ngủ sau %1$d phút</string>
@@ -191,7 +182,6 @@
     <string name="sleep_timer_eot_no_song_toast">Không có bài hát nào đang phát để hẹn giờ dừng</string>
     <string name="sleep_timer_eot_song_changed_toast">Đã tắt hẹn giờ hết bài: bài hát đã đổi từ %1$s sang %2$s.</string>
     <string name="sleep_timer_eot_stop_at_end_toast">Sẽ dừng phát lại khi hết bài hát hiện tại</string>
-    <string name="sleep_timer_label_previous_track">Bài trước</string>
     <string name="sleep_timer_label_current_track">Bài hiện tại</string>
     <string name="sleep_timer_ui_title">Hẹn giờ ngủ</string>
     <string name="sleep_timer_ui_slider_label_timer">Thời gian hẹn giờ</string>
@@ -218,8 +208,6 @@
     <string name="batch_edit_remove_all_art">Xóa toàn bộ ảnh bìa</string>
     <string name="batch_edit_multiple_covers">(Nhiều ảnh bìa khác nhau)</string>
     <string name="player_error_skipping">Không thể phát bài hát này — đang bỏ qua</string>
-    <string name="player_unsupported_format">Không thể phát %1$s: thiết bị này không có bộ giải mã cho %2$s</string>
-    <string name="player_unsupported_format_unknown">định dạng này</string>
     <string name="sync_failed_toast">Đồng bộ thư viện thất bại. Hãy kéo xuống để làm mới và thử lại.</string>
     <string name="a11y_toggle_on">Bật</string>
     <string name="a11y_toggle_off">Tắt</string>
@@ -234,7 +222,6 @@
     <string name="cloud_download_action">Tải xuống</string>
     <string name="cloud_download_queued">Trong hàng đợi</string>
     <string name="cloud_downloading">Đang tải xuống…</string>
-    <string name="cloud_download_progress">%1$d%%</string>
     <string name="cloud_remove_download">Xóa bản tải xuống</string>
     <string name="cloud_download_retry">Thử lại</string>
     <string name="cloud_album_download">Tải xuống album</string>
@@ -248,20 +235,9 @@
     <string name="cloud_downloads_failed_section">Thất bại</string>
     <string name="cloud_downloads_completed_section">Đã hoàn tất</string>
     <string name="cloud_downloads_section_count">%1$s · %2$d</string>
-    <string name="cloud_downloads_unknown_track">Bài hát không xác định</string>
     <string name="cloud_downloads_downloaded_size">Đã tải xuống · %1$s</string>
     <string name="cloud_downloads_failed_fallback">Tải xuống thất bại</string>
     <string name="cloud_downloads_empty_title">Chưa có bản tải xuống ngoại tuyến nào</string>
     <string name="cloud_downloads_empty_subtitle">Các bài hát đám mây bạn tải xuống sẽ xuất hiện tại đây.</string>
-    <string name="cloud_download_selected">Tải xuống các bài hát đám mây đã chọn</string>
     <string name="cloud_download_selected_count">Tải xuống %1$d bài hát đám mây</string>
-    <string name="musicbrainz_lookup">Tìm trên MusicBrainz</string>
-    <string name="musicbrainz_searching">Đang tìm bản ghi phù hợp…</string>
-    <string name="musicbrainz_lookup_failed">Tra cứu MusicBrainz thất bại</string>
-    <string name="musicbrainz_search_failed_fallback">Tìm kiếm MusicBrainz thất bại</string>
-    <string name="musicbrainz_save_failed_fallback">Không thể lưu siêu dữ liệu MusicBrainz</string>
-    <string name="musicbrainz_choose_match">Chọn kết quả khớp MusicBrainz</string>
-    <string name="musicbrainz_no_results">Không tìm thấy bản ghi phù hợp nào.</string>
-    <string name="musicbrainz_match_score">Độ khớp: %1$d%%</string>
-    <string name="musicbrainz_applied">Đã lưu mã định danh MusicBrainz. Đã bổ sung năm còn thiếu và tên bài hát.</string>
 </resources>

@@ -908,7 +908,7 @@ fun AlarmsPermissionPage(
         title = stringResource(R.string.setup_permission_alarms_title),
         granted = isGranted,
         description = stringResource(R.string.setup_permission_alarms_description),
-        buttonText = if (isGranted) stringResource(R.string.setup_permission_granted) else stringResource(R.string.setup_grant_permission_generic),
+        buttonText = if (isGranted) stringResource(R.string.setup_permission_granted) else stringResource(R.string.grant_permission_button),
         buttonEnabled = !isGranted,
         icons = icons,
         onGrantClicked = {
@@ -1654,7 +1654,7 @@ fun SetupBottomBar(
                         label = "AnimatedFabIcon"
                     ) { isNextPage ->
                         if (isNextPage) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = stringResource(R.string.cd_next_step))
+                            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = stringResource(R.string.action_queue_next))
                         } else {
                             if (isFinishButtonEnabled) {
                                 Icon(Icons.Rounded.Check, contentDescription = stringResource(R.string.cd_finish))

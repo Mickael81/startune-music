@@ -52,7 +52,7 @@ fun RecentlyPlayedSection(
     isPlaying: Boolean = true,
     contentPadding: PaddingValues = HomeRecentlyPlayedDefaultContentPadding,
     modifier: Modifier = Modifier,
-    title: String = stringResource(R.string.presentation_batch_g_recently_played_title)
+    title: String = stringResource(R.string.mix_rule_recently_played_title)
 ) {
     val visibleSongs = remember(songs) { songs.take(HomeRecentlyPlayedLimit) }
     if (visibleSongs.size < RecentlyPlayedSectionMinSongsToShow) return

@@ -117,7 +117,7 @@ fun ChangelogBottomSheet(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         TextButton(onClick = { viewModel.load() }) {
-                            Text(stringResource(R.string.presentation_batch_g_changelog_retry))
+                            Text(stringResource(R.string.cloud_download_retry))
                         }
                     }
                 }
@@ -172,7 +172,7 @@ fun ChangelogBottomSheet(
                     contentDescription = null
                 )
             },
-            text = { Text(text = stringResource(R.string.presentation_batch_g_changelog_view_github)) },
+            text = { Text(text = stringResource(R.string.update_view_on_github)) },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(horizontal = 24.dp, vertical = 24.dp)

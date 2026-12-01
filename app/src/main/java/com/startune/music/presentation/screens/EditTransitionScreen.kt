@@ -160,7 +160,7 @@ fun EditTransitionScreen(
                         enabled = !uiState.isLoading,
                         colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer)
                     ){
-                        Icon(Icons.Rounded.Save, contentDescription = stringResource(R.string.presentation_batch_d_transition_save_cd))
+                        Icon(Icons.Rounded.Save, contentDescription = stringResource(R.string.action_save))
                     }
                 },
                 scrollBehavior = scrollBehavior,
@@ -301,7 +301,7 @@ private fun TransitionSummaryCard(
                         text = when {
                             !isPlaylistScope -> stringResource(R.string.presentation_batch_d_transition_status_global_default)
                             followingGlobal -> stringResource(R.string.presentation_batch_d_transition_status_following_global)
-                            hasCustomRule -> stringResource(R.string.presentation_batch_d_transition_status_custom_override)
+                            hasCustomRule -> stringResource(R.string.presentation_batch_d_transition_custom_override_title)
                             else -> stringResource(R.string.presentation_batch_d_transition_status_playlist_default)
                         },
                         style = MaterialTheme.typography.titleLarge
@@ -384,8 +384,8 @@ private fun ExpressiveMorphingToggle(
 ) {
     val selectedIndex = if (selectedOption == TransitionMode.OVERLAP) 1 else 0
     val shape = CircleShape
-    val crossfadeLabel = stringResource(R.string.presentation_batch_d_transition_mode_crossfade)
-    val noneLabel = stringResource(R.string.presentation_batch_d_transition_mode_none)
+    val crossfadeLabel = stringResource(R.string.setcat_crossfade_label)
+    val noneLabel = stringResource(R.string.presentation_batch_g_artist_word_none)
 
     BoxWithConstraints(
         modifier = Modifier
@@ -477,7 +477,7 @@ private fun TransitionDurationSection(
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             ) {
-                Icon(Icons.Rounded.Tune, contentDescription = stringResource(R.string.presentation_batch_d_transition_reset_cd))
+                Icon(Icons.Rounded.Tune, contentDescription = stringResource(R.string.cd_reset))
             }
         }
 

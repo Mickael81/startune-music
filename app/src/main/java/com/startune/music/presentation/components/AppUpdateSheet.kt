@@ -143,7 +143,7 @@ fun AppUpdateSheet(
                     onClick = { viewModel.enqueueDownload(update) },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(stringResource(R.string.update_download_and_install))
+                    Text(stringResource(R.string.updates_action_install))
                 }
             }
             AppUpdateManager.DownloadState.Idle -> {
@@ -159,7 +159,7 @@ fun AppUpdateSheet(
                         onClick = { viewModel.enqueueDownload(update) },
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(stringResource(R.string.update_download_and_install))
+                        Text(stringResource(R.string.updates_action_install))
                     }
                 }
             }

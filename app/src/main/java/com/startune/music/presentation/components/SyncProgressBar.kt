@@ -74,7 +74,7 @@ fun SyncProgressBar(
                 )
 
                 Text(
-                    text = stringResource(R.string.presentation_batch_g_sync_percent, percentage),
+                    text = stringResource(R.string.ui_format_percent_d, percentage),
                     style = MaterialTheme.typography.titleMedium,
                     fontFamily = RoundedSans,
                     fontWeight = FontWeight.Bold,
@@ -149,7 +149,7 @@ private fun getPhaseText(syncProgress: SyncProgress): String {
             when {
                 syncProgress.totalCount == 0 -> stringResource(R.string.sync_scanning)
                 syncProgress.hasProgress -> stringResource(R.string.sync_processing)
-                else -> stringResource(R.string.sync_in_progress)
+                else -> stringResource(R.string.syncing_library)
             }
         }
         else -> stringResource(R.string.sync_pending)
@@ -185,7 +185,7 @@ fun CompactSyncProgressIndicator(
         Spacer(modifier = Modifier.width(8.dp))
 
         Text(
-            text = stringResource(R.string.presentation_batch_g_sync_percent, (animatedProgress * 100).roundToInt()),
+            text = stringResource(R.string.ui_format_percent_d, (animatedProgress * 100).roundToInt()),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

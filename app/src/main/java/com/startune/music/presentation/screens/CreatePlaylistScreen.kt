@@ -345,7 +345,7 @@ private fun CreatePlaylistContent(
                             when (displayStep) {
                                 2 -> stringResource(R.string.presentation_batch_f_edit_cover_title)
                                 0 -> {
-                                    stringResource(R.string.presentation_batch_f_new_playlist)
+                                    stringResource(R.string.create_playlist_dialog_title)
                                 }
                                 else -> stringResource(R.string.presentation_batch_f_add_songs)
                             },
@@ -394,9 +394,9 @@ private fun CreatePlaylistContent(
                     text = {
                         Text(
                             if (currentStep == 0) {
-                                stringResource(R.string.presentation_batch_f_next)
+                                stringResource(R.string.action_queue_next)
                             } else {
-                                stringResource(R.string.presentation_batch_f_create)
+                                stringResource(R.string.action_create)
                             }
                         )
                     },
@@ -563,7 +563,7 @@ private fun CreatePlaylistContent(
                     ) {
                         Icon(
                             Icons.Rounded.Check,
-                            contentDescription = stringResource(R.string.presentation_batch_f_create),
+                            contentDescription = stringResource(R.string.action_create),
                             modifier = Modifier.size(28.dp)
                         )
                     }
@@ -748,7 +748,7 @@ fun EditPlaylistContent(
                     ) {
                         Icon(
                             if (showCropUi) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Close,
-                            contentDescription = stringResource(if (showCropUi) R.string.presentation_batch_f_cd_back_or_cancel else R.string.presentation_batch_f_cd_close)
+                            contentDescription = stringResource(if (showCropUi) R.string.presentation_batch_f_cd_back_or_cancel else R.string.cd_close)
                         )
                     }
                 },
@@ -760,7 +760,7 @@ fun EditPlaylistContent(
         floatingActionButton = {
             if (!showCropUi) {
                 MediumExtendedFloatingActionButton(
-                    text = { Text(stringResource(R.string.presentation_batch_f_save)) },
+                    text = { Text(stringResource(R.string.action_save)) },
                     icon = { Icon(Icons.Rounded.Check, contentDescription = null) },
                     onClick = {
                         val imageUriString = if(selectedTab == 1) selectedImageUri?.toString() else null
@@ -895,7 +895,7 @@ private fun PlaylistFormContent(
                  ) {
                      Spacer(Modifier.height(32.dp))
                      Text(
-                         text = stringResource(R.string.presentation_batch_f_adjust_cover_title),
+                         text = stringResource(R.string.edit_song_crop_dialog_title),
                          style = MaterialTheme.typography.headlineSmall,
                          textAlign = TextAlign.Center,
                          modifier = Modifier.padding(horizontal = 24.dp)
@@ -939,7 +939,7 @@ private fun PlaylistFormContent(
                     ) {
                         Icon(Icons.Rounded.Check, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.presentation_batch_f_done))
+                        Text(stringResource(R.string.action_done))
                     }
                  }
              } else {
@@ -1024,7 +1024,7 @@ private fun PlaylistFormContent(
                                      ) {
                                          Icon(Icons.Rounded.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(18.dp))
                                          Spacer(Modifier.width(8.dp))
-                                         Text(stringResource(R.string.presentation_batch_f_change), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                         Text(stringResource(R.string.dash_libraries_change), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                      }
                                      Button(
                                          onClick = { onImageUriChange(null) },
@@ -1037,7 +1037,7 @@ private fun PlaylistFormContent(
                                      ) {
                                          Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                                          Spacer(Modifier.width(8.dp))
-                                         Text(stringResource(R.string.presentation_batch_f_remove), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                         Text(stringResource(R.string.cloud_remove_download), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                      }
                                  }
                              }
@@ -1164,7 +1164,7 @@ private fun PlaylistFormContent(
             Spacer(modifier = Modifier.height(8.dp))
 
             val tabs = persistentListOf(
-                stringResource(R.string.presentation_batch_f_tab_default),
+                stringResource(R.string.setcat_navbar_style_default),
                 stringResource(R.string.presentation_batch_f_tab_image),
                 stringResource(R.string.presentation_batch_f_tab_icon)
             )

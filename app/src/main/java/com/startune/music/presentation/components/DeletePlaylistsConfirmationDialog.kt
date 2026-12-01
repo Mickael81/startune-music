@@ -38,7 +38,7 @@ fun DeletePlaylistsConfirmationDialog(
         confirmButton = {
             TextButton(onClick = onConfirm) {
                 Text(
-                    text = stringResource(R.string.delete_action),
+                    text = stringResource(R.string.action_delete),
                     color = MaterialTheme.colorScheme.error,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

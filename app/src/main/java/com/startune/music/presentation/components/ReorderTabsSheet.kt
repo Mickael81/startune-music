@@ -118,7 +118,7 @@ fun ReorderTabsSheet(
                         showResetDialog = false
                     }
                 ) {
-                    Text(stringResource(R.string.action_reset), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.cd_reset), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             },
             dismissButton = {

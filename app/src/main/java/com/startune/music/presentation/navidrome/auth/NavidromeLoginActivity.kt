@@ -374,7 +374,7 @@ fun NavidromeLoginScreen(
                     ExpressiveLoginField(
                         value = username,
                         onValueChange = { username = it },
-                        label = stringResource(R.string.auth_username),
+                        label = stringResource(R.string.lastfm_username),
                         placeholder = stringResource(R.string.auth_username_placeholder_admin),
                         supportingText = stringResource(R.string.auth_navidrome_username_hint),
                         leadingIcon = Icons.Rounded.Person,
@@ -394,7 +394,7 @@ fun NavidromeLoginScreen(
                     ExpressiveLoginField(
                         value = password,
                         onValueChange = { password = it },
-                        label = stringResource(R.string.auth_password),
+                        label = stringResource(R.string.lastfm_password),
                         placeholder = stringResource(R.string.auth_password_placeholder),
                         supportingText = stringResource(R.string.auth_navidrome_password_hint),
                         leadingIcon = Icons.Rounded.Lock,
@@ -470,7 +470,7 @@ fun NavidromeLoginScreen(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(stringResource(R.string.auth_connecting), fontFamily = RoundedSans)
                 } else {
-                    Text(stringResource(R.string.auth_connect), fontFamily = RoundedSans, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.accounts_listenbrainz_connect), fontFamily = RoundedSans, fontWeight = FontWeight.SemiBold)
                 }
             }
 

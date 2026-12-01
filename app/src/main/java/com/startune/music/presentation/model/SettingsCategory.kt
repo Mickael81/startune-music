@@ -29,25 +29,25 @@ enum class SettingsCategory(
     ),
     APPEARANCE(
         id = "appearance",
-        titleRes = R.string.settings_category_appearance_title,
+        titleRes = R.string.lyrics_more_appearance,
         subtitleRes = R.string.settings_category_appearance_subtitle,
         icon = Icons.Rounded.Palette
     ),
     PLAYBACK(
         id = "playback",
-        titleRes = R.string.settings_category_playback_title,
+        titleRes = R.string.setcat_playback_behavior,
         subtitleRes = R.string.settings_category_playback_subtitle,
         icon = Icons.Rounded.MusicNote
     ),
     EQUALIZER(
         id = "equalizer",
-        titleRes = R.string.settings_category_equalizer_title,
+        titleRes = R.string.backup_section_equalizer_label,
         subtitleRes = R.string.settings_category_equalizer_subtitle,
         icon = Icons.Rounded.GraphicEq
     ),
     NOTIFICATIONS(
         id = "notifications",
-        titleRes = R.string.settings_category_notifications_title,
+        titleRes = R.string.setup_permission_notifications_title,
         subtitleRes = R.string.settings_category_notifications_subtitle,
         icon = Icons.Filled.NotificationsActive
     ),
@@ -71,7 +71,7 @@ enum class SettingsCategory(
     ),
     ABOUT(
         id = "about",
-        titleRes = R.string.settings_category_about_title,
+        titleRes = R.string.screen_about,
         subtitleRes = R.string.settings_category_about_subtitle,
         icon = Icons.Rounded.Info
     );

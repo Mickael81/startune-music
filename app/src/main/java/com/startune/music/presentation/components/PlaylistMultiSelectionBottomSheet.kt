@@ -178,7 +178,7 @@ fun PlaylistMultiSelectionBottomSheet(
                     }
                     item {
                         MoreMenuListRow(
-                            label = stringResource(R.string.action_share),
+                            label = stringResource(R.string.share_sheet_title),
                             icon = Icons.Rounded.Share,
                             onClick = {
                                 onShareAll()
@@ -190,7 +190,7 @@ fun PlaylistMultiSelectionBottomSheet(
                     // very bottom of the sheet.
                     item {
                         MoreMenuListRow(
-                            label = stringResource(R.string.delete_action),
+                            label = stringResource(R.string.action_delete),
                             icon = Icons.Rounded.Delete,
                             destructive = true,
                             onClick = {

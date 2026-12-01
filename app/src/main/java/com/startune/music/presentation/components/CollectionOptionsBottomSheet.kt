@@ -186,7 +186,7 @@ fun CollectionOptionsBottomSheet(
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MoreMenuListRow(
-                    label = stringResource(R.string.detail_hero_add_to_queue),
+                    label = stringResource(R.string.action_add_to_queue),
                     icon = Icons.AutoMirrored.Rounded.QueueMusic,
                     onClick = {
                         val list = loadedSongs ?: return@MoreMenuListRow
@@ -197,7 +197,7 @@ fun CollectionOptionsBottomSheet(
                     }
                 )
                 MoreMenuListRow(
-                    label = stringResource(R.string.detail_hero_add_to_playlist),
+                    label = stringResource(R.string.cd_add_to_playlist),
                     icon = Icons.AutoMirrored.Rounded.PlaylistAdd,
                     onClick = { showPlaylistBottomSheet = true }
                 )
@@ -395,7 +395,7 @@ private fun CollectionOptionsCover(target: ItemOptionsTarget, playerViewModel: P
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.rounded_artist_24),
-                        contentDescription = stringResource(R.string.presentation_batch_d_cd_artist),
+                        contentDescription = stringResource(R.string.cd_artist_icon),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(28.dp)
                     )
@@ -531,7 +531,7 @@ fun ItemMoreOptionsButton(
     ) {
         Icon(
             imageVector = Icons.Rounded.MoreVert,
-            contentDescription = stringResource(R.string.presentation_batch_g_list_cd_more_for_title, title),
+            contentDescription = stringResource(R.string.presentation_batch_e_more_options_for_song, title),
             modifier = Modifier.size(24.dp)
         )
     }

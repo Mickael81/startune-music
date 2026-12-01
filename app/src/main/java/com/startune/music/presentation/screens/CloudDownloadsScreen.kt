@@ -354,7 +354,7 @@ private fun DownloadItemCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = download.title.ifBlank {
-                        stringResource(R.string.cloud_downloads_unknown_track)
+                        stringResource(R.string.unknown_song_title)
                     },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
@@ -469,7 +469,7 @@ private fun statusText(download: OfflineDownload, context: android.content.Conte
         )
         OfflineDownloadStatus.QUEUED -> context.getString(R.string.cloud_download_queued)
         OfflineDownloadStatus.DOWNLOADING -> download.progress?.let {
-            context.getString(R.string.cloud_download_progress, (it * 100).toInt())
+            context.getString(R.string.ui_format_percent_d, (it * 100).toInt())
         } ?: context.getString(R.string.cloud_downloading)
         OfflineDownloadStatus.FAILED -> download.errorMessage
             ?.takeIf(String::isNotBlank)

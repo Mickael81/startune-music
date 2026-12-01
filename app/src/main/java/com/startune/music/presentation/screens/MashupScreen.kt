@@ -251,8 +251,8 @@ private fun DeckUi(
                 }
 
                 Column(modifier = Modifier.padding(top = 8.dp)) {
-                    SliderControl(label = stringResource(R.string.presentation_batch_d_mashup_volume), value = deckState.volume, onValueChange = onVolumeChange, valueRange = 0f..1f, enabled = deckState.song != null)
-                    SliderControl(label = stringResource(R.string.presentation_batch_d_mashup_speed), value = deckState.speed, onValueChange = onSpeedChange, valueRange = 0.5f..2f, steps = 14, enabled = deckState.song != null) {
+                    SliderControl(label = stringResource(R.string.presentation_batch_d_eq_volume), value = deckState.volume, onValueChange = onVolumeChange, valueRange = 0f..1f, enabled = deckState.song != null)
+                    SliderControl(label = stringResource(R.string.playback_speed_custom_field_label), value = deckState.speed, onValueChange = onSpeedChange, valueRange = 0.5f..2f, steps = 14, enabled = deckState.song != null) {
                         Text(text = stringResource(R.string.presentation_batch_h_mashup_speed_multiplier, deckState.speed), style = MaterialTheme.typography.labelSmall)
                     }
                 }

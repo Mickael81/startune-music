@@ -44,7 +44,7 @@ fun recapPeriodNoun(range: StatsTimeRange, year: Int, endDate: LocalDate): Strin
 fun recapIntroTitleRes(range: StatsTimeRange, isSoFar: Boolean): Int = when (range) {
     StatsTimeRange.YEAR -> if (isSoFar) R.string.recap_intro_title_so_far else R.string.recap_intro_title
     StatsTimeRange.MONTH -> if (isSoFar) R.string.recap_intro_title_month_so_far else R.string.recap_intro_title_month
-    StatsTimeRange.WEEK -> if (isSoFar) R.string.recap_intro_title_week_so_far else R.string.recap_intro_title_week
+    StatsTimeRange.WEEK -> if (isSoFar) R.string.recap_card_title_week_so_far else R.string.recap_intro_title_week
     StatsTimeRange.DAY -> R.string.recap_intro_title_day
     StatsTimeRange.ALL -> R.string.recap_intro_title_all
 }
@@ -91,8 +91,8 @@ fun recapSummaryTitle(range: StatsTimeRange, year: Int, endDate: LocalDate, isSo
     StatsTimeRange.WEEK -> stringResource(
         if (isSoFar) R.string.recap_summary_title_week_so_far else R.string.recap_summary_title_week
     )
-    StatsTimeRange.DAY -> stringResource(R.string.recap_summary_title_day)
-    StatsTimeRange.ALL -> stringResource(R.string.recap_summary_title_all)
+    StatsTimeRange.DAY -> stringResource(R.string.recap_intro_title_day)
+    StatsTimeRange.ALL -> stringResource(R.string.recap_intro_title_all)
 }
 
 @StringRes

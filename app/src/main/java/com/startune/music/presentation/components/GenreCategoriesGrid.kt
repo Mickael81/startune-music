@@ -302,7 +302,7 @@ private fun GenreCard(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.MoreVert,
-                        contentDescription = stringResource(R.string.presentation_batch_g_list_cd_more_for_title, genre.name),
+                        contentDescription = stringResource(R.string.presentation_batch_e_more_options_for_song, genre.name),
                         tint = onBackgroundColor,
                         modifier = Modifier.size(24.dp)
                     )

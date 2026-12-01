@@ -769,7 +769,7 @@ fun MixDetailScreen(
                     )
                     MixOptionsItem(
                         icon = rememberVectorPainter(Icons.AutoMirrored.Rounded.QueueMusic),
-                        label = stringResource(R.string.detail_hero_add_to_queue),
+                        label = stringResource(R.string.action_add_to_queue),
                         onClick = {
                             showMixOptionsSheet = false
                             if (mixSongs.isNotEmpty()) {
@@ -780,7 +780,7 @@ fun MixDetailScreen(
                     )
                     MixOptionsItem(
                         icon = rememberVectorPainter(Icons.AutoMirrored.Rounded.PlaylistAdd),
-                        label = stringResource(R.string.detail_hero_add_to_playlist),
+                        label = stringResource(R.string.cd_add_to_playlist),
                         onClick = {
                             showMixOptionsSheet = false
                             showAddAllToPlaylistSheet = true
@@ -916,7 +916,7 @@ fun MixDetailScreen(
                             showDeleteConfirmation = false
                         }
                     ) {
-                        Text(stringResource(R.string.delete_action), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.action_delete), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 },
                 dismissButton = {

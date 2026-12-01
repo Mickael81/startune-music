@@ -353,7 +353,7 @@ fun SongPickerSelectionPane(
                 onClick = { favoritesOnly = !favoritesOnly },
                 label = {
                     Text(
-                        text = stringResource(R.string.song_picker_filter_favorites),
+                        text = stringResource(R.string.library_tab_liked),
                         fontFamily = RoundedSans,
                         fontWeight = if (favoritesOnly) FontWeight.Bold else FontWeight.Medium
                     )
@@ -508,7 +508,7 @@ fun SongPickerPagingList(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Button(onClick = { pagedSongs.retry() }) {
-                        Text(stringResource(R.string.library_retry), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.cloud_download_retry), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }

@@ -1276,9 +1276,9 @@ fun ProgressReadout(
 fun storagePercentLabel(fraction: Float): String {
     val percent = fraction * 100f
     return when {
-        fraction <= 0f -> stringResource(R.string.device_capabilities_storage_percent, 0)
+        fraction <= 0f -> stringResource(R.string.ui_format_percent_d, 0)
         percent < 1f -> stringResource(R.string.device_capabilities_storage_less_than_one_percent)
-        else -> stringResource(R.string.device_capabilities_storage_percent, percent.roundToInt())
+        else -> stringResource(R.string.ui_format_percent_d, percent.roundToInt())
     }
 }
 
@@ -1454,7 +1454,7 @@ private fun ChipRow(
             TonalChip(text = it)
         }
         if (chips.size > 3) {
-            TonalChip(text = stringResource(R.string.device_capabilities_more_count, chips.size - 3))
+            TonalChip(text = stringResource(R.string.dash_libraries_more_count, chips.size - 3))
         }
     }
 }
@@ -1496,7 +1496,7 @@ private fun localizedDeviceInfoEntries(entries: List<Pair<String, String>>): Lis
     val lManufacturer = stringResource(R.string.presentation_batch_g_device_key_manufacturer)
     val lModel = stringResource(R.string.presentation_batch_g_device_key_model)
     val lBrand = stringResource(R.string.presentation_batch_g_device_key_brand)
-    val lDevice = stringResource(R.string.presentation_batch_g_device_key_device)
+    val lDevice = stringResource(R.string.presentation_batch_g_backup_device)
     val lAndroid = stringResource(R.string.presentation_batch_g_device_key_android_version)
     val lSdk = stringResource(R.string.presentation_batch_g_device_key_sdk_version)
     val lHardware = stringResource(R.string.presentation_batch_g_device_key_hardware)

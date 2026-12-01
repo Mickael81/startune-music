@@ -76,7 +76,7 @@ private enum class ColorRole(val labelRes: Int) {
     TERTIARY(R.string.color_scheme_role_tertiary),
     BACKGROUND(R.string.color_scheme_role_background),
     SURFACE(R.string.color_scheme_role_surface),
-    ERROR(R.string.color_scheme_role_error)
+    ERROR(R.string.error)
 }
 
 /**
@@ -104,7 +104,7 @@ private val ADVANCED_GROUPS = listOf(
         )
     ),
     AdvancedGroup(
-        R.string.color_scheme_group_surface,
+        R.string.color_scheme_role_surface,
         listOf(
             AdvancedRole(ColorRoleKeys.SURFACE_VARIANT, R.string.color_scheme_role_surface_variant),
             AdvancedRole(ColorRoleKeys.SURFACE_DIM, R.string.color_scheme_role_surface_dim),
@@ -129,7 +129,7 @@ private val ADVANCED_GROUPS = listOf(
         )
     ),
     AdvancedGroup(
-        R.string.color_scheme_group_outline,
+        R.string.color_scheme_role_outline,
         listOf(
             AdvancedRole(ColorRoleKeys.OUTLINE, R.string.color_scheme_role_outline),
             AdvancedRole(ColorRoleKeys.OUTLINE_VARIANT, R.string.color_scheme_role_outline_variant)

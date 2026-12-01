@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:ns0="http://schemas.android.com/tools">
     <string name="recap_card_title">Váš hudobný rok %1$d</string>
     <string name="recap_card_title_so_far">Váš rok %1$d doteraz</string>
     <string name="recap_card_subtitle">Prežite svoj rok v hudbe ešte raz</string>
@@ -7,14 +7,10 @@
     <string name="recap_home_card_title">Váš prehľad roka %1$d je tu</string>
     <string name="recap_home_card_subtitle">Pripomeňte si skladby, interpretov a chvíle, ktoré sprevádzali váš rok.</string>
     <string name="recap_home_card_open">Otvoriť prehľad</string>
-    <string name="recap_home_card_dismiss">Zavrieť</string>
     <string name="recap_cd_close">Zavrieť prehľad</string>
-    <string name="recap_cd_pause">Pozastaviť</string>
-    <string name="recap_cd_resume">Pokračovať</string>
     <string name="recap_cd_slide_progress">Snímka %1$d z %2$d</string>
     <string name="recap_action_next_slide">Nasledujúca snímka</string>
     <string name="recap_action_previous_slide">Predchádzajúca snímka</string>
-    <string name="recap_close">Zavrieť</string>
     <string name="recap_not_enough_title">Zatiaľ málo počúvania</string>
     <string name="recap_not_enough_subtitle">Počúvajte ďalej a váš prehľad za rok %1$s sa postupne naplní.</string>
     <string name="recap_intro_kicker">Prehľad PixelPlayerOSS</string>
@@ -46,7 +42,6 @@
     <string name="recap_genres_kicker">Vaše najpočúvanejšie žánre</string>
     <string name="recap_genres_share">%1$s z celkového času počúvania</string>
     <string name="recap_decade_kicker">Vaša éra</string>
-    <string name="recap_decade_value">Dekáda od roku %1$d</string>
     <string name="recap_decade_detail">Hudba vydaná v tejto dekáde tvorila %1$s z vášho času počúvania.</string>
     <string name="recap_albums_kicker">Vaše najpočúvanejšie albumy</string>
     <string name="recap_artists_kicker">Váš najpočúvanejší interpret</string>
@@ -56,15 +51,13 @@
     <string name="recap_summary_title_so_far">Môj rok %1$d doteraz</string>
     <string name="recap_summary_minutes">Minúty počúvania</string>
     <string name="recap_summary_top_genre">Najpočúvanejší žáner</string>
-    <string name="recap_share">Zdieľať</string>
     <string name="recap_share_chooser_title">Zdieľať svoj prehľad</string>
     <string name="recap_share_text">Môj rok %1$d v hudbe, vytvorené v PixelPlayerOSS</string>
     <string name="recap_share_failed">Obrázok prehľadu sa nepodarilo vytvoriť</string>
     <string name="recap_play_top_songs">Prehrať najpočúvanejšie skladby</string>
     <string name="recap_top_songs_queue_name">Najpočúvanejšie skladby roka %1$d</string>
     <string name="recap_replay">Pozrieť znova</string>
-
-    <plurals name="recap_minutes_unit" xmlns:tools="http://schemas.android.com/tools" tools:ignore="ImpliedQuantity">
+    <plurals name="recap_minutes_unit" ns0:ignore="ImpliedQuantity">
         <item quantity="one">minúta</item>
         <item quantity="few">minúty</item>
         <item quantity="many">minúty</item>
@@ -82,7 +75,7 @@
         <item quantity="many">To je asi %d hodiny hudby bez prestávky.</item>
         <item quantity="other">To je asi %d hodín hudby bez prestávky.</item>
     </plurals>
-    <plurals name="recap_streak_unit" xmlns:tools="http://schemas.android.com/tools" tools:ignore="ImpliedQuantity">
+    <plurals name="recap_streak_unit" ns0:ignore="ImpliedQuantity">
         <item quantity="one">deň za sebou</item>
         <item quantity="few">dni za sebou</item>
         <item quantity="many">dňa za sebou</item>

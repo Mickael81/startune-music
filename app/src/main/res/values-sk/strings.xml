@@ -25,7 +25,6 @@
     <string name="accounts_listenbrainz_scrobble_jellyfin">Zaznamenávať počúvanie z Jellyfinu</string>
     <string name="accounts_listenbrainz_toggle_hint">Ak server už odosiela záznamy do služby ListenBrainz, vypnite tu príslušný zdroj, aby sa počúvanie nezapočítavalo dvakrát.</string>
     <string name="accounts_listenbrainz_stat_listens">Celkový počet prehratí</string>
-    <string name="accounts_listenbrainz_stat_queued">Čakajúce záznamy</string>
     <string name="accounts_listenbrainz_now_playing_label">Práve sa zaznamenáva</string>
     <string name="accounts_listenbrainz_now_playing_idle">Práve sa nič neprehráva</string>
     <string name="accounts_available_services">Dostupné služby</string>
@@ -44,7 +43,6 @@
     <string name="lyrics_server_error">Chyba servera (kód %d). Skúste to znova neskôr.</string>
     <string name="lyrics_remote_disabled">Vyhľadávanie textov na internete je v nastaveniach vypnuté.</string>
     <string name="found_n_matches_format">Počet nájdených zhôd: %d</string>
-    <string name="searched_for_x_format">Hľadaný výraz: „%s“</string>
     <string name="searching_lyrics">Vyhľadáva sa text skladby…</string>
     <string name="lyrics_already_available">Text skladby už je k dispozícii. Vyhľadávanie na internete sa preskočilo.</string>
     <string name="lyrics_embedded_already_available">V súbore už je vložený text skladby. Vyhľadávanie na internete sa preskočilo.</string>
@@ -62,7 +60,6 @@
     <string name="sync_scanning">Vyhľadávajú sa hudobné súbory…</string>
     <string name="sync_processing">Súbory sa spracúvajú…</string>
     <string name="sync_files_progress">Súbory: %1$d z %2$d</string>
-    <string name="sync_in_progress">Knižnica sa synchronizuje…</string>
     <string name="sync_complete">Synchronizácia je hotová</string>
     <string name="sync_pending">Čaká sa…</string>
     <string name="syncing_library">Knižnica sa synchronizuje…</string>
@@ -111,12 +108,9 @@
     <string name="playlist_share_chooser_title">Zdieľať zoznamy skladieb</string>
     <string name="playlist_share_failed">Zdieľanie zlyhalo: %1$s</string>
     <string name="playlist_none_to_export">Nie sú k dispozícii žiadne zoznamy na export</string>
-    <string name="playlist_export_failed">Export zlyhal: %1$s</string>
     <string name="error_unknown">Neznáma chyba</string>
     <string name="backup_invalid_format">Neplatná záloha: %1$s</string>
-    <string name="backup_progress_preparing_restore">Pripravuje sa obnovenie</string>
     <string name="backup_progress_starting_task">Spúšťa sa obnovenie.</string>
-    <string name="backup_progress_preparing_backup">Pripravuje sa záloha</string>
     <string name="backup_progress_starting_backup_task">Spúšťa sa zálohovanie.</string>
     <string name="restore_completed_success">Záloha bola obnovená</string>
     <string name="restore_completed_partial_issues">Obnovenie sa skončilo, no niektoré problémy pretrvávajú.</string>
@@ -179,7 +173,6 @@
     <string name="player_batch_genre_updated_partial">Aktualizované skladby: %1$d. Neúspešné: %2$d</string>
     <string name="playlist_restored_toast">Zoznam skladieb bol obnovený</string>
     <string name="delete_songs_permanent_message">Tieto skladby sa natrvalo odstránia zo zariadenia a nebude možné ich obnoviť.</string>
-    <string name="delete_action">Odstrániť</string>
     <string name="sleep_timer_n_minutes_format">%1$d min</string>
     <string name="sleep_timer_display_eot">Koniec skladby</string>
     <string name="sleep_timer_set_for_minutes_toast">Časovač je nastavený na %1$d min.</string>
@@ -187,7 +180,6 @@
     <string name="sleep_timer_eot_no_song_toast">Zastavenie na konci skladby nemožno zapnúť, pretože sa nič neprehráva.</string>
     <string name="sleep_timer_eot_song_changed_toast">Časovač na koniec skladby sa vypol: skladba sa zmenila z %1$s na %2$s.</string>
     <string name="sleep_timer_eot_stop_at_end_toast">Prehrávanie sa zastaví na konci skladby.</string>
-    <string name="sleep_timer_label_previous_track">Predchádzajúca skladba</string>
     <string name="sleep_timer_label_current_track">Aktuálna skladba</string>
     <string name="sleep_timer_ui_title">Časovač vypnutia</string>
     <string name="sleep_timer_ui_slider_label_timer">Časovač</string>
@@ -225,7 +217,6 @@
     <string name="cloud_download_action">Stiahnuť</string>
     <string name="cloud_download_queued">Vo fronte</string>
     <string name="cloud_downloading">Sťahuje sa…</string>
-    <string name="cloud_download_progress">%1$d %%</string>
     <string name="cloud_remove_download">Odstrániť stiahnutý súbor</string>
     <string name="cloud_download_retry">Skúsiť znova</string>
     <string name="cloud_album_download">Stiahnuť album</string>
@@ -238,12 +229,10 @@
     <string name="cloud_downloads_active_section">Čakajúce a prebiehajúce sťahovania</string>
     <string name="cloud_downloads_failed_section">Neúspešné</string>
     <string name="cloud_downloads_completed_section">Dokončené</string>
-    <string name="cloud_downloads_unknown_track">Neznáma skladba</string>
     <string name="cloud_downloads_downloaded_size">Stiahnuté · %1$s</string>
     <string name="cloud_downloads_failed_fallback">Sťahovanie zlyhalo</string>
     <string name="cloud_downloads_empty_title">Žiadne súbory na počúvanie offline</string>
     <string name="cloud_downloads_empty_subtitle">Tu sa zobrazia skladby, ktoré stiahnete z cloudu.</string>
-    <string name="cloud_download_selected">Stiahnuť vybrané skladby z cloudu</string>
     <string name="cloud_download_selected_count">Stiahnuť skladby z cloudu (počet: %1$d)</string>
     <string name="cloud_download_all_action">Stiahnuť všetky skladby z cloudu</string>
     <string name="cloud_download_all_title">Stiahnuť všetky skladby z cloudu?</string>

@@ -386,7 +386,7 @@ fun EqualizerScreen(
         }
 
         CollapsibleCommonTopBar(
-            title = stringResource(R.string.settings_category_equalizer_title),
+            title = stringResource(R.string.backup_section_equalizer_label),
             collapseFraction = collapseFraction,
             headerHeight = currentTopBarHeightDp,
             onBackClick = { navController.popBackStack() },
@@ -511,7 +511,7 @@ private fun PresetTabsRow(
         
         TabAnimation(
             index = -1,
-            title = stringResource(R.string.presentation_batch_d_eq_edit_tab_title),
+            title = stringResource(R.string.color_scheme_edit),
             unselectedColor = MaterialTheme.colorScheme.surfaceContainerLowest,
             selectedIndex = selectedIndex,
             onClick = onEditClick 
@@ -587,7 +587,7 @@ private fun BandSlidersSection(
                             Spacer(modifier = Modifier.width(8.dp))
                             Icon(
                                 imageVector = Icons.Rounded.ExpandMore,
-                                contentDescription = stringResource(R.string.presentation_batch_d_eq_presets_cd),
+                                contentDescription = stringResource(R.string.playback_speed_presets),
                                 tint = MaterialTheme.colorScheme.onSecondaryContainer
                             )
                         }
@@ -638,7 +638,7 @@ private fun BandSlidersSection(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = stringResource(R.string.presentation_batch_d_action_update),
+                                text = stringResource(R.string.dictionaries_update),
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 fontWeight = FontWeight.Bold
                             )

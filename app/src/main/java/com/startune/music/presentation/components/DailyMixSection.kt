@@ -84,7 +84,7 @@ fun DailyMixSection(
     val bottomBarHeightDp = resolveNavBarOccupiedHeight(systemNavBarInset, navBarCompactMode)
     var showSongInfoSheet by remember { mutableStateOf(false) }
     var showPlaylistBottomSheet by remember { mutableStateOf(false) }
-    val dailyMixQueueName = stringResource(R.string.presentation_batch_g_daily_mix_queue_name)
+    val dailyMixQueueName = stringResource(R.string.presentation_batch_b_daily_mix_title)
 
     Column(
         modifier = Modifier
@@ -334,7 +334,7 @@ private fun DailyMixSongList(
     playerViewModel: PlayerViewModel,
     onMoreOptionsClick: (Song) -> Unit
 ) {
-    val dailyMixQueueName = stringResource(R.string.presentation_batch_g_daily_mix_queue_name)
+    val dailyMixQueueName = stringResource(R.string.presentation_batch_b_daily_mix_title)
     val stablePlayerState by playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
     val itemContainerColor = MaterialTheme.colorScheme.surfaceContainerLow
 

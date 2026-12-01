@@ -562,7 +562,7 @@ class NavidromeRepository @Inject constructor(
             var syncedSongCount = 0
             var failedPlaylistCount = 0
 
-            onProgress?.invoke(0.05f, context.getString(R.string.dash_status_syncing_library))
+            onProgress?.invoke(0.05f, context.getString(R.string.syncing_library))
             val libResult = syncLibrarySongs { progress, message ->
                 onProgress?.invoke(0.05f + (progress * 0.35f), message)
             }
@@ -617,7 +617,7 @@ class NavidromeRepository @Inject constructor(
                 Timber.e(e, "$TAG: Failed to sync unified library")
             }
 
-            onProgress?.invoke(1f, context.getString(R.string.dash_status_sync_complete))
+            onProgress?.invoke(1f, context.getString(R.string.sync_complete))
 
             if (failedPlaylistCount == 0) {
                 lastFullSyncTime = System.currentTimeMillis()
@@ -641,7 +641,7 @@ class NavidromeRepository @Inject constructor(
             navidromePlaylistsWithLibraryFallback(
                 playlists = playlists,
                 librarySongCount = librarySongCount,
-                libraryName = context.getString(R.string.dash_library_playlist_title)
+                libraryName = context.getString(R.string.tab_library)
             )
         }
 

@@ -319,7 +319,7 @@ fun ArtistDetailScreen(
                                 style = MaterialTheme.typography.bodyLarge
                             )
                             FilledTonalButton(onClick = { viewModel.retry() }) {
-                                Text(stringResource(R.string.library_retry))
+                                Text(stringResource(R.string.cloud_download_retry))
                             }
                         }
                     }

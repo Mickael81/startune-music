@@ -443,7 +443,7 @@ private fun LibraryActionRowContent(
                          StorageFilter.OFFLINE -> Icons.Rounded.PhoneAndroid
                      }
                      val tooltipText = when(currentStorageFilter) {
-                         StorageFilter.ALL -> stringResource(R.string.library_storage_filter_all_songs)
+                         StorageFilter.ALL -> stringResource(R.string.licenses_tab_all)
                          StorageFilter.ONLINE -> stringResource(R.string.library_storage_filter_online)
                          StorageFilter.OFFLINE -> stringResource(R.string.library_storage_filter_offline)
                      }

@@ -37,5 +37,5 @@ internal fun recapListenedMinutes(milliseconds: Long): Long = TimeUnit.MILLISECO
 internal fun recapChartEntries(resources: Resources, labels: List<String>, values: List<Long>): List<String> =
     labels.zip(values).mapNotNull { (label, milliseconds) ->
         if (milliseconds <= 0L) return@mapNotNull null
-        resources.getString(R.string.recap_cd_chart_entry, label, formatRecapDuration(resources, milliseconds))
+        resources.getString(R.string.cast_server_foreground_error, label, formatRecapDuration(resources, milliseconds))
     }

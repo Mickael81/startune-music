@@ -181,7 +181,7 @@ fun HomeGradientTopBar(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.NewReleases,
-                        contentDescription = stringResource(R.string.presentation_batch_g_topbar_cd_changelog)
+                        contentDescription = stringResource(R.string.presentation_batch_g_changelog_title)
                     )
                 }
                 FilledIconButton(

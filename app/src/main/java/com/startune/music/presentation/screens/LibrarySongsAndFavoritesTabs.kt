@@ -372,7 +372,7 @@ fun LibrarySongsTabPaginated(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Button(onClick = { paginatedSongs.retry() }) {
-                        Text(stringResource(R.string.library_retry), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.cloud_download_retry), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }

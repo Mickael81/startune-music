@@ -1036,7 +1036,7 @@ fun QueueBottomSheet(
                         ) {
                             if (currentSongDisplayIndex >= 0 && currentSongDisplayIndex < displaySongCount) {
                                 QueueToolbarMenuButton(
-                                    text = stringResource(R.string.presentation_batch_e_action_locate_current_song),
+                                    text = stringResource(R.string.cd_locate_current_song),
                                     icon = Icons.Rounded.MyLocation,
                                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                                     contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -1183,7 +1183,7 @@ fun QueueBottomSheet(
         if (showClearQueueDialog) {
             AlertDialog(
                 onDismissRequest = { showClearQueueDialog = false },
-                title = { Text(stringResource(R.string.presentation_batch_e_clear_queue_dialog_title)) },
+                title = { Text(stringResource(R.string.presentation_batch_e_action_clear_queue)) },
                 text = { Text(stringResource(R.string.presentation_batch_e_clear_queue_dialog_message)) },
                 confirmButton = {
                     TextButton(
@@ -1192,7 +1192,7 @@ fun QueueBottomSheet(
                             showClearQueueDialog = false
                         }
                     ) {
-                        Text(stringResource(R.string.presentation_batch_b_clear), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.cache_clear), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 },
                 dismissButton = {
@@ -1385,7 +1385,7 @@ private fun QueueSourceBadge(
                 tint = colors.onSurfaceVariant
             )
             Text(
-                text = queueSourceName.ifBlank { stringResource(R.string.presentation_batch_e_queue_source_fallback) },
+                text = queueSourceName.ifBlank { stringResource(R.string.presentation_batch_g_player_cd_queue) },
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
                 color = colors.onSurfaceVariant,
                 overflow = TextOverflow.Ellipsis,
@@ -1478,7 +1478,7 @@ private fun QueueControlsToolbar(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Timer,
-                        contentDescription = stringResource(R.string.presentation_batch_e_cd_sleep_timer),
+                        contentDescription = stringResource(R.string.sleep_timer_ui_title),
                     )
                 }
                 Spacer(modifier = Modifier.width(gap))
@@ -1489,7 +1489,7 @@ private fun QueueControlsToolbar(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Speed,
-                        contentDescription = stringResource(R.string.presentation_batch_e_cd_speed),
+                        contentDescription = stringResource(R.string.setcat_playback_speed),
                     )
                 }
             }
@@ -1569,7 +1569,7 @@ fun SaveQueueAsPlaylistSheet(
                             title = {
                                 Text(
                                     modifier = Modifier.padding(start = 4.dp),
-                                    text = stringResource(R.string.presentation_batch_e_save_as_playlist_sheet_title),
+                                    text = stringResource(R.string.presentation_batch_e_action_save_as_playlist),
                                     style = MaterialTheme.typography.headlineMedium,
                                     fontFamily = RoundedSans,
                                     fontWeight = FontWeight.SemiBold,
@@ -1659,7 +1659,7 @@ fun SaveQueueAsPlaylistSheet(
                             OutlinedTextField(
                                 value = playlistName,
                                 onValueChange = { playlistName = it },
-                                label = { Text(stringResource(R.string.presentation_batch_e_playlist_name_label)) },
+                                label = { Text(stringResource(R.string.create_playlist_name_label)) },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .focusRequester(focusRequester),
@@ -1683,7 +1683,7 @@ fun SaveQueueAsPlaylistSheet(
                                         IconButton(onClick = { searchQuery = "" }) {
                                             Icon(
                                                 Icons.Filled.Clear,
-                                                contentDescription = stringResource(R.string.cd_clear_search)
+                                                contentDescription = stringResource(R.string.cd_clear_search_query)
                                             )
                                         }
                                     }

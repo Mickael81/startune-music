@@ -1431,7 +1431,7 @@ class SettingsViewModel @Inject constructor(
                 operation = BackupOperationType.EXPORT,
                 step = 0,
                 totalSteps = 1,
-                title = context.getString(R.string.backup_progress_preparing_backup),
+                title = context.getString(R.string.backup_preparing_title),
                 detail = context.getString(R.string.backup_progress_starting_backup_task),
             )
             val result = backupManager.export(uri, sections, passphrase) { progress ->
@@ -1531,7 +1531,7 @@ class SettingsViewModel @Inject constructor(
                 operation = BackupOperationType.IMPORT,
                 step = 0,
                 totalSteps = 1,
-                title = context.getString(R.string.backup_progress_preparing_restore),
+                title = context.getString(R.string.backup_restore_preparing_title),
                 detail = context.getString(R.string.backup_progress_starting_task),
             )
             val result = backupManager.restore(uri, plan) { progress ->

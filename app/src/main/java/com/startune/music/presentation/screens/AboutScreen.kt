@@ -356,7 +356,7 @@ fun AboutScreen(
                 AboutLinkCard(
                     link = ProjectLink(
                         id = "check_for_updates",
-                        title = stringResource(R.string.about_check_for_updates_title),
+                        title = stringResource(R.string.updates_action_check),
                         subtitle = stringResource(R.string.about_check_for_updates_subtitle, versionName),
                         iconVector = Icons.Rounded.SystemUpdate,
                         url = "",

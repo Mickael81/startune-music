@@ -1,41 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_tab_songs">Bài hát</string>
     <string name="library_tab_albums">Album</string>
-    <string name="library_tab_artists">Nghệ sĩ</string>
-    <string name="library_tab_playlists">Danh sách phát</string>
-    <string name="library_tab_folders">Thư mục</string>
     <string name="library_tab_liked">Đã thích</string>
-
     <string name="library_error_loading_songs">Lỗi tải bài hát</string>
     <string name="library_error_loading_albums">Lỗi tải album</string>
     <string name="library_error_loading_artists">Lỗi tải nghệ sĩ</string>
-    <string name="library_retry">Thử lại</string>
-
     <string name="library_no_songs_in_library_message">Không tìm thấy bài hát nào trong thư viện của bạn.</string>
     <string name="library_no_songs_rescan_hint">Hãy thử quét lại thư viện trong cài đặt nếu bạn có nhạc trên thiết bị.</string>
     <string name="cd_no_songs_in_library">Không tìm thấy bài hát nào</string>
-
     <string name="library_action_new">Mới</string>
     <string name="cd_create_new_playlist">Tạo danh sách phát mới</string>
     <string name="cd_import_m3u_playlist">Nhập danh sách phát M3U</string>
     <string name="cd_locate_current_song">Định vị bài hát hiện tại</string>
-    <string name="library_storage_filter_all_songs">Tất cả bài hát</string>
     <string name="library_storage_filter_online">Đám mây</string>
     <string name="library_storage_filter_offline">Cục bộ</string>
     <string name="cd_sort_options">Tùy chọn sắp xếp</string>
-
     <string name="lyrics_synced_badge">ĐÃ KHỚP LỜI</string>
     <string name="song_field_artist_optional">Nghệ sĩ (không bắt buộc)</string>
-
     <string name="song_picker_title">Thêm bài hát</string>
     <string name="cd_confirm_add_songs">Thêm các bài hát đã chọn</string>
     <string name="song_picker_action_add">Thêm</string>
     <string name="song_picker_search_label">Tìm kiếm hoặc lọc bài hát…</string>
-    <string name="song_picker_filter_favorites">Đã thích</string>
     <string name="song_picker_error_load_failed">Không thể tải bài hát</string>
     <string name="song_picker_load_more">Tải thêm</string>
-
     <string name="lib_empty_songs_all_title">Chưa có bài hát nào</string>
     <string name="lib_empty_songs_all_subtitle">Thêm nhạc vào thiết bị hoặc đồng bộ nguồn đám mây để bắt đầu nghe.</string>
     <string name="lib_empty_songs_offline_title">Không tìm thấy bài hát cục bộ nào</string>

@@ -7,14 +7,10 @@
     <string name="recap_home_card_title">Ohlédnutí za rokem %1$d je tady</string>
     <string name="recap_home_card_subtitle">Připomeňte si skladby, interprety a okamžiky, které provázely váš rok.</string>
     <string name="recap_home_card_open">Otevřít ohlédnutí</string>
-    <string name="recap_home_card_dismiss">Zavřít</string>
     <string name="recap_cd_close">Zavřít ohlédnutí</string>
-    <string name="recap_cd_pause">Pozastavit</string>
-    <string name="recap_cd_resume">Pokračovat</string>
     <string name="recap_cd_slide_progress">Snímek %1$d z %2$d</string>
     <string name="recap_action_next_slide">Další snímek</string>
     <string name="recap_action_previous_slide">Předchozí snímek</string>
-    <string name="recap_close">Zavřít</string>
     <string name="recap_not_enough_title">Zatím není dost údajů o poslechu</string>
     <string name="recap_not_enough_subtitle">Poslouchejte dál a ohlédnutí za rokem %1$s se postupně doplní.</string>
     <string name="recap_intro_kicker">Ohlédnutí PixelPlayerOSS</string>
@@ -46,7 +42,6 @@
     <string name="recap_genres_kicker">Vaše nejhranější žánry</string>
     <string name="recap_genres_share">%1$s z doby poslechu</string>
     <string name="recap_decade_kicker">Vaše hudební éra</string>
-    <string name="recap_decade_value">Od roku %1$d</string>
     <string name="recap_decade_detail">Hudba vydaná v tomto desetiletí tvořila %1$s vaší doby poslechu.</string>
     <string name="recap_albums_kicker">Vaše nejhranější alba</string>
     <string name="recap_artists_kicker">Váš nejhranější interpret</string>
@@ -56,7 +51,6 @@
     <string name="recap_summary_title_so_far">Můj rok %1$d zatím</string>
     <string name="recap_summary_minutes">Minuty poslechu</string>
     <string name="recap_summary_top_genre">Nejhranější žánr</string>
-    <string name="recap_share">Sdílet</string>
     <string name="recap_share_chooser_title">Sdílet ohlédnutí</string>
     <string name="recap_share_text">Můj rok %1$d v hudbě, vytvořeno v PixelPlayerOSS</string>
     <string name="recap_share_failed">Nepodařilo se vytvořit obrázek ohlédnutí</string>

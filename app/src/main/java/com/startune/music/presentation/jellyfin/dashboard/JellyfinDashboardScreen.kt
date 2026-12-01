@@ -79,7 +79,7 @@ fun JellyfinDashboardScreen(
             TopAppBar(
                 title = {
                     Text(
-                        stringResource(R.string.auth_jellyfin_title),
+                        stringResource(R.string.cd_jellyfin_logo),
                         fontFamily = RoundedSans,
                         fontWeight = FontWeight.Bold
                     )
@@ -272,7 +272,7 @@ private fun JellyfinDashboardContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = stringResource(R.string.dash_title_playlists),
+                text = stringResource(R.string.backup_section_playlists_label),
                 style = MaterialTheme.typography.titleMedium,
                 fontFamily = RoundedSans,
                 fontWeight = FontWeight.Bold
@@ -285,7 +285,7 @@ private fun JellyfinDashboardContent(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.dash_action_sync), fontFamily = RoundedSans, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.cd_sync), fontFamily = RoundedSans, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -884,7 +884,7 @@ private fun JellyfinPlaylistCard(
             ) {
                 Icon(
                     Icons.Rounded.Delete,
-                    contentDescription = stringResource(R.string.delete_action),
+                    contentDescription = stringResource(R.string.action_delete),
                     modifier = Modifier.size(20.dp)
                 )
             }

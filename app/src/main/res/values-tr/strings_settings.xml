@@ -25,14 +25,12 @@
     <string name="backup_password_mismatch">Şifreler eşleşmiyor.</string>
     <string name="backup_password_too_short">En az 4 karakter kullanın.</string>
     <string name="backup_sections_selected_format">%2$d bölümden %1$d tanesi seçildi</string>
-    <string name="backup_step_format">Adım %1$d / %2$d</string>
     <string name="backup_summary_all">Tüm bölümler seçildi.</string>
     <string name="backup_summary_none">Hiçbir bölüm seçilmedi.</string>
     <string name="backup_summary_partial">%2$d bölümden %1$d tanesi seçildi.</string>
     <string name="backup_transfer_in_progress">Aktarım devam ediyor…</string>
     <string name="backup_unlock">Kilidi aç</string>
     <string name="backup_wrong_password">Şifre yanlış. Tekrar deneyin.</string>
-    <string name="cd_clear_search">Aramayı temizle</string>
     <string name="cd_clear_selection">Seçimi temizle</string>
     <string name="cd_open">Aç</string>
     <string name="cd_remove_from_history">Geçmişten kaldır</string>
@@ -53,7 +51,6 @@
     <string name="dialog_regenerating_palettes_title">Albüm paletleri yeniden oluşturuluyor…</string>
     <string name="dialog_reset_lyrics_title">İçe aktarılan şarkı sözleri sıfırlansın mı?</string>
     <string name="import_backup_hint">İncelemek için bir .starbk yedekleme dosyası seçin. Bir sonraki adımda hangi bölümlerin geri yükleneceğini seçeceksiniz.</string>
-    <string name="import_backup_toolbar_title">Yedeği İçe Aktar</string>
     <string name="import_browse_file">Dosyaya göz at</string>
     <string name="import_inspecting">İnceleniyor…</string>
     <string name="import_no_recent_subtitle">Daha önce içe aktarılan yedeklemeler burada görünecektir.</string>
@@ -61,8 +58,6 @@
     <string name="import_recent_backups">Son Yedeklemeler</string>
     <string name="label_disabled">Devre Dışı</string>
     <string name="label_enabled">Etkin</string>
-    <string name="label_off">Kapalı</string>
-    <string name="label_on">Açık</string>
     <string name="palette_force_regenerate_subtitle">Önbelleğe alınmış tema verilerini temizlemek ve albüm kapağından tüm palet stillerini yeniden oluşturmak için bir şarkı seçin.</string>
     <string name="palette_force_regenerate_title">Albüm Paletini Yeniden Oluşturmaya Zorla</string>
     <string name="palette_regenerating_progress">Palet yeniden oluşturuluyor…</string>
@@ -109,7 +104,6 @@
     <string name="setcat_default_tab_label">Varsayılan Sekme</string>
     <string name="setcat_diagnostics">Tanılama</string>
     <string name="setcat_excluded_directories_subtitle">Buradaki klasörler kitaplığınız taranırken atlanacaktır.</string>
-    <string name="setcat_excluded_directories_title">Hariç Tutulan Dizinler</string>
     <string name="setcat_experimental_subtitle">Oynatıcı arayüzü yükleme deneyleri ve geçişleri.</string>
     <string name="setcat_experimental_title">Deneysel</string>
     <string name="setcat_experiments">Deneyler</string>
@@ -122,16 +116,13 @@
     <string name="setcat_filtering">Filtreleme</string>
     <string name="setcat_folder_back_gesture_subtitle">Klasörler sekmesinde, sistem geri hareketi Kitaplık\'tan çıkmadan önce klasör geçmişinde geriye gider.</string>
     <string name="setcat_folder_back_gesture_title">Geri hareketi klasörleri kontrol eder</string>
-    <string name="setcat_folders">Klasörler</string>
     <string name="setcat_force_palette_empty">Albüm kapağı olan hiçbir şarkı bulunamadı.</string>
     <string name="setcat_force_palette_subtitle">Her albüm kapağı için önbelleğe alınmış tüm palet varyasyonlarını yeniden oluşturun veya yenilemek için tek bir tane seçin.</string>
     <string name="setcat_force_palette_title">Albüm Paletini Yeniden Oluşturmaya Zorla</string>
     <string name="setcat_force_stats_subtitle">Önbelleği temizler ve oynatma istatistiklerini yeniden hesaplar.</string>
     <string name="setcat_force_stats_title">İstatistikleri Yeniden Oluşturmaya Zorla</string>
-    <string name="setcat_gain_mode_album">Albüm</string>
     <string name="setcat_gain_mode_desc">Parça: Her şarkıyı tek tek normalleştirir. Albüm: Albüm bazında normalleştirir.</string>
     <string name="setcat_gain_mode_label">Kazanç Modu</string>
-    <string name="setcat_gain_mode_track">Parça</string>
     <string name="setcat_global_theme">Genel Tema</string>
     <string name="setcat_haptic_feedback_subtitle">Uygulama genelinde titreşimli geri bildirimi etkinleştirin.</string>
     <string name="setcat_haptic_feedback_title">Dokunsal geribildirim</string>
@@ -179,7 +170,6 @@
     <string name="setcat_online_services">İsteğe bağlı çevrimiçi hizmetler</string>
     <string name="setcat_audio_output_mode_title">Ses çıkış modu</string>
     <string name="setcat_audio_output_mode_description">Kodu çözülmüş PCM sesinin Android’e nasıl gönderileceğini seçin. Mod değiştirmek ses çıkışını kısa süreliğine yeniden başlatır.</string>
-    <string name="setcat_audio_output_mode_system_default">Sistem varsayılanı</string>
     <string name="setcat_audio_output_mode_system_default_description">En iyi uyumluluk. Android sesi karıştırabilir veya yeniden örnekleyebilir.</string>
     <string name="setcat_audio_output_mode_direct">Doğrudan çıkış (deneysel)</string>
     <string name="setcat_audio_output_mode_direct_description">Gereksiz yeniden örneklemeyi önlemek için çoğu cihazda sesle aynı örnekleme hızını kullanmayı dener.</string>
@@ -194,7 +184,6 @@
     <string name="setcat_player_gestures">Oynatıcı Hareketleri</string>
     <string name="setcat_player_theme_album_art">Albüm Kapağı</string>
     <string name="setcat_player_theme_desc">Yüzen oynatıcının görünümünü seçin.</string>
-    <string name="setcat_player_theme_dynamic">Sistem Dinamik</string>
     <string name="setcat_player_theme_label">Oynatıcı Teması</string>
     <string name="setcat_queue_transitions">Kuyruk ve Geçişler</string>
     <string name="setcat_regenerate_all">Tümünü Yeniden Oluştur</string>
@@ -205,7 +194,6 @@
     <string name="setcat_replaygain_section">Ses Seviyesi Normalleştirme (ReplayGain)</string>
     <string name="setcat_reset_imported_lyrics_subtitle">İçe aktarılan tüm şarkı sözlerini veri tabanından kaldırın.</string>
     <string name="setcat_reset_imported_lyrics_title">İçe Aktarılan Şarkı Sözlerini Sıfırla</string>
-    <string name="setcat_restore_backup_section">Yedeği Geri Yükle</string>
     <string name="setcat_select_export">Seç ve Dışa Aktar</string>
     <string name="setcat_select_restore">Seç ve Geri Yükle</string>
     <string name="setcat_show_player_file_info_subtitle">Oynatıcı ilerleme bölümünde kodek, bit hızı (bitrate) ve örnekleme hızını gösterir.</string>
@@ -230,11 +218,7 @@
     <string name="settings_accounts_row_subtitle">Navidrome ve Jellyfin hizmetlerini yönetin</string>
     <string name="settings_accounts_row_title">Hesaplar</string>
     <string name="settings_category_about_subtitle">Uygulama bilgisi, sürüm ve katkıda bulunanlar</string>
-    <string name="settings_category_about_title">Hakkında</string>
     <string name="settings_category_appearance_subtitle">Temalar, düzen ve görsel stiller</string>
-    <string name="settings_category_appearance_title">Görünüm</string>
-    <string name="settings_category_backup_subtitle">Kişisel uygulama verilerinizi dışa aktarın ve kurtarın</string>
-    <string name="settings_category_backup_title">Yedekle ve Geri Yükle</string>
     <string name="settings_category_behavior_subtitle">Hareketler, dokunsal geri bildirim ve gezinme davranışı</string>
     <string name="settings_category_behavior_title">Davranış</string>
     <string name="settings_category_developer_subtitle">Deneysel özellikler ve hata ayıklama</string>
@@ -242,13 +226,10 @@
     <string name="settings_category_device_capabilities_subtitle">Ses özellikleri, kodekler ve çözücü bilgileri</string>
     <string name="settings_category_device_capabilities_title">Cihaz Yetenekleri</string>
     <string name="settings_category_equalizer_subtitle">Ses frekanslarını ve hazır ayarları düzenleyin</string>
-    <string name="settings_category_equalizer_title">Ekolayzer</string>
     <string name="settings_category_library_subtitle">Klasörleri yönetin, kitaplığı yenileyin, ayrıştırma seçenekleri</string>
     <string name="settings_category_library_title">Müzik Yönetimi</string>
     <string name="settings_category_playback_subtitle">Ses davranışı, geçişli yumuşatma (crossfade) ve arka planda oynatma</string>
-    <string name="settings_category_playback_title">Oynatma</string>
     <string name="settings_search_hint">Ayarlarda ara</string>
-    <string name="settings_search_no_results">\"%1$s\" için sonuç bulunamadı</string>
     <string name="settings_search_section_related">İlgili ayarlar</string>
     <string name="settings_search_section_top_matches">En iyi eşleşmeler</string>
     <string name="settings_top_bar_title">Ayarlar</string>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="presentation_batch_f_cd_selected">Vybrané</string>
     <string name="presentation_batch_f_refresh_library_title">Obnoviť knižnicu</string>
     <string name="presentation_batch_f_refresh_library_subtitle">Vyhľadať nové a zmenené súbory v celej knižnici.</string>
     <string name="presentation_batch_f_full_rescan">Úplné prehľadanie</string>
@@ -18,25 +17,16 @@
     <string name="presentation_batch_f_refresh_lyrics_subtitle">Automaticky vyhľadať texty všetkých skladieb cez LRCLIB.</string>
     <string name="presentation_batch_f_cd_refresh_lyrics">Obnoviť texty skladieb</string>
     <string name="presentation_batch_f_refresh_lyrics_processing">Spracované skladby: %1$d z %2$d</string>
-    <string name="presentation_batch_f_save">Uložiť</string>
-    <string name="presentation_batch_f_new_playlist">Nový zoznam skladieb</string>
     <string name="presentation_batch_f_add_songs">Pridať skladby</string>
     <string name="presentation_batch_f_cd_back_or_cancel">Späť alebo zrušiť</string>
-    <string name="presentation_batch_f_next">Ďalej</string>
-    <string name="presentation_batch_f_create">Vytvoriť</string>
     <string name="presentation_batch_f_edit_playlist">Upraviť zoznam skladieb</string>
-    <string name="presentation_batch_f_cd_close">Zavrieť</string>
     <string name="presentation_batch_f_auto_generated_collage">Automaticky vytvorená koláž</string>
     <string name="presentation_batch_f_cd_add_photo">Pridať fotografiu</string>
     <string name="presentation_batch_f_pick_image">Vybrať obrázok</string>
-    <string name="presentation_batch_f_change">Zmeniť</string>
-    <string name="presentation_batch_f_remove">Odstrániť</string>
     <string name="presentation_batch_f_playlist_name_label">Názov zoznamu skladieb</string>
     <string name="presentation_batch_f_playlist_name_placeholder">Môj obľúbený mix</string>
     <string name="presentation_batch_f_edit_cover_title">Upraviť obal</string>
-    <string name="presentation_batch_f_adjust_cover_title">Upraviť výrez obalu</string>
     <string name="presentation_batch_f_adjust_cover_hint">Priblížením dvoma prstami a posúvaním upravte výrez</string>
-    <string name="presentation_batch_f_tab_default">Predvolené</string>
     <string name="presentation_batch_f_tab_image">Obrázok</string>
     <string name="presentation_batch_f_tab_icon">Ikona</string>
     <string name="presentation_batch_f_background_color">Farba pozadia</string>
@@ -112,11 +102,8 @@
     <string name="presentation_batch_f_exp_transparent_placeholders_subtitle">Zástupné prvky si ponechajú miesto v rozložení, ale nebudú viditeľné.</string>
     <string name="presentation_batch_f_exp_visual_quality">Kvalita zobrazenia</string>
     <string name="presentation_batch_f_exp_album_art_resolution">Rozlíšenie obalov albumov</string>
-    <string name="presentation_batch_f_exp_screen_title">Experimentálne funkcie</string>
     <string name="presentation_batch_f_album_art_quality_low_line">Nízke (256 px) – vyšší výkon</string>
     <string name="presentation_batch_f_album_art_quality_medium_line">Stredné (512 px) – vyvážené</string>
     <string name="presentation_batch_f_album_art_quality_high_line">Vysoké (800 px) – najlepšia kvalita</string>
     <string name="presentation_batch_f_album_art_quality_original_line">Pôvodné – najvyššia kvalita</string>
-    <string name="presentation_batch_f_percent">%1$d %%</string>
-    <string name="presentation_batch_f_done">Hotovo</string>
 </resources>

@@ -437,7 +437,7 @@ private fun ConnectedAccountCard(
     painter: androidx.compose.ui.graphics.painter.Painter? = null,
     extraRows: List<AccountCardRow> = emptyList()
 ) {
-    val statusConnected = stringResource(R.string.presentation_batch_b_accounts_status_connected)
+    val statusConnected = stringResource(R.string.provider_connected)
     val openService = stringResource(R.string.presentation_batch_b_accounts_open_service)
     val loggingOut = stringResource(R.string.presentation_batch_b_accounts_logging_out)
     val logOut = stringResource(R.string.cd_logout)
@@ -679,7 +679,7 @@ private fun ServiceIcon(service: ExternalServiceAccount, tint: Color, modifier: 
 @Composable
 private fun serviceDisplayName(service: ExternalServiceAccount): String {
     return when (service) {
-        ExternalServiceAccount.JELLYFIN -> stringResource(R.string.auth_jellyfin_title)
+        ExternalServiceAccount.JELLYFIN -> stringResource(R.string.cd_jellyfin_logo)
         ExternalServiceAccount.NAVIDROME -> "Navidrome"
         ExternalServiceAccount.LISTENBRAINZ -> stringResource(R.string.accounts_listenbrainz_title)
         ExternalServiceAccount.LASTFM -> "Last.fm"
@@ -907,7 +907,7 @@ private fun ListenBrainzStatsContent(
                 )
             }
             StatTile(
-                title = stringResource(R.string.accounts_listenbrainz_stat_queued),
+                title = stringResource(R.string.cloud_download_queued),
                 value = pendingCount.toString(),
                 modifier = Modifier.weight(1f)
             )
@@ -1036,7 +1036,7 @@ private fun ListenBrainzNowPlayingRow(
                             track.orEmpty()
                         } else {
                             stringResource(
-                                R.string.accounts_listenbrainz_now_playing_format,
+                                R.string.duplicates_group_title_format,
                                 track.orEmpty(),
                                 artist
                             )

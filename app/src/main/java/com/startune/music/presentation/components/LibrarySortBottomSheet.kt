@@ -224,7 +224,7 @@ fun LibrarySortBottomSheet(
             if (sourceToggleContent != null) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = stringResource(R.string.presentation_batch_g_sort_source),
+                    text = stringResource(R.string.licenses_detail_source),
                     style = MaterialTheme.typography.headlineSmall,
                     fontFamily = RoundedSans,
                     fontWeight = FontWeight.Bold,

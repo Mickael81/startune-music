@@ -34,7 +34,7 @@ internal object CloudDownloadNotifications {
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher_monochrome)
             .setContentTitle(context.getString(result))
-            .setContentText(trackTitle.ifBlank { context.getString(R.string.cloud_downloads_unknown_track) })
+            .setContentText(trackTitle.ifBlank { context.getString(R.string.unknown_song_title) })
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setOnlyAlertOnce(true)
             .setAutoCancel(true)

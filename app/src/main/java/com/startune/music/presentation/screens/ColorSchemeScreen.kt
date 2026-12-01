@@ -368,7 +368,7 @@ fun ColorSchemeScreen(
                         Toast.LENGTH_SHORT
                     ).show()
                 }) {
-                    Text(stringResource(R.string.color_scheme_delete))
+                    Text(stringResource(R.string.action_delete))
                 }
             },
             dismissButton = {
@@ -522,7 +522,7 @@ private fun ColorSchemeRowOptionsSheet(
                 }
                 if (onCopy != null) {
                     MoreMenuListRow(
-                        label = stringResource(R.string.color_scheme_copy),
+                        label = stringResource(R.string.action_copy),
                         icon = Icons.Rounded.ContentCopy,
                         onClick = {
                             onDismiss()
@@ -532,7 +532,7 @@ private fun ColorSchemeRowOptionsSheet(
                 }
                 if (onExport != null) {
                     MoreMenuListRow(
-                        label = stringResource(R.string.color_scheme_export),
+                        label = stringResource(R.string.action_export),
                         icon = Icons.Rounded.Upload,
                         onClick = {
                             onDismiss()
@@ -542,7 +542,7 @@ private fun ColorSchemeRowOptionsSheet(
                 }
                 if (onDelete != null) {
                     MoreMenuListRow(
-                        label = stringResource(R.string.color_scheme_delete),
+                        label = stringResource(R.string.action_delete),
                         icon = Icons.Rounded.Delete,
                         destructive = true,
                         onClick = {

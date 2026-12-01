@@ -443,7 +443,7 @@ private fun CreateMixFormContent(
         },
         floatingActionButton = {
             MediumExtendedFloatingActionButton(
-                text = { Text(stringResource(if (isEdit) R.string.action_save else R.string.presentation_batch_f_create)) },
+                text = { Text(stringResource(if (isEdit) R.string.action_save else R.string.action_create)) },
                 icon = {
                     Icon(Icons.Rounded.Check, contentDescription = null)
                 },
@@ -541,7 +541,7 @@ private fun CreateMixFormContent(
                                 shape = RoundedCornerShape(50)
                             ) {
                                 Text(
-                                    text = stringResource(R.string.mix_detail_size_songs, sliderValue.toInt()),
+                                    text = stringResource(R.string.dash_song_count, sliderValue.toInt()),
                                     style = MaterialTheme.typography.labelLarge,
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                 )
@@ -768,7 +768,7 @@ private fun ArtistPickerBottomSheet(
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Rounded.Search,
-                        contentDescription = stringResource(R.string.cd_search_icon),
+                        contentDescription = stringResource(R.string.search),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 },
@@ -777,7 +777,7 @@ private fun ArtistPickerBottomSheet(
                         IconButton(onClick = { query = "" }) {
                             Icon(
                                 Icons.Rounded.Close,
-                                contentDescription = stringResource(R.string.cd_clear_search)
+                                contentDescription = stringResource(R.string.cd_clear_search_query)
                             )
                         }
                     }
@@ -841,7 +841,7 @@ private fun ArtistPickerBottomSheet(
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(stringResource(R.string.presentation_batch_f_done))
+                Text(stringResource(R.string.action_done))
             }
         }
     }

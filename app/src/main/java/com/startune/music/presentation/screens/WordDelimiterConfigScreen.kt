@@ -216,7 +216,7 @@ fun WordDelimiterConfigScreen(
                                         trailingIcon = {
                                             Icon(
                                                 imageVector = Icons.Rounded.Close,
-                                                contentDescription = stringResource(R.string.cd_remove),
+                                                contentDescription = stringResource(R.string.cloud_remove_download),
                                                 modifier = Modifier.size(18.dp)
                                             )
                                         },
@@ -430,7 +430,7 @@ fun WordDelimiterConfigScreen(
                             contentColor = MaterialTheme.colorScheme.onError
                         )
                     ) {
-                        Text(stringResource(R.string.action_reset))
+                        Text(stringResource(R.string.cd_reset))
                     }
                 },
                 dismissButton = {

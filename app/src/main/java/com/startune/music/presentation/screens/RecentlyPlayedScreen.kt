@@ -128,7 +128,7 @@ fun RecentlyPlayedScreen(
     navController: NavController
 ) = traceSection("RecentlyPlayedScreen.Composition") {
     val context = LocalContext.current
-    val queueRecentlyPlayed = stringResource(R.string.presentation_batch_b_queue_recently_played)
+    val queueRecentlyPlayed = stringResource(R.string.mix_rule_recently_played_title)
     val playbackHistory by playerViewModel.playbackHistory.collectAsStateWithLifecycle()
     val currentSongId by remember(playerViewModel.stablePlayerState) {
         playerViewModel.stablePlayerState.map { it.currentSong?.id }.distinctUntilChanged()
@@ -396,7 +396,7 @@ fun RecentlyPlayedScreen(
                 .clipToBounds()
         ) {
             CollapsibleCommonTopBar(
-                title = stringResource(R.string.presentation_batch_b_recently_played_title),
+                title = stringResource(R.string.mix_rule_recently_played_title),
                 collapseFraction = collapseFraction,
                 headerHeight = currentTopBarHeightDp,
                 onBackClick = { navController.popBackStack() },
@@ -734,7 +734,7 @@ private fun resolveTimestampBucket(
         date == nowDate -> {
             TimestampBucket(
                 key = date.toString(),
-                label = context.getString(R.string.presentation_batch_b_date_today),
+                label = context.getString(R.string.recap_intro_hero_day),
                 isHourBucket = false
             )
         }

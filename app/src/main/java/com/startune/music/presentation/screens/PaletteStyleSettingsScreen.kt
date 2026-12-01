@@ -299,7 +299,7 @@ private fun PaletteStyleHeader(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.presentation_batch_f_cd_close)
+                    contentDescription = stringResource(R.string.cd_close)
                 )
             }
 

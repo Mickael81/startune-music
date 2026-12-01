@@ -226,7 +226,7 @@ fun NavBarCornerRadiusContent(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = stringResource(R.string.presentation_batch_b_corner_radius_label),
+                                text = stringResource(R.string.presentation_batch_f_corner_radius),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -250,7 +250,7 @@ fun NavBarCornerRadiusContent(
                                         modifier = Modifier.size(14.dp)
                                     )
                                     Spacer(modifier = Modifier.size(6.dp))
-                                    Text(stringResource(R.string.action_reset), style = MaterialTheme.typography.labelMedium)
+                                    Text(stringResource(R.string.cd_reset), style = MaterialTheme.typography.labelMedium)
                                 }
                             }
                         }

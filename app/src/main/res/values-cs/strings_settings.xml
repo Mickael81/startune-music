@@ -12,36 +12,26 @@
     <string name="settings_accounts_row_title">Účty</string>
     <string name="settings_accounts_row_subtitle">Správa služeb Navidrome a Jellyfin</string>
     <string name="settings_search_hint">Hledat v nastavení</string>
-    <string name="settings_search_no_results">Pro „%1$s“ se nenašly žádné výsledky</string>
     <string name="settings_search_section_top_matches">Nejlepší shody</string>
     <string name="settings_search_section_related">Související nastavení</string>
     <string name="settings_category_library_title">Správa hudby</string>
     <string name="settings_category_library_subtitle">Správa složek, obnovení knihovny, zpracování metadat</string>
-    <string name="settings_category_appearance_title">Vzhled</string>
     <string name="settings_category_appearance_subtitle">Motivy, rozložení a styly zobrazení</string>
-    <string name="settings_category_playback_title">Přehrávání</string>
     <string name="settings_category_playback_subtitle">Zvuk, plynulé přechody a přehrávání na pozadí</string>
     <string name="settings_category_behavior_title">Chování</string>
     <string name="settings_category_behavior_subtitle">Gesta, hmatová odezva a navigace</string>
-    <string name="settings_category_backup_title">Zálohování a obnovení</string>
-    <string name="settings_category_backup_subtitle">Export a obnovení vašich dat aplikace</string>
     <string name="settings_category_developer_title">Možnosti pro vývojáře</string>
     <string name="settings_category_developer_subtitle">Experimentální funkce a ladění</string>
-    <string name="settings_category_equalizer_title">Ekvalizér</string>
     <string name="settings_category_equalizer_subtitle">Úprava zvukových frekvencí a předvoleb</string>
     <string name="settings_category_device_capabilities_title">Možnosti zařízení</string>
     <string name="settings_category_device_capabilities_subtitle">Parametry zvuku, kodeky a dekodéry</string>
-    <string name="settings_category_about_title">O aplikaci</string>
     <string name="settings_category_about_subtitle">Informace o aplikaci, verze a poděkování</string>
-    <string name="label_on">Zapnuto</string>
-    <string name="label_off">Vypnuto</string>
     <string name="label_enabled">Povoleno</string>
     <string name="label_disabled">Zakázáno</string>
     <string name="cd_open">Otevřít</string>
     <string name="cd_select_all">Vybrat vše</string>
     <string name="cd_clear_selection">Zrušit výběr</string>
     <string name="setcat_library_structure">Struktura knihovny</string>
-    <string name="setcat_excluded_directories_title">Vyloučené složky</string>
     <string name="setcat_excluded_directories_subtitle">Tyto složky se při prohledávání knihovny přeskočí.</string>
     <string name="setcat_artists_title">Interpreti</string>
     <string name="setcat_artists_subtitle">Nastavení rozpoznávání a třídění více interpretů.</string>
@@ -76,7 +66,6 @@
     <string name="setcat_reset_imported_lyrics_title">Odstranit importované texty skladeb</string>
     <string name="setcat_reset_imported_lyrics_subtitle">Odstraní všechny importované texty skladeb z databáze.</string>
     <string name="setcat_lyrics_font_size_title">Velikost textu skladby</string>
-    <string name="setcat_lyrics_font_size_subtitle">Velikost písma u synchronizovaného i prostého textu</string>
     <string name="setcat_global_theme">Motiv aplikace</string>
     <string name="setcat_app_language_label">Jazyk aplikace</string>
     <string name="setcat_app_language_desc">Vyberte jazyk uživatelského rozhraní.</string>
@@ -85,7 +74,6 @@
     <string name="setcat_app_theme_desc">Přepněte na světlý nebo tmavý motiv, případně se řiďte nastavením systému.</string>
     <string name="setcat_global_now_playing_theme_title">Použít barvy přehrávané skladby v celé aplikaci</string>
     <string name="setcat_global_now_playing_theme_subtitle">Celá aplikace převezme barvy obalu aktuální skladby. Světlý nebo tmavý režim zůstane zachován.</string>
-    <string name="setcat_theme_preset_desc">Výchozí předvolba přebírá barvy tapety. AMOLED používá čistě černé plochy a je vždy tmavý.</string>
     <string name="setcat_theme_light">Světlý motiv</string>
     <string name="setcat_theme_dark">Tmavý motiv</string>
     <string name="setcat_theme_follow_system">Podle systému</string>
@@ -97,7 +85,6 @@
     <string name="setcat_player_theme_label">Motiv přehrávače</string>
     <string name="setcat_player_theme_desc">Vyberte vzhled plovoucího přehrávače.</string>
     <string name="setcat_player_theme_album_art">Podle obalu alba</string>
-    <string name="setcat_player_theme_dynamic">Dynamické systémové barvy</string>
     <string name="setcat_show_player_file_info_title">Zobrazit informace o souboru v přehrávači</string>
     <string name="setcat_show_player_file_info_subtitle">U ukazatele průběhu zobrazí kodek, datový tok a vzorkovací frekvenci.</string>
     <string name="setcat_album_art_palette_title">Styl palety obalu alba</string>
@@ -142,14 +129,12 @@
     <string name="setcat_keep_playing_desc">Po vypnutí této možnosti se přehrávání zastaví, když aplikaci odeberete z přehledu nedávných aplikací.</string>
     <string name="setcat_keep_screen_awake_title">Nechat obrazovku při přehrávání zapnutou</string>
     <string name="setcat_keep_screen_awake_subtitle">Zabrání uspání obrazovky, když se přehrává hudba a aplikace je na obrazovce.</string>
-    <string name="setcat_battery_optimization_title">Optimalizace baterie</string>
     <string name="setcat_battery_optimization_subtitle">Vypněte optimalizaci baterie, aby se přehrávání nepřerušovalo.</string>
     <string name="setcat_replaygain_section">Vyrovnání hlasitosti (ReplayGain)</string>
     <string name="setcat_replaygain_enable_title">Zapnout ReplayGain</string>
     <string name="setcat_replaygain_enable_subtitle">Vyrovná hlasitost podle metadat ReplayGain ve zvukových souborech.</string>
     <string name="setcat_gain_mode_label">Režim vyrovnání hlasitosti</string>
     <string name="setcat_gain_mode_desc">Skladba: vyrovná každou skladbu zvlášť. Album: vyrovná hlasitost po albech.</string>
-    <string name="setcat_gain_mode_track">Skladba</string>
     <string name="setcat_headphones">Sluchátka</string>
     <string name="setcat_headphones_resume_title">Pokračovat po opětovném připojení sluchátek</string>
     <string name="setcat_headphones_resume_subtitle">Pokud odpojení sluchátek pozastavilo přehrávání, po jejich opětovném připojení bude přehrávání automaticky pokračovat.</string>
@@ -161,7 +146,6 @@
     <string name="setcat_smart_crossfade_subtitle">Přizpůsobí délku přechodu tempu skladeb, pokud to údaje BPM umožňují.</string>
     <string name="setcat_audio_output_mode_title">Režim zvukového výstupu</string>
     <string name="setcat_audio_output_mode_description">Vyberte, jak se dekódovaný signál PCM odesílá do Androidu. Změna režimu krátce restartuje zvukový výstup.</string>
-    <string name="setcat_audio_output_mode_system_default">Výchozí nastavení systému</string>
     <string name="setcat_audio_output_mode_system_default_description">Nejlepší kompatibilita. Android může zvuk míchat nebo převzorkovat.</string>
     <string name="setcat_audio_output_mode_direct">Přímý výstup (experimentální)</string>
     <string name="setcat_audio_output_mode_direct_description">Na většině zařízení se pokusí použít původní vzorkovací frekvenci zvuku, aby se zbytečně nepřevzorkovával.</string>
@@ -175,7 +159,6 @@
     <string name="setcat_persistent_shuffle_subtitle">Zachová nastavení náhodného přehrávání i po zavření aplikace.</string>
     <string name="setcat_show_queue_history_title">Zobrazit historii fronty</string>
     <string name="setcat_show_queue_history_subtitle">Zobrazí ve frontě i už přehrané skladby.</string>
-    <string name="setcat_folders">Složky</string>
     <string name="setcat_folder_back_gesture_title">Gesto Zpět pro procházení složek</string>
     <string name="setcat_folder_back_gesture_subtitle">Na kartě Složky se gesto Zpět nejprve vrací v hierarchii složek a teprve potom opustí knihovnu.</string>
     <string name="setcat_player_gestures">Gesta přehrávače</string>
@@ -202,7 +185,6 @@
     <string name="setcat_create_backup">Vytvořit zálohu</string>
     <string name="setcat_export_backup_title">Exportovat zálohu</string>
     <string name="setcat_export_backup_subtitle">%1$s Vytvoří soubor zálohy .pxpl.</string>
-    <string name="setcat_restore_backup_section">Obnovení zálohy</string>
     <string name="setcat_import_backup_title">Importovat zálohu</string>
     <string name="setcat_import_backup_subtitle">Vyhledejte soubor nebo vyberte z nedávných záloh. Vybrané položky ze zálohy nahradí aktuální data.</string>
     <string name="setcat_experiments">Experimenty</string>
@@ -229,7 +211,6 @@
     <string name="backup_importing">Importování</string>
     <string name="backup_dialog_creating">Vytváření zálohy</string>
     <string name="backup_dialog_restoring">Obnovování zálohy</string>
-    <string name="backup_step_format">Krok %1$d z %2$d</string>
     <string name="backup_entries_will_replace">Položek: %1$d · nahradí aktuální data</string>
     <string name="backup_encrypt_title">Zašifrovat zálohu</string>
     <string name="backup_encrypt_subtitle">Chraňte soubor heslem (AES-256). Bez něj zálohu neobnovíte.</string>
@@ -271,7 +252,6 @@
     <string name="setcat_choose_song">Vybrat skladbu</string>
     <string name="setcat_select_export">Vybrat a exportovat</string>
     <string name="setcat_select_restore">Vybrat a obnovit</string>
-    <string name="import_backup_toolbar_title">Importovat zálohu</string>
     <string name="import_inspecting">Kontrola…</string>
     <string name="import_browse_file">Vyhledat soubor</string>
     <string name="import_backup_hint">Vyberte soubor zálohy .pxpl ke kontrole. V dalším kroku vyberete, které sekce chcete obnovit.</string>
@@ -284,7 +264,6 @@
     <string name="palette_regenerating_progress">Obnovování palety…</string>
     <string name="search_no_songs_match">Hledání neodpovídají žádné skladby.</string>
     <string name="cd_remove_from_history">Odebrat z historie</string>
-    <string name="cd_clear_search">Vymazat hledání</string>
     <string name="backup_history_modules_line">Modulů: %1$d · v%2$s · schéma v%3$d</string>
     <string name="updates_title">Aktualizace</string>
     <string name="updates_settings_subtitle">Kontrola verzí a kanál vydání</string>
@@ -297,5 +276,4 @@
     <string name="updates_action_check_again">Zkontrolovat znovu</string>
     <string name="updates_action_install">Stáhnout a nainstalovat</string>
     <string name="updates_action_release_notes">Poznámky k vydání</string>
-    <string name="updates_action_dismiss">Zavřít</string>
 </resources>

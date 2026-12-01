@@ -198,8 +198,8 @@ fun PlaylistDetailScreen(
     val moreOptionsLabel = stringResource(R.string.presentation_batch_b_more_options)
     val confirmLabel = stringResource(R.string.confirm)
     val shuffleLabel = stringResource(R.string.shortcut_shuffle_short)
-    val playItLabel = stringResource(R.string.presentation_batch_b_play_it)
-    val addSongsCd = stringResource(R.string.presentation_batch_b_add_songs)
+    val playItLabel = stringResource(R.string.action_play_all)
+    val addSongsCd = stringResource(R.string.song_picker_title)
     val removeSongsCd = stringResource(R.string.presentation_batch_b_remove_songs)
     val reorderSongsCd = stringResource(R.string.presentation_batch_b_reorder_songs)
     val reorderSongCd = stringResource(R.string.presentation_batch_b_reorder_song)
@@ -622,7 +622,7 @@ fun PlaylistDetailScreen(
                         ) {
                             Icon(
                                 Icons.Rounded.PlayArrow,
-                                contentDescription = stringResource(R.string.cd_play),
+                                contentDescription = stringResource(R.string.play_playback),
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(Modifier.size(ButtonDefaults.IconSpacing))
@@ -991,7 +991,7 @@ fun PlaylistDetailScreen(
                     )
                     PlaylistActionItem(
                         icon = rememberVectorPainter(Icons.AutoMirrored.Rounded.QueueMusic),
-                        label = stringResource(R.string.detail_hero_add_to_queue),
+                        label = stringResource(R.string.action_add_to_queue),
                         shape = getSegmentedItemShape(3, optionCount),
                         onClick = {
                             showPlaylistOptionsSheet = false
@@ -1003,7 +1003,7 @@ fun PlaylistDetailScreen(
                     )
                     PlaylistActionItem(
                         icon = rememberVectorPainter(Icons.AutoMirrored.Rounded.PlaylistAdd),
-                        label = stringResource(R.string.detail_hero_add_to_playlist),
+                        label = stringResource(R.string.cd_add_to_playlist),
                         shape = getSegmentedItemShape(4, optionCount),
                         onClick = {
                             showPlaylistOptionsSheet = false
@@ -1163,7 +1163,7 @@ fun PlaylistDetailScreen(
                             showDeleteConfirmation = false
                         }
                     ) {
-                        Text(stringResource(R.string.delete_action), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.action_delete), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 },
                 dismissButton = {

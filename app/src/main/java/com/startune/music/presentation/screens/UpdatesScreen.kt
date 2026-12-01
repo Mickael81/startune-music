@@ -191,7 +191,7 @@ fun UpdatesScreen(
                                     OutlinedButton(
                                         onClick = { viewModel.dismissPendingUpdate(false) },
                                         modifier = Modifier.fillMaxWidth()
-                                    ) { Text(stringResource(R.string.updates_action_dismiss)) }
+                                    ) { Text(stringResource(R.string.dismiss)) }
                                 }
                                 is AppUpdateManager.DownloadState.Failed -> {
                                     Button(onClick = ::checkNow, modifier = Modifier.fillMaxWidth()) {
@@ -200,7 +200,7 @@ fun UpdatesScreen(
                                     OutlinedButton(
                                         onClick = { viewModel.dismissPendingUpdate(false) },
                                         modifier = Modifier.fillMaxWidth()
-                                    ) { Text(stringResource(R.string.updates_action_dismiss)) }
+                                    ) { Text(stringResource(R.string.dismiss)) }
                                 }
                                 AppUpdateManager.DownloadState.Idle -> {
                                     if (isChecking) {

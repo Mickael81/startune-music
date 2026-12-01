@@ -237,7 +237,7 @@ fun QuickFillContent(
                             contentPadding = PaddingValues(horizontal = 16.dp),
                             modifier = Modifier.fillMaxHeight()
                         ) {
-                            Text(stringResource(R.string.presentation_batch_b_clear), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stringResource(R.string.cache_clear), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                     Spacer(modifier = Modifier.weight(1f))
@@ -282,7 +282,7 @@ fun QuickFillContent(
                         .height(44.dp)
                 ) {
                     Text(
-                        text = if (step == 0) stringResource(R.string.cd_next_step)
+                        text = if (step == 0) stringResource(R.string.action_queue_next)
                         else stringResource(R.string.presentation_batch_b_quick_fill),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
@@ -314,7 +314,7 @@ fun GenreValidatorContent(
     val addCustomGenreTitle = stringResource(R.string.presentation_batch_b_add_custom_genre_title)
     val genreNameLabel = stringResource(R.string.presentation_batch_b_genre_name_label)
     val selectIconLabel = stringResource(R.string.presentation_batch_b_select_icon)
-    val addLabel = stringResource(R.string.presentation_batch_b_add)
+    val addLabel = stringResource(R.string.song_picker_action_add)
 
     val gridState = rememberLazyGridState()
     val allGenres = remember(customGenres) {

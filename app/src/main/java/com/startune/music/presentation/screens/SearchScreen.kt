@@ -212,7 +212,7 @@ fun SearchScreen(
     val searchBottomPadding = paddingValues.calculateBottomPadding() + 38.dp +
         if (stablePlayerState.currentSong != null) MiniPlayerHeight else 0.dp
     val allSongs by playerViewModel.allSongsFlow.collectAsStateWithLifecycle()
-    val queueRecentlyAdded = stringResource(R.string.presentation_batch_b_queue_recently_added)
+    val queueRecentlyAdded = stringResource(R.string.recently_added_title)
     val recentlyAddedSongs = remember(allSongs) {
         allSongs.sortedByDescending { it.dateAdded }.take(SearchRecentlyAddedPreviewLimit).toImmutableList()
     }
@@ -241,7 +241,7 @@ fun SearchScreen(
     val favoritesToRevisitQueue = remember(favoritesToRevisitSongs) {
         favoritesToRevisitSongs.map { it.song }.toImmutableList()
     }
-    val queueFreshFinds = stringResource(R.string.presentation_batch_b_queue_fresh_finds)
+    val queueFreshFinds = stringResource(R.string.fresh_finds_title)
     val freshFindsSongs = remember(allSongs, playbackHistory) {
         val playCounts = playbackHistory.groupingBy { it.songId }.eachCount()
         val lastPlayed = playbackHistory.groupBy { it.songId }
@@ -376,7 +376,7 @@ fun SearchScreen(
                                 leadingIcon = {
                                     Icon(
                                         imageVector = Icons.Rounded.Search,
-                                        contentDescription = stringResource(R.string.cd_search_icon),
+                                        contentDescription = stringResource(R.string.search),
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(24.dp)
                                     )
@@ -429,7 +429,7 @@ fun SearchScreen(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.rounded_settings_24),
-                        contentDescription = stringResource(R.string.presentation_batch_d_open_settings_cd)
+                        contentDescription = stringResource(R.string.settings_top_bar_title)
                     )
                 }
             }
@@ -1823,7 +1823,7 @@ fun SearchFilterChip(
         if (selected) {
             Icon(
                 painter = painterResource(R.drawable.rounded_check_circle_24),
-                contentDescription = stringResource(R.string.presentation_batch_g_cd_selected),
+                contentDescription = stringResource(R.string.color_scheme_selected),
                 modifier = Modifier.size(FilterChipDefaults.IconSize)
             )
             Spacer(Modifier.width(8.dp))
@@ -1833,10 +1833,10 @@ fun SearchFilterChip(
 }
 
 private fun searchFilterLabelRes(filterType: SearchFilterType): Int = when (filterType) {
-    SearchFilterType.ALL -> R.string.search_filter_all
-    SearchFilterType.SONGS -> R.string.library_tab_songs
+    SearchFilterType.ALL -> R.string.licenses_tab_all
+    SearchFilterType.SONGS -> R.string.artist_songs_title
     SearchFilterType.ALBUMS -> R.string.library_tab_albums
-    SearchFilterType.ARTISTS -> R.string.library_tab_artists
-    SearchFilterType.PLAYLISTS -> R.string.library_tab_playlists
+    SearchFilterType.ARTISTS -> R.string.mix_artists_label
+    SearchFilterType.PLAYLISTS -> R.string.backup_section_playlists_label
     SearchFilterType.LYRICS -> R.string.lyrics
 }

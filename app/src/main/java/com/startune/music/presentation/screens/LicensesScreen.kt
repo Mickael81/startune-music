@@ -121,7 +121,7 @@ private enum class LicenseTab(
     val category: LicenseCategory?,
 ) {
     ALL(R.string.licenses_tab_all, Icons.Rounded.Category, null),
-    LIBRARIES(R.string.licenses_tab_libraries, Icons.Rounded.Code, LicenseCategory.LIBRARIES),
+    LIBRARIES(R.string.dash_libraries_title, Icons.Rounded.Code, LicenseCategory.LIBRARIES),
     FONTS(R.string.licenses_tab_fonts, Icons.Rounded.FontDownload, LicenseCategory.FONTS),
     CONTRIBUTORS(R.string.licenses_tab_contributors, Icons.Rounded.Groups, LicenseCategory.CONTRIBUTORS),
     DATA(R.string.licenses_tab_data, Icons.Rounded.Dataset, LicenseCategory.DATA),
@@ -412,7 +412,7 @@ fun LicensesScreen(
                                     IconButton(onClick = { searchQuery = "" }) {
                                         Icon(
                                             imageVector = Icons.Rounded.Clear,
-                                            contentDescription = stringResource(R.string.licenses_cd_clear_search),
+                                            contentDescription = stringResource(R.string.cd_clear_search_query),
                                         )
                                     }
                                 }
@@ -689,7 +689,7 @@ private fun LicenseDetailDialog(
                         IconButton(onClick = onDismiss) {
                             Icon(
                                 imageVector = Icons.Rounded.Close,
-                                contentDescription = stringResource(R.string.licenses_cd_close),
+                                contentDescription = stringResource(R.string.cd_close),
                                 tint = MaterialTheme.colorScheme.onSurface,
                             )
                         }
