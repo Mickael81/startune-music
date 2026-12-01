@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Album titles now scroll when they are too long to fit, in lists and on detail screens.
 - The add-to-playlist picker now offers a grid view with checkboxes.
 - On wide screens the Your Mix header and album collage now sit side by side.
+- Jump Back In artist artwork now fills the 64dp slot flush with the card corners instead of showing as a circle.
 
 ## [2.0.1] - 2026-11-24
 

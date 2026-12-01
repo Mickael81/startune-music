@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MusicNote
@@ -50,8 +49,8 @@ import kotlinx.collections.immutable.ImmutableList
  * playlists, and mixes, as horizontal cards in a 2x2 grid, like Spotify.
  * The section is hidden entirely until the first entity has been recorded.
  *
- * The artwork follows the entity type: an album shows its square cover, an
- * artist shows a circle, a playlist or mix shows its custom cover when it has
+ * The artwork fills the 64dp left slot flush with the card corners across
+ * albums, artists, playlists, and mixes; a playlist or mix shows its custom cover when it has
  * one and a 2x2 grid of its songs' album art otherwise. The card of the
  * entity the player is currently playing from is highlighted like a playing
  * track: its corners round out and its colors move to the primary container.
@@ -177,7 +176,7 @@ private fun JumpBackInArtwork(
                         model = item.artworkUri,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize().clip(CircleShape)
+                        modifier = Modifier.fillMaxSize()
                     )
                 } else {
                     JumpBackInFallbackTile(
