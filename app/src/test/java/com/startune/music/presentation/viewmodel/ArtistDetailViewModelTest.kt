@@ -3,11 +3,14 @@ package com.startune.music.presentation.viewmodel
 import androidx.lifecycle.SavedStateHandle
 import com.google.common.truth.Truth.assertThat
 import com.startune.music.MainCoroutineExtension
+import com.startune.music.data.lastfm.LastFmRepository
 import com.startune.music.data.model.Artist
 import com.startune.music.data.model.Song
+import com.startune.music.data.musicbrainz.MusicBrainzRepository
 import com.startune.music.data.preferences.UserPreferencesRepository
 import com.startune.music.data.repository.ArtistImageRepository
 import com.startune.music.data.repository.MusicRepository
+import com.startune.music.data.stats.PlaybackStatsRepository
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -18,6 +21,13 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
 
+/**
+ * Tests what ArtistDetailViewModel actually does in main: buildAlbumSections
+ * grouping and ordering, the primary/featured-on partition, and removing a
+ * song from a section. The collapsible album sections from upstream were
+ * deliberately not wired (no albumsCollapsedByDefault state, no expansion
+ * overrides), so this file does not test them.
+ */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ArtistDetailViewModelTest {
 
@@ -25,7 +35,7 @@ class ArtistDetailViewModelTest {
     @RegisterExtension
     val mainCoroutineExtension = MainCoroutineExtension(UnconfinedTestDispatcher())
 
-    private val collapsedByDefault = MutableStateFlow(true)
+    private val groupLocalAlbumsByTitle = MutableStateFlow(false)
 
     private val artistSongs = MutableStateFlow(
         album(10L, "Morning Static", 2019) + album(20L, "Low Tide", 2021) + album(30L, "Neon Ritual", 2023)
@@ -41,123 +51,116 @@ class ArtistDetailViewModelTest {
     }
 
     private val userPreferencesRepository = mockk<UserPreferencesRepository> {
-        every { artistAlbumsCollapsedByDefaultFlow } returns collapsedByDefault
-        every { groupLocalAlbumsByTitleFlow } returns flowOf(false)
+        every { groupLocalAlbumsByTitleFlow } returns groupLocalAlbumsByTitle
     }
 
+    private val lastFmRepository = mockk<LastFmRepository>(relaxed = true)
+    private val musicBrainzRepository = mockk<MusicBrainzRepository>(relaxed = true)
+    private val playbackStatsRepository = mockk<PlaybackStatsRepository>(relaxed = true)
+
     @Test
-    fun `loaded state carries the collapsed default together with the album sections`() {
+    fun `loaded state builds album sections newest first`() {
         val viewModel = createViewModel()
 
         val state = viewModel.uiState.value
         assertThat(state.isLoading).isFalse()
+        assertThat(state.artist?.name).isEqualTo("Aurora Fields")
         assertThat(state.albumSections.map { it.title })
             .containsExactly("Neon Ritual", "Low Tide", "Morning Static")
             .inOrder()
-        assertThat(state.albumsCollapsedByDefault).isTrue()
-        assertThat(viewModel.albumExpansionOverrides.value).isEmpty()
+        assertThat(state.songs).hasSize(9)
+        assertThat(state.popularTracks).hasSize(5)
     }
 
     @Test
-    fun `albums start expanded while the collapsed default is off`() {
-        collapsedByDefault.value = false
+    fun `grouping local albums by title merges same-id albums with different title casing`() {
+        groupLocalAlbumsByTitle.value = true
+        artistSongs.value = album(20L, "Low Tide", 2021) + album(20L, "low tide", 2021)
 
         val viewModel = createViewModel()
 
-        assertThat(viewModel.uiState.value.albumsCollapsedByDefault).isFalse()
+        val sections = viewModel.uiState.value.albumSections
+        assertThat(sections).hasSize(1)
+        assertThat(sections.single().songs).hasSize(6)
     }
 
     @Test
-    fun `changing the setting does not re-fold a page that is already open`() {
+    fun `grouping by title off keeps same-id albums with different title casing separate`() {
+        artistSongs.value = album(20L, "Low Tide", 2021) + album(20L, "low tide", 2021)
+
         val viewModel = createViewModel()
 
-        collapsedByDefault.value = false
-        artistSongs.value = artistSongs.value.dropLast(1)
-
-        assertThat(viewModel.uiState.value.albumsCollapsedByDefault).isTrue()
+        val sections = viewModel.uiState.value.albumSections
+        assertThat(sections).hasSize(2)
+        assertThat(sections.map { it.title }).containsExactly("Low Tide", "low tide")
     }
 
     @Test
-    fun `toggling one album records only that album`() {
+    fun `albums the artist only features on land in featured-on sections`() {
+        artistSongs.value = artistSongs.value + album(40L, "Guest Spot", 2022, albumArtist = "Somebody Else")
+
         val viewModel = createViewModel()
-        val lowTide = viewModel.sectionKey("Low Tide")
 
-        viewModel.setAlbumSectionExpanded(lowTide, expanded = true)
-
-        assertThat(viewModel.albumExpansionOverrides.value).containsExactly(lowTide, true)
+        assertThat(viewModel.uiState.value.albumSections.map { it.title }).doesNotContain("Guest Spot")
+        assertThat(viewModel.uiState.value.featuredOnSections.map { it.title }).containsExactly("Guest Spot")
     }
 
     @Test
-    fun `collapse all and expand all set every album`() {
+    fun `removing the last song of an album drops the section`() {
         val viewModel = createViewModel()
-        val keys = viewModel.uiState.value.albumSections.map { it.collapseKey() }
-
-        viewModel.setAllAlbumSectionsExpanded(true)
-        assertThat(viewModel.albumExpansionOverrides.value).isEqualTo(keys.associateWith { true })
-
-        viewModel.setAlbumSectionExpanded(keys.first(), expanded = false)
-        viewModel.setAllAlbumSectionsExpanded(false)
-        assertThat(viewModel.albumExpansionOverrides.value).isEqualTo(keys.associateWith { false })
-    }
-
-    @Test
-    fun `removing the last song of an album drops its expansion choice`() {
-        val viewModel = createViewModel()
-        val morningStatic = viewModel.sectionKey("Morning Static")
-        val lowTide = viewModel.sectionKey("Low Tide")
-        viewModel.setAllAlbumSectionsExpanded(true)
 
         artistSongs.value.filter { it.albumId == 10L }.forEach { viewModel.removeSongFromAlbumSection(it.id) }
 
-        assertThat(viewModel.uiState.value.albumSections.map { it.title }).doesNotContain("Morning Static")
-        assertThat(viewModel.albumExpansionOverrides.value).doesNotContainKey(morningStatic)
-        assertThat(viewModel.albumExpansionOverrides.value).containsEntry(lowTide, true)
+        val state = viewModel.uiState.value
+        assertThat(state.albumSections.map { it.title }).containsExactly("Neon Ritual", "Low Tide")
+        assertThat(state.songs).hasSize(6)
     }
 
     @Test
-    fun `a library update keeps the choices of albums that are still there`() {
+    fun `removing one song keeps the section with the rest`() {
         val viewModel = createViewModel()
-        val neonRitual = viewModel.sectionKey("Neon Ritual")
-        val lowTide = viewModel.sectionKey("Low Tide")
-        viewModel.setAlbumSectionExpanded(neonRitual, expanded = true)
-        viewModel.setAlbumSectionExpanded(lowTide, expanded = true)
+        val removed = artistSongs.value.first { it.albumId == 20L }
 
-        artistSongs.value = artistSongs.value.filterNot { it.albumId == 30L }
+        viewModel.removeSongFromAlbumSection(removed.id)
 
-        assertThat(viewModel.albumExpansionOverrides.value).containsExactly(lowTide, true)
+        val lowTide = viewModel.uiState.value.albumSections.first { it.title == "Low Tide" }
+        assertThat(lowTide.songs).hasSize(2)
+        assertThat(viewModel.uiState.value.songs).hasSize(8)
     }
 
     private fun createViewModel() = ArtistDetailViewModel(
         context = mockk(relaxed = true),
         musicRepository = musicRepository,
+        lastFmRepository = lastFmRepository,
+        musicBrainzRepository = musicBrainzRepository,
         artistImageRepository = artistImageRepository,
         userPreferencesRepository = userPreferencesRepository,
+        playbackStatsRepository = playbackStatsRepository,
         themeStateHolder = mockk(relaxed = true),
         savedStateHandle = SavedStateHandle(mapOf("artistId" to ArtistId.toString()))
     )
 
-    private fun ArtistDetailViewModel.sectionKey(title: String): String =
-        uiState.value.albumSections.first { it.title == title }.collapseKey()
-
-    private fun album(albumId: Long, title: String, year: Int): List<Song> = (1..3).map { track ->
-        Song(
-            id = "$albumId-$track",
-            title = "$title $track",
-            artist = "Aurora Fields",
-            artistId = ArtistId,
-            album = title,
-            albumId = albumId,
-            path = "/music/$albumId-$track.mp3",
-            contentUriString = "content://media/external/audio/media/$albumId$track",
-            albumArtUriString = null,
-            duration = 180_000L,
-            trackNumber = track,
-            year = year,
-            mimeType = "audio/mpeg",
-            bitrate = 320_000,
-            sampleRate = 44_100
-        )
-    }
+    private fun album(albumId: Long, title: String, year: Int, albumArtist: String? = null): List<Song> =
+        (1..3).map { track ->
+            Song(
+                id = "$albumId-$track",
+                title = "$title $track",
+                artist = "Aurora Fields",
+                artistId = ArtistId,
+                album = title,
+                albumId = albumId,
+                albumArtist = albumArtist,
+                path = "/music/$albumId-$track.mp3",
+                contentUriString = "content://media/external/audio/media/$albumId$track",
+                albumArtUriString = null,
+                duration = 180_000L,
+                trackNumber = track,
+                year = year,
+                mimeType = "audio/mpeg",
+                bitrate = 320_000,
+                sampleRate = 44_100
+            )
+        }
 
     private companion object {
         const val ArtistId = 1L
