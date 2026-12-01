@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Long song, artist, playlist and folder titles now scroll instead of cutting off with an ellipsis in lists, the queue, search results and Home cards, and artist, mix, genre and artist list top bars scroll long titles when collapsed.
 - Playing from the Home lists now shows where the song came from under Now Playing, with For You Mix, Top Songs, Recently Played, Forgotten Favorites and Fresh finds as sources, and tapping the Top Songs or Recently Played source opens that list.
 - The add-to-playlist picker now switches to grid view when the grid button is tapped, and a selected playlist shows only the checkbox instead of a checkbox plus a check circle.
+- The search bar on the Search page now lines up with the content below it at 20.dp on both sides, and the search results list and filter chips use the same 20.dp inset.
 - Album titles now scroll when they are too long to fit, in lists and on detail screens.
 - The add-to-playlist picker now offers a grid view with checkboxes.
 - On wide screens the Your Mix header and album collage now sit side by side.
