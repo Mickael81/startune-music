@@ -46,6 +46,8 @@ class JellyfinRepositoryUnifiedSyncTest {
 
     private fun repository(): JellyfinRepository {
         every { userPreferencesRepository.jellyfinSyncFavoritesFlow } returns flowOf(false)
+        every { userPreferencesRepository.unsplitArtistsFlow } returns flowOf(emptyList())
+        every { userPreferencesRepository.caseSensitiveArtistsFlow } returns flowOf(false)
         coEvery { favoritesDao.getFavoriteSongIdsOnce() } returns emptyList()
         coEvery { musicDao.getAllJellyfinSongIds() } returns emptyList()
         coEvery { musicDao.getJellyfinSongCount() } answers { unifiedSongCount }

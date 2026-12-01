@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - About now lists all maintainers and shows an offline Contributors section with GitHub contributors and Crowdin translators.
+- Fixed Navidrome artwork URIs being treated as local media.
 - Fixed the search bar width alignment and bottom spacing on the Search screen.
 - Fixed the contributors workflow so it can read the Crowdin credentials from the main environment and fill the Contributors list.
 - Removed the app rebrand dialog and its strings, and replaced the remaining PixelPlayerOSS name with Startune Music in translations.
