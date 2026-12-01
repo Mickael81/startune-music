@@ -81,6 +81,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.startune.music.R
 import com.startune.music.data.model.Song
+import com.startune.music.data.model.PlaybackSource
 import com.startune.music.data.model.PlayedEntityType
 import com.startune.music.data.preferences.CollagePattern
 import com.startune.music.data.stats.StatsTimeRange
@@ -140,7 +141,8 @@ private const val HomeScrollRestoreGraceMillis = 1_500L
 private data class HomeSongOptions(
     val song: Song,
     val queueSongs: ImmutableList<Song>,
-    val queueName: String
+    val queueName: String,
+    val playbackSource: PlaybackSource? = null
 )
 
 @androidx.annotation.OptIn(UnstableApi::class)
@@ -180,6 +182,8 @@ fun HomeScreen(
         homeTopTracks.mapNotNull { byId[it.songId] }.toImmutableList()
     }
     val topTracksQueueName = stringResource(R.string.top_songs_queue_name)
+    val forYouMixName = stringResource(R.string.mix_for_you_title)
+    val forYouMixSource = PlaybackSource.Mix(MixIds.FOR_YOU, forYouMixName)
     val lifecycleOwner = LocalLifecycleOwner.current
 
     val usesFallbackHomeMix = remember(curatedYourMixSongs, dailyMixSongs) {
@@ -516,12 +520,13 @@ fun HomeScreen(
                                         },
                                         onPlayShuffled = {
                                             if (usesFallbackHomeMix) {
-                                                playerViewModel.shuffleAllSongs(queueName = "For You Mix")
+                                                playerViewModel.shuffleAllSongs(queueName = "For You Mix", playbackSource = forYouMixSource)
                                             } else {
                                                 playerViewModel.playSongsShuffled(
                                                     songsToPlay = yourMixSongs,
                                                     queueName = "For You Mix",
                                                     startAtZero = true,
+                                                    playbackSource = forYouMixSource,
                                                 )
                                             }
                                         }
@@ -535,13 +540,13 @@ fun HomeScreen(
                                         height = 290.dp,
                                         pattern = activePattern,
                                         onSongLongClick = { song ->
-                                            songForOptions = HomeSongOptions(song, yourMixSongs, "For You Mix")
+                                            songForOptions = HomeSongOptions(song, yourMixSongs, "For You Mix", forYouMixSource)
                                         },
                                         onSongClick = { song ->
                                             if (usesFallbackHomeMix) {
-                                                playerViewModel.showAndPlaySongFromLibrary(song, queueName = "For You Mix")
+                                                playerViewModel.showAndPlaySongFromLibrary(song, queueName = "For You Mix", playbackSource = forYouMixSource)
                                             } else {
-                                                playerViewModel.showAndPlaySong(song, yourMixSongs, "For You Mix")
+                                                playerViewModel.showAndPlaySong(song, yourMixSongs, "For You Mix", playbackSource = forYouMixSource)
                                             }
                                         }
                                     )
@@ -561,12 +566,13 @@ fun HomeScreen(
                                 },
                                 onPlayShuffled = {
                                     if (usesFallbackHomeMix) {
-                                        playerViewModel.shuffleAllSongs(queueName = "For You Mix")
+                                        playerViewModel.shuffleAllSongs(queueName = "For You Mix", playbackSource = forYouMixSource)
                                     } else {
                                         playerViewModel.playSongsShuffled(
                                             songsToPlay = yourMixSongs,
                                             queueName = "For You Mix",
                                             startAtZero = true,
+                                            playbackSource = forYouMixSource,
                                         )
                                     }
                                 }
@@ -598,13 +604,13 @@ fun HomeScreen(
                                 pattern = activePattern,
                                 onSongClick = { song ->
                                     if (usesFallbackHomeMix) {
-                                        playerViewModel.showAndPlaySongFromLibrary(song, queueName = "For You Mix")
+                                        playerViewModel.showAndPlaySongFromLibrary(song, queueName = "For You Mix", playbackSource = forYouMixSource)
                                     } else {
-                                        playerViewModel.showAndPlaySong(song, yourMixSongs, "For You Mix")
+                                        playerViewModel.showAndPlaySong(song, yourMixSongs, "For You Mix", playbackSource = forYouMixSource)
                                     }
                                 },
                                 onSongLongClick = { song ->
-                                    songForOptions = HomeSongOptions(song, yourMixSongs, "For You Mix")
+                                    songForOptions = HomeSongOptions(song, yourMixSongs, "For You Mix", forYouMixSource)
                                 }
                             )
                         }
@@ -623,11 +629,12 @@ fun HomeScreen(
                                     playerViewModel.playSongs(
                                         songsToPlay = topTrackSongs,
                                         startSong = song,
-                                        queueName = topTracksQueueName
+                                        queueName = topTracksQueueName,
+                                        playbackSource = PlaybackSource.TopSongs(topTracksQueueName)
                                     )
                                 },
                                 onMoreOptionsClick = { song ->
-                                    songForOptions = HomeSongOptions(song, topTrackSongs, topTracksQueueName)
+                                    songForOptions = HomeSongOptions(song, topTrackSongs, topTracksQueueName, PlaybackSource.TopSongs(topTracksQueueName))
                                 },
                                 onOpenAllClick = {
                                     navController.navigateSafely(Screen.TopTracks.route)
@@ -648,12 +655,13 @@ fun HomeScreen(
                                         playerViewModel.playSongs(
                                             songsToPlay = recentlyPlayedQueue,
                                             startSong = song,
-                                            queueName = recentlyPlayedQueueName
+                                            queueName = recentlyPlayedQueueName,
+                                            playbackSource = PlaybackSource.RecentlyPlayed(recentlyPlayedQueueName)
                                         )
                                     }
                                 },
                                 onSongLongClick = { song ->
-                                    songForOptions = HomeSongOptions(song, recentlyPlayedQueue, recentlyPlayedQueueName)
+                                    songForOptions = HomeSongOptions(song, recentlyPlayedQueue, recentlyPlayedQueueName, PlaybackSource.RecentlyPlayed(recentlyPlayedQueueName))
                                 },
                                 onOpenAllClick = {
                                     navController.navigateSafely(Screen.RecentlyPlayed.route)
@@ -707,11 +715,12 @@ fun HomeScreen(
 
         }
     }
-    songForOptions?.let { (song, queueSongs, queueName) ->
+    songForOptions?.let { (song, queueSongs, queueName, playbackSource) ->
         RecentlyPlayedSongOptionsSheet(
             song = song,
             queueSongs = queueSongs,
             queueName = queueName,
+            playbackSource = playbackSource,
             playerViewModel = playerViewModel,
             onDismiss = { songForOptions = null },
             onSongDeleted = { deletedSong ->

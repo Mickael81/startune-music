@@ -14,6 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import com.startune.music.R
+import com.startune.music.data.model.PlaybackSource
 import com.startune.music.data.model.Song
 import com.startune.music.presentation.viewmodel.PlayerViewModel
 import com.startune.music.presentation.viewmodel.PlaylistViewModel
@@ -31,6 +32,7 @@ fun RecentlyPlayedSongOptionsSheet(
     song: Song,
     queueSongs: ImmutableList<Song>,
     queueName: String,
+    playbackSource: PlaybackSource? = null,
     playerViewModel: PlayerViewModel,
     onDismiss: () -> Unit,
     onSongDeleted: (Song) -> Unit,
@@ -64,7 +66,8 @@ fun RecentlyPlayedSongOptionsSheet(
                 playerViewModel.playSongs(
                     songsToPlay = queueSongs,
                     startSong = sheetSong,
-                    queueName = queueName
+                    queueName = queueName,
+                    playbackSource = playbackSource
                 )
             } else {
                 playerViewModel.showAndPlaySong(sheetSong)

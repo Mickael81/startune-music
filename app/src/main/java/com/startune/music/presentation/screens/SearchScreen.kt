@@ -494,7 +494,8 @@ fun SearchScreen(
                                         playerViewModel.playSongs(
                                             songsToPlay = favoritesToRevisitQueue,
                                             startSong = song,
-                                            queueName = queueFavoritesToRevisit
+                                            queueName = queueFavoritesToRevisit,
+                                            playbackSource = PlaybackSource.ForgottenFavorites(queueFavoritesToRevisit)
                                         )
                                     }
                                 },
@@ -504,7 +505,8 @@ fun SearchScreen(
                                         playerViewModel.playSongs(
                                             songsToPlay = favoritesToRevisitQueue,
                                             startSong = favoritesToRevisitQueue.first(),
-                                            queueName = queueFavoritesToRevisit
+                                            queueName = queueFavoritesToRevisit,
+                                            playbackSource = PlaybackSource.ForgottenFavorites(queueFavoritesToRevisit)
                                         )
                                     }
                                 },
@@ -520,7 +522,8 @@ fun SearchScreen(
                                         playerViewModel.playSongs(
                                             songsToPlay = freshFindsQueue,
                                             startSong = song,
-                                            queueName = queueFreshFinds
+                                            queueName = queueFreshFinds,
+                                            playbackSource = PlaybackSource.FreshFinds(queueFreshFinds)
                                         )
                                     }
                                 },
@@ -530,7 +533,8 @@ fun SearchScreen(
                                         playerViewModel.playSongs(
                                             songsToPlay = freshFindsQueue,
                                             startSong = freshFindsQueue.first(),
-                                            queueName = queueFreshFinds
+                                            queueName = queueFreshFinds,
+                                            playbackSource = PlaybackSource.FreshFinds(queueFreshFinds)
                                         )
                                     }
                                 },

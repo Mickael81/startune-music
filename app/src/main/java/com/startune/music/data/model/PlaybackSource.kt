@@ -19,6 +19,11 @@ enum class PlayedEntityType {
  * [historyType], [historyId] and [historyName] are the play-history row for the source.
  * They are null for [Search]: a search is not an entity that can be jumped back into,
  * so search plays are carried as the current source only and never written to history.
+ *
+ * The Home lists ([TopSongs], [RecentlyPlayed], [ForgottenFavorites], [FreshFinds])
+ * follow the same rule: they are lists, not entities, so they carry only a display name
+ * and are never written to history. They still show in the player's "From" line, and
+ * the two with a list screen ([TopSongs], [RecentlyPlayed]) can be opened from it.
  */
 sealed interface PlaybackSource {
     val historyType: PlayedEntityType?
@@ -53,5 +58,29 @@ sealed interface PlaybackSource {
         override val historyType = null
         override val historyId = null
         override val historyName = null
+    }
+
+    data class TopSongs(val name: String) : PlaybackSource {
+        override val historyType = null
+        override val historyId = null
+        override val historyName = name
+    }
+
+    data class RecentlyPlayed(val name: String) : PlaybackSource {
+        override val historyType = null
+        override val historyId = null
+        override val historyName = name
+    }
+
+    data class ForgottenFavorites(val name: String) : PlaybackSource {
+        override val historyType = null
+        override val historyId = null
+        override val historyName = name
+    }
+
+    data class FreshFinds(val name: String) : PlaybackSource {
+        override val historyType = null
+        override val historyId = null
+        override val historyName = name
     }
 }

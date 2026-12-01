@@ -679,6 +679,10 @@ class PlayerViewModel @Inject constructor(
     val playlistNavigationRequests = _playlistNavigationRequests.asSharedFlow()
     private val _mixNavigationRequests = MutableSharedFlow<String>(extraBufferCapacity = 1)
     val mixNavigationRequests = _mixNavigationRequests.asSharedFlow()
+    private val _topTracksNavigationRequests = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val topTracksNavigationRequests = _topTracksNavigationRequests.asSharedFlow()
+    private val _recentlyPlayedNavigationRequests = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val recentlyPlayedNavigationRequests = _recentlyPlayedNavigationRequests.asSharedFlow()
     private val _searchNavDoubleTapEvents = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val searchNavDoubleTapEvents = _searchNavDoubleTapEvents.asSharedFlow()
     
@@ -689,6 +693,8 @@ class PlayerViewModel @Inject constructor(
     private var artistNavigationJob: Job? = null
     private var playlistNavigationJob: Job? = null
     private var mixNavigationJob: Job? = null
+    private var topTracksNavigationJob: Job? = null
+    private var recentlyPlayedNavigationJob: Job? = null
     private var fullQueuePlaybackJob: Job? = null
     private var fullQueuePlaybackToken: Long = 0L
     private var directPlaybackJob: Job? = null
@@ -736,13 +742,15 @@ class PlayerViewModel @Inject constructor(
     fun showAndPlaySongFromLibrary(
         song: Song,
         queueName: String = context.getString(R.string.tab_library),
-        isVoluntaryPlay: Boolean = true
+        isVoluntaryPlay: Boolean = true,
+        playbackSource: PlaybackSource? = null
     ) {
         launchLatestFullQueuePlayback(
             song = song,
             queueName = queueName,
             isVoluntaryPlay = isVoluntaryPlay,
-            failureMessage = "Failed to build full library queue for songId=%s"
+            failureMessage = "Failed to build full library queue for songId=%s",
+            playbackSource = playbackSource
         ) {
             val sortOption = playerUiState.value.currentSongSortOption
             val storageFilter = currentEffectiveLibraryStorageFilter()
@@ -819,6 +827,7 @@ class PlayerViewModel @Inject constructor(
         queueName: String,
         isVoluntaryPlay: Boolean,
         failureMessage: String,
+        playbackSource: PlaybackSource? = null,
         sortedIdsProvider: suspend () -> List<Long>
     ) {
         cancelPendingFullQueuePlayback()
@@ -838,7 +847,8 @@ class PlayerViewModel @Inject constructor(
                     contextSongs = fullQueue.ifEmpty { listOf(song) },
                     queueName = queueName,
                     isVoluntaryPlay = isVoluntaryPlay,
-                    cancelPendingQueueBuild = false
+                    cancelPendingQueueBuild = false,
+                    playbackSource = playbackSource
                 )
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -856,7 +866,8 @@ class PlayerViewModel @Inject constructor(
                     contextSongs = fallbackQueue,
                     queueName = queueName,
                     isVoluntaryPlay = isVoluntaryPlay,
-                    cancelPendingQueueBuild = false
+                    cancelPendingQueueBuild = false,
+                    playbackSource = playbackSource
                 )
             }
         }
@@ -1472,13 +1483,16 @@ class PlayerViewModel @Inject constructor(
 
 
 
-    fun shuffleAllSongs(queueName: String = context.getString(R.string.queue_name_all_songs_shuffled)) {
+    fun shuffleAllSongs(
+        queueName: String = context.getString(R.string.queue_name_all_songs_shuffled),
+        playbackSource: PlaybackSource? = null
+    ) {
         Timber.tag("ShuffleDebug").d("shuffleAllSongs called.")
         
         viewModelScope.launch {
             val randomSongs = musicRepository.getRandomSongs(limit = SHUFFLE_ALL_SONG_LIMIT)
             if (randomSongs.isNotEmpty()) {
-                playSongsShuffled(randomSongs, queueName, startAtZero = true)
+                playSongsShuffled(randomSongs, queueName, startAtZero = true, playbackSource = playbackSource)
             }
         }
     }
@@ -2592,6 +2606,48 @@ class PlayerViewModel @Inject constructor(
             }
 
             _mixNavigationRequests.emit(mixId)
+        }
+    }
+
+    fun triggerTopTracksNavigationFromPlayer() {
+        val existingJob = topTracksNavigationJob
+        if (existingJob != null && existingJob.isActive) {
+            Timber.tag("TopTracksDebug").d("triggerTopTracksNavigationFromPlayer ignored; navigation already in progress")
+            return
+        }
+
+        topTracksNavigationJob?.cancel()
+        topTracksNavigationJob = viewModelScope.launch {
+            Timber.tag("TopTracksDebug").d("triggerTopTracksNavigationFromPlayer")
+            collapsePlayerSheet()
+
+            withTimeoutOrNull(900) {
+                awaitSheetState(PlayerSheetState.COLLAPSED)
+                awaitPlayerCollapse()
+            }
+
+            _topTracksNavigationRequests.emit(Unit)
+        }
+    }
+
+    fun triggerRecentlyPlayedNavigationFromPlayer() {
+        val existingJob = recentlyPlayedNavigationJob
+        if (existingJob != null && existingJob.isActive) {
+            Timber.tag("RecentlyPlayedDebug").d("triggerRecentlyPlayedNavigationFromPlayer ignored; navigation already in progress")
+            return
+        }
+
+        recentlyPlayedNavigationJob?.cancel()
+        recentlyPlayedNavigationJob = viewModelScope.launch {
+            Timber.tag("RecentlyPlayedDebug").d("triggerRecentlyPlayedNavigationFromPlayer")
+            collapsePlayerSheet()
+
+            withTimeoutOrNull(900) {
+                awaitSheetState(PlayerSheetState.COLLAPSED)
+                awaitPlayerCollapse()
+            }
+
+            _recentlyPlayedNavigationRequests.emit(Unit)
         }
     }
 

@@ -60,7 +60,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavController
 import com.startune.music.R
-import com.startune.music.ui.theme.onColorFor
+import com.startune.music.data.model.PlaybackSource
 import com.startune.music.data.model.Song
 import com.startune.music.data.stats.StatsTimeRange
 import com.startune.music.presentation.components.MiniPlayerHeight
@@ -73,6 +73,7 @@ import com.startune.music.presentation.components.subcomps.SelectionCountPill
 import androidx.compose.ui.zIndex
 import com.startune.music.presentation.components.subcomps.EnhancedSongListItem
 import com.startune.music.presentation.navigation.Screen
+import com.startune.music.ui.theme.onColorFor
 import com.startune.music.presentation.model.RecentlyPlayedSongUiModel
 import com.startune.music.presentation.model.collectRecentlyPlayedSongIds
 import com.startune.music.presentation.model.firstRecentlyPlayedRangeWithActivity
@@ -361,7 +362,8 @@ fun RecentlyPlayedScreen(
                                         playerViewModel.playSongs(
                                             songsToPlay = queueSongs,
                                             startSong = item.song,
-                                            queueName = queueRecentlyPlayed
+                                            queueName = queueRecentlyPlayed,
+                                            playbackSource = PlaybackSource.RecentlyPlayed(queueRecentlyPlayed)
                                         )
                                     }
                                 },
@@ -442,7 +444,7 @@ fun RecentlyPlayedScreen(
                 },
                 onPlaySong = {
                     if (queueSongs.isNotEmpty()) {
-                        playerViewModel.playSongs(queueSongs, song, queueRecentlyPlayed)
+                        playerViewModel.playSongs(queueSongs, song, queueRecentlyPlayed, playbackSource = PlaybackSource.RecentlyPlayed(queueRecentlyPlayed))
                     }
                     showSongInfoBottomSheet = false
                 },

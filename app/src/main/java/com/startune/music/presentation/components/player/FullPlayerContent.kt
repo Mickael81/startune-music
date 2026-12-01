@@ -752,8 +752,11 @@ fun FullPlayerContent(
                                     // type and a muted color so it reads as a sub-label, never as
                                     // a second title. Tapping it opens the source's detail, and a
                                     // name too long for the bar scrolls instead of cutting off.
-                                    // Hidden when the queue has no entity source (search plays
-                                    // and restored queues carry no name).
+                                    // Hidden when the queue has no source name (search plays
+                                    // and restored queues carry no name). Home lists carry a
+                                    // name but no entity, so they show here without a Jump Back
+                                    // In card; Forgotten Favorites and Fresh finds have no list
+                                    // screen, so tapping them does nothing.
                                     val fromSource = currentPlaybackSource
                                     val fromName = fromSource?.historyName
                                     if (fromName != null && fromSource != null) {
@@ -767,6 +770,10 @@ fun FullPlayerContent(
                                                         is PlaybackSource.Playlist -> playerViewModel.triggerPlaylistNavigationFromPlayer(fromSource.playlistId)
                                                         is PlaybackSource.Mix -> playerViewModel.triggerMixNavigationFromPlayer(fromSource.mixId)
                                                         is PlaybackSource.Search -> Unit
+                                                        is PlaybackSource.TopSongs -> playerViewModel.triggerTopTracksNavigationFromPlayer()
+                                                        is PlaybackSource.RecentlyPlayed -> playerViewModel.triggerRecentlyPlayedNavigationFromPlayer()
+                                                        is PlaybackSource.ForgottenFavorites -> Unit
+                                                        is PlaybackSource.FreshFinds -> Unit
                                                     }
                                                 }
                                                 .basicMarquee(

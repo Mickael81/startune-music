@@ -65,6 +65,8 @@ import com.startune.music.presentation.components.scoped.PlayerAlbumNavigationEf
 import com.startune.music.presentation.components.scoped.PlayerArtistNavigationEffect
 import com.startune.music.presentation.components.scoped.PlayerMixNavigationEffect
 import com.startune.music.presentation.components.scoped.PlayerPlaylistNavigationEffect
+import com.startune.music.presentation.components.scoped.PlayerRecentlyPlayedNavigationEffect
+import com.startune.music.presentation.components.scoped.PlayerTopTracksNavigationEffect
 import com.startune.music.presentation.components.scoped.PlayerSheetPredictiveBackHandler
 import com.startune.music.presentation.components.scoped.QueuePredictiveBackHandler
 import com.startune.music.presentation.components.scoped.QueueSheetRuntimeEffects
@@ -301,6 +303,18 @@ fun UnifiedPlayerSheetV2(
         playerViewModel = playerViewModel
     )
     PlayerMixNavigationEffect(
+        navController = navController,
+        sheetCollapsedTargetY = sheetCollapsedTargetY,
+        sheetMotionController = sheetMotionController,
+        playerViewModel = playerViewModel
+    )
+    PlayerTopTracksNavigationEffect(
+        navController = navController,
+        sheetCollapsedTargetY = sheetCollapsedTargetY,
+        sheetMotionController = sheetMotionController,
+        playerViewModel = playerViewModel
+    )
+    PlayerRecentlyPlayedNavigationEffect(
         navController = navController,
         sheetCollapsedTargetY = sheetCollapsedTargetY,
         sheetMotionController = sheetMotionController,

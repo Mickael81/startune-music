@@ -53,6 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavController
 import com.startune.music.R
+import com.startune.music.data.model.PlaybackSource
 import com.startune.music.data.model.Song
 import com.startune.music.data.stats.StatsTimeRange
 import com.startune.music.presentation.components.MiniPlayerHeight
@@ -339,7 +340,8 @@ fun TopTracksScreen(
                                         playerViewModel.playSongs(
                                             songsToPlay = displaySongs,
                                             startSong = song,
-                                            queueName = queueTopTracks
+                                            queueName = queueTopTracks,
+                                            playbackSource = PlaybackSource.TopSongs(queueTopTracks)
                                         )
                                     }
                                 },
@@ -384,7 +386,8 @@ fun TopTracksScreen(
                         playerViewModel.playSongsShuffled(
                             songsToPlay = displaySongs,
                             queueName = queueTopTracks,
-                            startAtZero = true
+                            startAtZero = true,
+                            playbackSource = PlaybackSource.TopSongs(queueTopTracks)
                         )
                     },
                     shape = RoundedStarShape(sides = 8, curve = 0.05, rotation = 0f),
@@ -420,7 +423,7 @@ fun TopTracksScreen(
                 },
                 onPlaySong = {
                     if (displaySongs.isNotEmpty()) {
-                        playerViewModel.playSongs(displaySongs, song, queueTopTracks)
+                        playerViewModel.playSongs(displaySongs, song, queueTopTracks, playbackSource = PlaybackSource.TopSongs(queueTopTracks))
                     }
                     showSongInfoBottomSheet = false
                 },
