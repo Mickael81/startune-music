@@ -568,6 +568,7 @@ fun ArtistDetailListScreen(
                             onBackClick = { navController.popBackStack() },
                             expandedTitleEndPadding = if (view != ArtistDetailView.Tracks) 180.dp else 124.dp,
                             collapsedTitleEndPadding = if (view != ArtistDetailView.Tracks) 180.dp else 124.dp,
+                            marqueeCollapsedTitle = true,
                             actions = {
                                 Row(
                                     modifier = Modifier.padding(end = 12.dp),

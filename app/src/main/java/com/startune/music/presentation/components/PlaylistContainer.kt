@@ -528,12 +528,13 @@ fun PlaylistItem(
                     modifier = Modifier.padding(end = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
+                    AutoScrollingText(
                         text = playlist.name,
-                        style = MaterialTheme.typography.titleMedium.copy(fontFamily = RoundedSans),
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontFamily = RoundedSans,
+                            fontWeight = FontWeight.Bold
+                        ),
+                        gradientEdgeColor = containerColor,
                         modifier = Modifier.weight(1f, fill = false)
                     )
                 }
@@ -747,7 +748,9 @@ fun PlaylistGridItem(
                         text = playlist.name,
                         style = MaterialTheme.typography.titleMedium.copy(fontFamily = RoundedSans),
                         fontWeight = FontWeight.Bold,
+                        modifier = Modifier.albumTitleMarquee(),
                         maxLines = 1,
+                        softWrap = false,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(

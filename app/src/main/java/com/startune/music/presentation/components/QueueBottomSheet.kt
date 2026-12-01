@@ -1872,12 +1872,15 @@ fun SaveQueueAsPlaylistSheet(
                                 }
                                 Spacer(Modifier.width(16.dp))
                                 Column {
-                                    Text(song.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                    Text(
-                                        song.displayArtist,
+                                    AutoScrollingText(
+                                        text = song.title,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        gradientEdgeColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                                    )
+                                    AutoScrollingText(
+                                        text = song.displayArtist,
                                         style = MaterialTheme.typography.bodySmall,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
+                                        gradientEdgeColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                                     )
                                 }
                             }
@@ -2129,16 +2132,20 @@ fun QueuePlaylistSongItem(
                     Spacer(Modifier.width(16.dp))
 
                     Column(Modifier.weight(1f)) {
-                        Text(
-                            song.title, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            color = if (isCurrentSong) colors.primary else colors.onSurface,
-                            fontWeight = if (isCurrentSong) FontWeight.Bold else FontWeight.Normal,
-                            style = MaterialTheme.typography.bodyLarge
+                        AutoScrollingText(
+                            text = song.title,
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                color = if (isCurrentSong) colors.primary else colors.onSurface,
+                                fontWeight = if (isCurrentSong) FontWeight.Bold else FontWeight.Normal,
+                            ),
+                            gradientEdgeColor = colors.surfaceContainerHigh,
                         )
-                        Text(
-                            song.displayArtist, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = if (isCurrentSong) colors.primary.copy(alpha = 0.8f) else colors.onSurfaceVariant
+                        AutoScrollingText(
+                            text = song.displayArtist,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = if (isCurrentSong) colors.primary.copy(alpha = 0.8f) else colors.onSurfaceVariant
+                            ),
+                            gradientEdgeColor = colors.surfaceContainerHigh,
                         )
                     }
 

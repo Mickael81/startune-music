@@ -369,14 +369,7 @@ fun EnhancedSongListItem(
                     modifier = Modifier
                         .weight(1f)
                 ) {
-                    if (isHighlighted && !isSelectionMode) {
-                        AutoScrollingText(
-                            text = song.title,
-                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
-                            gradientEdgeColor = containerColor,
-                        )
-
-                    } else {
+                    if (isSelectionMode) {
                         Text(
                             text = song.title,
                             style = MaterialTheme.typography.bodyLarge,
@@ -385,15 +378,34 @@ fun EnhancedSongListItem(
                             color = contentColor,
                             overflow = TextOverflow.Ellipsis
                         )
+                    } else {
+                        AutoScrollingText(
+                            text = song.title,
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontWeight = FontWeight.SemiBold,
+                                color = contentColor
+                            ),
+                            gradientEdgeColor = containerColor,
+                        )
                     }
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = song.displayArtist,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = contentColor.copy(alpha = 0.7f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    if (isSelectionMode) {
+                        Text(
+                            text = song.displayArtist,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = contentColor.copy(alpha = 0.7f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    } else {
+                        AutoScrollingText(
+                            text = song.displayArtist,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = contentColor.copy(alpha = 0.7f)
+                            ),
+                            gradientEdgeColor = containerColor,
+                        )
+                    }
                 }
                 
                 val showPlayingIndicator = isCurrentSong && !isSelectionMode

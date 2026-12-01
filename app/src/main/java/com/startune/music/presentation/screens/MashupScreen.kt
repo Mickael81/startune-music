@@ -53,6 +53,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.common.util.UnstableApi
 import com.startune.music.R
 import com.startune.music.data.model.Song
+import com.startune.music.presentation.components.AutoScrollingText
 import com.startune.music.presentation.components.SmartImage
 import com.startune.music.presentation.viewmodel.DeckState
 import com.startune.music.presentation.viewmodel.MashupViewModel
@@ -335,8 +336,16 @@ private fun SongPickerItem(song: Song, onClick: () -> Unit) {
             modifier = Modifier.size(40.dp)
         )
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = song.title, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
-            Text(text = song.displayArtist, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+            AutoScrollingText(
+                text = song.title,
+                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
+                gradientEdgeColor = MaterialTheme.colorScheme.surface,
+            )
+            AutoScrollingText(
+                text = song.displayArtist,
+                style = MaterialTheme.typography.bodyMedium,
+                gradientEdgeColor = MaterialTheme.colorScheme.surface,
+            )
         }
     }
 }

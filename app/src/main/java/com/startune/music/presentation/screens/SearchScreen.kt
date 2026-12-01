@@ -112,6 +112,7 @@ import com.startune.music.presentation.components.subcomps.SelectionCountPill
 import androidx.compose.ui.zIndex
 import com.startune.music.presentation.viewmodel.PlayerViewModel
 import com.startune.music.ui.theme.LocalStartuneDarkTheme
+import com.startune.music.presentation.components.AutoScrollingText
 import com.startune.music.presentation.components.albumTitleMarquee
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.PlaylistPlay
@@ -802,11 +803,10 @@ fun SearchHistoryListItem(
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.width(12.dp))
-            Text(
+            AutoScrollingText(
                 text = item.query,
                 style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                gradientEdgeColor = MaterialTheme.colorScheme.surface,
             )
         }
         IconButton(onClick = { onHistoryDelete(item.query) }) {
@@ -1560,8 +1560,9 @@ fun SearchResultAlbumItem(
                 Text(
                     text = album.artist,
                     style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.albumTitleMarquee(),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    softWrap = false,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -1663,12 +1664,10 @@ fun SearchResultArtistItem(
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(
+                AutoScrollingText(
                     text = artist.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    gradientEdgeColor = MaterialTheme.colorScheme.surface,
                 )
                 Text(
                     text = formatSongCount(artist.songCount),
@@ -1760,12 +1759,10 @@ fun SearchResultPlaylistItem(
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(
+                AutoScrollingText(
                     text = playlist.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    gradientEdgeColor = MaterialTheme.colorScheme.surface,
                 )
                 Text(
                     text = formatSongCount(playlist.songIds.size),

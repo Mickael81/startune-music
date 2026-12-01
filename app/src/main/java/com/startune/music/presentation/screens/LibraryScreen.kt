@@ -248,6 +248,7 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.startune.music.presentation.components.AutoScrollingText
 import com.startune.music.presentation.components.AutoScrollingTextOnDemand
 import com.startune.music.presentation.screens.CreatePlaylistDialog
 import com.startune.music.presentation.components.PlaylistBottomSheet
@@ -3237,12 +3238,13 @@ fun FolderPlaylistItem(folder: MusicFolder, onClick: () -> Unit, customShape: Sh
             Spacer(modifier = Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    folder.name,
-                    style = MaterialTheme.typography.titleMedium.copy(fontFamily = RoundedSans),
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                AutoScrollingText(
+                    text = folder.name,
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontFamily = RoundedSans,
+                        fontWeight = FontWeight.Bold
+                    ),
+                    gradientEdgeColor = MaterialTheme.colorScheme.surface,
                 )
                 Text(
                     formatSongCount(folder.totalSongCount),
@@ -3522,7 +3524,7 @@ fun AlbumGridItemRedesigned(
                             softWrap = false,
                             overflow = TextOverflow.Ellipsis
                         )
-                        Text(album.artist, style = MaterialTheme.typography.bodySmall, color = onGradientColor.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(album.artist, style = MaterialTheme.typography.bodySmall, color = onGradientColor.copy(alpha = 0.85f), modifier = Modifier.albumTitleMarquee(animateTitle), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
                         Text(formatSongCount(album.songCount), style = MaterialTheme.typography.bodySmall, color = onGradientColor.copy(alpha = 0.7f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
@@ -3864,13 +3866,11 @@ fun ArtistGridItem(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                Text(
-                    artist.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                AutoScrollingText(
+                    text = artist.name,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    gradientEdgeColor = MaterialTheme.colorScheme.surface,
                 )
                 Text(
                     formatSongCount(artist.songCount),
@@ -4064,7 +4064,9 @@ fun AlbumListItem(
                                 album.artist,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = onGradientColor.copy(alpha = 0.85f),
+                                modifier = Modifier.albumTitleMarquee(animateTitle),
                                 maxLines = 1,
+                                softWrap = false,
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(

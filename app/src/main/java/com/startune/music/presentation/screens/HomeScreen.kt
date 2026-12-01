@@ -69,7 +69,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -86,6 +85,7 @@ import com.startune.music.data.model.PlayedEntityType
 import com.startune.music.data.preferences.CollagePattern
 import com.startune.music.data.stats.StatsTimeRange
 import com.startune.music.presentation.components.AlbumArtCollage
+import com.startune.music.presentation.components.AutoScrollingText
 import com.startune.music.presentation.components.BetaInfoBottomSheet
 import com.startune.music.presentation.components.ChangelogBottomSheet
 import com.startune.music.presentation.components.ExpressiveScrollBar
@@ -995,17 +995,20 @@ fun SongListItemFavs(
                 )
                 Spacer(Modifier.width(16.dp))
                 Column(modifier = Modifier) {
-                    Text(
+                    AutoScrollingText(
                         text = title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = if (isCurrentSong) FontWeight.Bold else FontWeight.Normal,
-                        color = contentColor,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = if (isCurrentSong) FontWeight.Bold else FontWeight.Normal,
+                            color = contentColor
+                        ),
+                        gradientEdgeColor = containerColor,
                     )
-                    Text(
-                        text = artist, style = MaterialTheme.typography.bodyMedium,
-                        color = contentColor.copy(alpha = 0.7f),
-                        maxLines = 1, overflow = TextOverflow.Ellipsis
+                    AutoScrollingText(
+                        text = artist,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            color = contentColor.copy(alpha = 0.7f)
+                        ),
+                        gradientEdgeColor = containerColor,
                     )
                 }
             }

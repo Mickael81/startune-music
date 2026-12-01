@@ -632,6 +632,7 @@ fun MixDetailScreen(
                     subtitleColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = solidAlpha),
                     fadeSubtitleOnCollapse = false,
                     syncStatusBarWithContainer = false,
+                    marqueeCollapsedTitle = true,
                     actions = {
                         if (isForYouMix || isUserMix) {
                             Box(

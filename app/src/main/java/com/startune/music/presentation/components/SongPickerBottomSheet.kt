@@ -644,12 +644,15 @@ private fun SongPickerRow(
         }
         Spacer(Modifier.width(16.dp))
         Column {
-            Text(song.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(
-                song.displayArtist,
+            AutoScrollingText(
+                text = song.title,
+                style = MaterialTheme.typography.bodyLarge,
+                gradientEdgeColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            )
+            AutoScrollingText(
+                text = song.displayArtist,
                 style = MaterialTheme.typography.bodySmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                gradientEdgeColor = MaterialTheme.colorScheme.surfaceContainerLowest,
             )
         }
     }

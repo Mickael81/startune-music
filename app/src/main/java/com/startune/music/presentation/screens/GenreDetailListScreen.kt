@@ -750,6 +750,7 @@ fun GenreDetailListScreen(
                             onBackClick = { navController.popBackStack() },
                             expandedTitleEndPadding = if (view != GenreDetailView.Songs) 180.dp else 68.dp,
                             collapsedTitleEndPadding = if (view != GenreDetailView.Songs) 180.dp else 68.dp,
+                            marqueeCollapsedTitle = true,
                             actions = {
                                 Row(
                                     modifier = Modifier.padding(end = 12.dp),

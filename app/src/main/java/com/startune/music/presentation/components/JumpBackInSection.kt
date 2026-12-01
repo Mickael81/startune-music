@@ -35,7 +35,6 @@ import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp as lerpDp
 import coil.compose.AsyncImage
@@ -133,20 +132,20 @@ private fun JumpBackInCard(
                     .padding(start = 12.dp, end = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                Text(
+                AutoScrollingText(
                     text = item.title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = contentColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        color = contentColor
+                    ),
+                    gradientEdgeColor = containerColor,
                 )
-                Text(
+                AutoScrollingText(
                     text = item.subtitle ?: stringResource(item.type.typeLabelRes),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = contentColor.copy(alpha = 0.7f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = contentColor.copy(alpha = 0.7f)
+                    ),
+                    gradientEdgeColor = containerColor,
                 )
             }
         }

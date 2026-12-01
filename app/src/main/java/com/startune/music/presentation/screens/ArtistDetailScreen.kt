@@ -1048,6 +1048,7 @@ private fun SharedArtistTopBarProbe(
             subtitleColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = subtitleAlpha),
             fadeSubtitleOnCollapse = false,
             syncStatusBarWithContainer = false,
+            marqueeCollapsedTitle = true,
             actions = {
                 Box(
                     modifier = Modifier.padding(end = 12.dp, top = 4.dp)

@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Jellyfin favourites now sync both ways, so liking a song on the phone updates Jellyfin and vice versa.
 - Added an opt-in setting to group local albums by title instead of by album artist.
 - Album and artist detail titles are now centered when expanded and dock to the left edge of the top bar when collapsed.
+- Long song, artist, playlist and folder titles now scroll instead of cutting off with an ellipsis in lists, the queue, search results and Home cards, and artist, mix, genre and artist list top bars scroll long titles when collapsed.
 - Album titles now scroll when they are too long to fit, in lists and on detail screens.
 - The add-to-playlist picker now offers a grid view with checkboxes.
 - On wide screens the Your Mix header and album collage now sit side by side.
