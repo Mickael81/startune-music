@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -45,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.random.Random
 import androidx.media3.common.util.UnstableApi
 import com.startune.music.data.model.Genre
+import com.startune.music.presentation.components.ExpressiveScrollBar
 import com.startune.music.presentation.components.MiniPlayerHeight
 import com.startune.music.presentation.components.SmartImage
 import com.startune.music.presentation.components.getNavigationBarHeight
@@ -83,43 +85,63 @@ fun GenreCategoriesGrid(
     val isGridView by playerViewModel.isGenreGridView.collectAsStateWithLifecycle()
     val navBarCompactMode by playerViewModel.navBarCompactMode.collectAsStateWithLifecycle()
 
-    LazyVerticalGrid(
-        columns = if (isGridView) GridCells.Fixed(2) else GridCells.Fixed(1),
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 18.dp)
-            .clip(AbsoluteSmoothCornerShape(
-                cornerRadiusTR = 24.dp,
-                smoothnessAsPercentTR = 70,
-                cornerRadiusTL = 24.dp,
-                smoothnessAsPercentTL = 70,
-                cornerRadiusBR = 0.dp,
-                smoothnessAsPercentBR = 70,
-                cornerRadiusBL = 0.dp,
-                smoothnessAsPercentBL = 70
-            )),
-        contentPadding = PaddingValues(
-            top = 8.dp,
-            bottom = 30.dp + resolveNavBarOccupiedHeight(systemNavBarHeight, navBarCompactMode) + MiniPlayerHeight
-        ),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        items(genres, key = { it.id }) { genre ->
-            val genreSelectionIndex = selectedGenres.indexOfFirst { it.id == genre.id }
-            GenreCard(
-                genre = genre,
-                customIcons = customGenreIcons,
-                onClick = { onGenreClick(genre) },
-                isGridView = isGridView,
-                isSelected = genreSelectionIndex >= 0,
-                selectionIndex = genreSelectionIndex.takeIf { it >= 0 }?.plus(1),
-                isSelectionMode = isSelectionMode,
-                onLongPress = { onLongPress(genre) },
-                onSelectionToggle = { onSelectionToggle(genre) },
-                onMoreOptionsClick = onGenreMoreOptionsClick?.let { callback -> { callback(genre) } }
-            )
+    val gridState = rememberLazyGridState()
+
+    Box(modifier = modifier.fillMaxSize()) {
+        LazyVerticalGrid(
+            columns = if (isGridView) GridCells.Fixed(2) else GridCells.Fixed(1),
+            state = gridState,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(
+                    start = 18.dp,
+                    end = if (gridState.canScrollForward || gridState.canScrollBackward) 24.dp else 18.dp
+                )
+                .clip(AbsoluteSmoothCornerShape(
+                    cornerRadiusTR = 24.dp,
+                    smoothnessAsPercentTR = 70,
+                    cornerRadiusTL = 24.dp,
+                    smoothnessAsPercentTL = 70,
+                    cornerRadiusBR = 0.dp,
+                    smoothnessAsPercentBR = 70,
+                    cornerRadiusBL = 0.dp,
+                    smoothnessAsPercentBL = 70
+                )),
+            contentPadding = PaddingValues(
+                top = 8.dp,
+                bottom = 30.dp + resolveNavBarOccupiedHeight(systemNavBarHeight, navBarCompactMode) + MiniPlayerHeight
+            ),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(genres, key = { it.id }) { genre ->
+                val genreSelectionIndex = selectedGenres.indexOfFirst { it.id == genre.id }
+                GenreCard(
+                    genre = genre,
+                    customIcons = customGenreIcons,
+                    onClick = { onGenreClick(genre) },
+                    isGridView = isGridView,
+                    isSelected = genreSelectionIndex >= 0,
+                    selectionIndex = genreSelectionIndex.takeIf { it >= 0 }?.plus(1),
+                    isSelectionMode = isSelectionMode,
+                    onLongPress = { onLongPress(genre) },
+                    onSelectionToggle = { onSelectionToggle(genre) },
+                    onMoreOptionsClick = onGenreMoreOptionsClick?.let { callback -> { callback(genre) } }
+                )
+            }
         }
+
+        ExpressiveScrollBar(
+            gridState = gridState,
+            autoHide = false,
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(
+                    end = 4.dp,
+                    top = 16.dp,
+                    bottom = 30.dp + resolveNavBarOccupiedHeight(systemNavBarHeight, navBarCompactMode) + MiniPlayerHeight
+                )
+        )
     }
 }
 

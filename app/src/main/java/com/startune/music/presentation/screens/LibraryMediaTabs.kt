@@ -752,6 +752,25 @@ fun LibraryArtistsTab(
                                     }
                                 }
                             }
+
+                            val hasActiveSong by remember {
+                                playerViewModel.stablePlayerState
+                                    .map { it.currentSong != null && it.currentSong != Song.emptySong() }
+                                    .distinctUntilChanged()
+                            }.collectAsStateWithLifecycle(initialValue = false)
+                            val bottomPadding = if (hasActiveSong)
+                                bottomBarHeight + MiniPlayerHeight + 16.dp
+                            else
+                                bottomBarHeight + 16.dp
+
+                            ExpressiveScrollBar(
+                                modifier = Modifier
+                                    .align(Alignment.CenterEnd)
+                                    .padding(end = 4.dp, top = 16.dp, bottom = bottomPadding),
+                                gridState = gridState,
+                                dragLabelProvider = artistFastScrollLabelProvider,
+                                autoHide = false
+                            )
                         }
                     }
                 }

@@ -417,6 +417,21 @@ fun PlaylistItems(
                     )
                 }
             }
+
+            val bottomPadding = if (hasCurrentSong) {
+                bottomBarHeight + MiniPlayerHeight + 16.dp
+            } else {
+                bottomBarHeight + 16.dp
+            }
+
+            ExpressiveScrollBar(
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .padding(end = 4.dp, top = 16.dp, bottom = bottomPadding),
+                gridState = gridState,
+                dragLabelProvider = playlistFastScrollLabelProvider,
+                autoHide = false
+            )
         }
     }
 }
