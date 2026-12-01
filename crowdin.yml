@@ -1,29 +1,9 @@
-# Crowdin GitHub Integration configuration
-# Docs: https://support.crowdin.com/github-integration/
-#
-# Per Crowdin's GitHub Integration security guidelines, project credentials
-# (project_id / api_token) are intentionally omitted from this file.
-#
-# Recommended Crowdin GitHub Integration settings (Integrations -> GitHub):
-# - Mode: Source and translation files
-# - Branch: main (service branch: l10n_main; delete branch after squash-merging PR)
-# - Duplicate strings: Show only within the same branch (strict)
-# - Import existing translations: One-time translation import after the branch is connected
-# - Sync Schedule: Every 24 hours (reduces PR churn)
-
 base_path: .
 preserve_hierarchy: false
-
-# Crowdin commits each translated file via the GitHub API; [ci skip] prevents
-# redundant CI runs on intermediate file commits.
-commit_message: "chore(l10n): update %language% translations [ci skip]"
+commit_message: 'chore(l10n): update %language% translations [ci skip]'
 append_commit_message: false
-pull_request_title: "chore(l10n): sync Crowdin translations"
-
+pull_request_title: 'chore(l10n): sync Crowdin translations'
 files:
-  # All translatable Android string XML files.
-  # colors.xml, splash_colors.xml, and themes.xml hold no translatable strings
-  # and are intentionally excluded.
   - source: /app/src/main/res/values/strings*.xml
     translation: /app/src/main/res/values-%android_code%/%original_file_name%
     type: android
@@ -42,7 +22,7 @@ files:
         ja: ja
         ko: ko
         nl: nl
-        no: nb
+        'no': nb
         pt-PT: pt
         pt-BR: pt-rBR
         ru: ru
@@ -51,7 +31,6 @@ files:
         vi: vi
         zh-CN: zh-rCN
         zh-TW: zh-rTW
-
   - source: /app/src/main/res/values/plurals.xml
     translation: /app/src/main/res/values-%android_code%/plurals.xml
     type: android
@@ -70,7 +49,7 @@ files:
         ja: ja
         ko: ko
         nl: nl
-        no: nb
+        'no': nb
         pt-PT: pt
         pt-BR: pt-rBR
         ru: ru
