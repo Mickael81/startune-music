@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a built-in equalizer with bit-perfect USB audio output for supported DACs.
 - Jellyfin favourites now sync both ways, so liking a song on the phone updates Jellyfin and vice versa.
 - Added an opt-in setting to group local albums by title instead of by album artist.
+- Album and artist detail titles are now centered when expanded and dock to the left edge of the top bar when collapsed.
 - Album titles now scroll when they are too long to fit, in lists and on detail screens.
 - The add-to-playlist picker now offers a grid view with checkboxes.
 - On wide screens the Your Mix header and album collage now sit side by side.

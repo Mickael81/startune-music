@@ -167,6 +167,7 @@ class DetailHeroDock internal constructor(
     internal var dockStartPx by mutableFloatStateOf(0f)
     internal var dockCenterYPx by mutableFloatStateOf(0f)
     internal var dockMaxWidthPx by mutableFloatStateOf(0f)
+    internal var screenWidthPx by mutableFloatStateOf(0f)
     internal var dockScale by mutableFloatStateOf(1f)
     internal var pinnedActionsTopPx by mutableFloatStateOf(0f)
     internal var collapsedBarBottomPx by mutableFloatStateOf(0f)
@@ -248,6 +249,7 @@ fun rememberDetailHeroDock(
         dock.dockStartPx = collapsedTitleStartPadding.toPx()
         dock.dockCenterYPx = statusBarTop.toPx() + (collapsedBarHeight.toPx() - column) / 2f + titleLine / 2f
         dock.dockMaxWidthPx = (screenWidth - collapsedTitleStartPadding - collapsedTitleEndPadding).toPx()
+        dock.screenWidthPx = screenWidth.toPx()
         dock.dockScale = collapsedTitleFontSize.toPx() / heroFontSize.toPx()
         dock.pinnedActionsTopPx = (collapsedBarBottom + PinnedActionsTopGap).toPx()
         dock.collapsedBarBottomPx = collapsedBarBottom.toPx()
@@ -533,7 +535,14 @@ fun BoxScope.DetailHeroFloatingLayer(
                     // Place the box so its pivot lands on the interpolated point; scaling then
                     // happens around that pivot and leaves it in place.
                     val t = dock.titleProgress()
-                    val naturalX = dock.heroStartPx + dock.titleOffset.x + dock.titleTextInset
+                    // Expanded: centre the title box on the screen. titleOffset.x is measured
+                    // inside the list (16.dp horizontal content padding) and goes stale when
+                    // the per-album variable font settles, which left short titles off-centre
+                    // while long ones looked fine. Centring from the screen width and the
+                    // title's own width is exact for every length; the pivot still travels to
+                    // the bar's left edge (dockStartPx) as the title docks, like playlist.
+                    val centeredBoxLeft = (dock.screenWidthPx - dock.titleWidthPx) / 2f
+                    val naturalX = centeredBoxLeft + dock.titleTextInset
                     val pivotX = naturalX + (dock.dockStartPx - naturalX) * t
                     val pivotY = maxOf(dock.naturalTitlePivotY() ?: dock.dockCenterYPx, dock.dockCenterYPx)
                     IntOffset(
