@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The nightly builds section in the beta info sheet now describes the weekly beta builds instead.
 - The Help translate link is removed from About, and Crowdin is no longer used for translations.
 - Genre cards now have a randomized corner radius per card, between slightly rounded and very rounded, so each genre has its own outline.
+- The queue list scrollbar now stays visible, like the Library and playlist lists, instead of fading out when idle.
 - Album titles now scroll when they are too long to fit, in lists and on detail screens.
 - The add-to-playlist picker now offers a grid view with checkboxes.
 - On wide screens the Your Mix header and album collage now sit side by side.

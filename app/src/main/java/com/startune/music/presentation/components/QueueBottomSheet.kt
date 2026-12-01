@@ -904,6 +904,7 @@ fun QueueBottomSheet(
 
                         ExpressiveScrollBar(
                             listState = listState,
+                            autoHide = false,
                             modifier = Modifier
                                 .align(Alignment.CenterEnd)
                                 .padding(
