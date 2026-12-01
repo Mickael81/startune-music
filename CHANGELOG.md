@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Removed the app rebrand dialog and its strings, and replaced the remaining PixelPlayerOSS name with Startune Music in translations.
 - Jellyfin songs and albums now keep every genre the server lists, joined with '; ', instead of only the first.
 - Album sections now carry the album's dominant genre, taken from the songs' genre tags.
 - Fixed the update check falling back to the changelog when the GitHub API returns a response it cannot parse.

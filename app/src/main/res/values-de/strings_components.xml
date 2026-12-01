@@ -108,8 +108,8 @@
     <string name="action_done">Fertig</string>
     <string name="song_field_album_artist">Albumkünstler</string>
     <string name="song_field_composer">Komponist</string>
-    <string name="song_info_tone_picker_body">Wähle aus, wo PixelPlayerOSS diesen Sound installieren soll.</string>
-    <string name="song_info_ringtone_permission_prompt">Aktiviere „Systemeinstellungen ändern“ und kehre dann zu PixelPlayerOSS zurück, damit der Vorgang automatisch abgeschlossen wird.</string>
+    <string name="song_info_tone_picker_body">Wähle aus, wo Startune Music diesen Sound installieren soll.</string>
+    <string name="song_info_ringtone_permission_prompt">Aktiviere „Systemeinstellungen ändern“ und kehre dann zu Startune Music zurück, damit der Vorgang automatisch abgeschlossen wird.</string>
     <string name="edit_song_custom_metadata_heading">Optionale Metadaten</string>
     <string name="edit_song_custom_metadata_description">Lege eine Bewertung von 0–5 fest oder füge Textfelder wie MOOD, COMMENT, YEAR oder BPM hinzu.</string>
     <string name="edit_song_rating">Bewertung (0–5)</string>

@@ -108,8 +108,8 @@
     <string name="action_done">Selesai</string>
     <string name="song_field_album_artist">Artis album</string>
     <string name="song_field_composer">Komposer</string>
-    <string name="song_info_tone_picker_body">Pilih tempat PixelPlayerOSS harus memasang suara ini.</string>
-    <string name="song_info_ringtone_permission_prompt">Aktifkan Ubah setelan sistem, lalu kembali ke PixelPlayerOSS untuk menyelesaikannya secara otomatis.</string>
+    <string name="song_info_tone_picker_body">Pilih tempat Startune Music harus memasang suara ini.</string>
+    <string name="song_info_ringtone_permission_prompt">Aktifkan Ubah setelan sistem, lalu kembali ke Startune Music untuk menyelesaikannya secara otomatis.</string>
     <string name="edit_song_custom_metadata_heading">Metadata opsional</string>
     <string name="edit_song_custom_metadata_description">Atur rating 0–5 atau tambahkan kolom teks seperti MOOD, COMMENT, YEAR, atau BPM.</string>
     <string name="edit_song_rating">Rating (0–5)</string>

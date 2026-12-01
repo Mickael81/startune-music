@@ -267,12 +267,12 @@
     <string name="presentation_batch_g_streaming_subtitle">Bulut hesaplarınızdan müzik akışı yapın</string>
     <string name="presentation_batch_g_streaming_title">Bulut Akışı</string>
     <string name="presentation_batch_g_yes">Evet</string>
-    <string name="presentation_batch_g_artist_info_body">PixelPlayerOSS, sanatçı etiketlerini karakter sınırlayıcılar (/, ;, &amp;) ve kelime sınırlayıcılar (feat., ft., vs., x) kullanarak böler. Kelime sınırlayıcılar büyük/küçük harf duyarsız olarak eşleştirilir.
+    <string name="presentation_batch_g_artist_info_body">Startune Music, sanatçı etiketlerini karakter sınırlayıcılar (/, ;, &amp;) ve kelime sınırlayıcılar (feat., ft., vs., x) kullanarak böler. Kelime sınırlayıcılar büyük/küçük harf duyarsız olarak eşleştirilir.
 
 "Başlıktan Sanatçıları Çıkar" seçeneği, şarkı başlıklarındaki (feat. Artist) gibi kalıpları algılar.
 
     Karakter sınırlayıcıları etkisiz hale getirmek için ters eğik çizgi (\) kullanılabilir.</string>
-    <string name="presentation_batch_g_beta_sheet_welcome_title">Hoş geldiniz: PixelPlayerOSS %1$s</string>
-    <string name="presentation_batch_g_beta_sheet_before_2">En son PixelPlayerOSS sürümüne güncelleyin ve sorunun hâlâ devam ettiğini doğrulayın.</string>
-    <string name="presentation_batch_g_beta_sheet_env_version">PixelPlayerOSS sürümü:</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_title">Hoş geldiniz: Startune Music %1$s</string>
+    <string name="presentation_batch_g_beta_sheet_before_2">En son Startune Music sürümüne güncelleyin ve sorunun hâlâ devam ettiğini doğrulayın.</string>
+    <string name="presentation_batch_g_beta_sheet_env_version">Startune Music sürümü:</string>
 </resources>

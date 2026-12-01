@@ -108,8 +108,8 @@
     <string name="action_done">Ferdig</string>
     <string name="song_field_album_artist">Albumartist</string>
     <string name="song_field_composer">Komponist</string>
-    <string name="song_info_tone_picker_body">Velg hvor PixelPlayerOSS skal installere denne lyden.</string>
-    <string name="song_info_ringtone_permission_prompt">Slå på «Endre systeminnstillinger», og gå deretter tilbake til PixelPlayerOSS for å fullføre automatisk.</string>
+    <string name="song_info_tone_picker_body">Velg hvor Startune Music skal installere denne lyden.</string>
+    <string name="song_info_ringtone_permission_prompt">Slå på «Endre systeminnstillinger», og gå deretter tilbake til Startune Music for å fullføre automatisk.</string>
     <string name="edit_song_custom_metadata_heading">Valgfri metadata</string>
     <string name="edit_song_custom_metadata_description">Angi en vurdering fra 0–5 eller legg til tekstfelt som MOOD, COMMENT, YEAR eller BPM.</string>
     <string name="edit_song_rating">Vurdering (0–5)</string>

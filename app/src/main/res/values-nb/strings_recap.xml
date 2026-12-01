@@ -13,7 +13,7 @@
     <string name="recap_action_previous_slide">Forrige lysbilde</string>
     <string name="recap_not_enough_title">Ikke nok lytting ennå</string>
     <string name="recap_not_enough_subtitle">Fortsett å spille musikk, så fylles %1$s-oppsummeringen din opp.</string>
-    <string name="recap_intro_kicker">PixelPlayerOSS-oppsummering</string>
+    <string name="recap_intro_kicker">Startune-oppsummering</string>
     <string name="recap_intro_title">Året ditt i musikk</string>
     <string name="recap_intro_title_so_far">Året ditt så langt</string>
     <string name="recap_intro_subtitle">Et tilbakeblikk på sangene, artistene og øyeblikkene som ga året ditt et lydspor.</string>
@@ -80,7 +80,7 @@
     <string name="recap_summary_minutes">Minutter lyttet</string>
     <string name="recap_summary_top_genre">Toppsjanger</string>
     <string name="recap_share_chooser_title">Del oppsummeringen</string>
-    <string name="recap_share_text">Mitt %1$d i musikk, laget med PixelPlayerOSS</string>
+    <string name="recap_share_text">Mitt %1$d i musikk, laget med Startune Music</string>
     <string name="recap_share_failed">Kunne ikke lage oppsummeringsbildet</string>
     <string name="recap_play_top_songs">Spill toppsanger</string>
     <string name="recap_top_songs_queue_name">Toppsanger %1$d</string>

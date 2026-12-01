@@ -108,8 +108,8 @@
     <string name="action_done">Fatto</string>
     <string name="song_field_album_artist">Artista dell\'album</string>
     <string name="song_field_composer">Compositore</string>
-    <string name="song_info_tone_picker_body">Scegli dove PixelPlayerOSS deve installare questo suono.</string>
-    <string name="song_info_ringtone_permission_prompt">Attiva Modifica impostazioni di sistema, poi torna a PixelPlayerOSS per completare automaticamente.</string>
+    <string name="song_info_tone_picker_body">Scegli dove Startune Music deve installare questo suono.</string>
+    <string name="song_info_ringtone_permission_prompt">Attiva Modifica impostazioni di sistema, poi torna a Startune Music per completare automaticamente.</string>
     <string name="edit_song_custom_metadata_heading">Metadati facoltativi</string>
     <string name="edit_song_custom_metadata_description">Imposta una valutazione da 0 a 5 o aggiungi campi di testo come MOOD, COMMENT, YEAR o BPM.</string>
     <string name="edit_song_rating">Valutazione (0–5)</string>

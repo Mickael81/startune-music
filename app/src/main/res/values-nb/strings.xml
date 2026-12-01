@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name_change_title">Endring av app-navn</string>
-    <string name="app_name_change_message">Denne appen heter nå PixelPlayerOSS. Fortsett å lytte!</string>
-    <string name="do_not_show_again">Ikke vis igjen</string>
     <string name="dismiss">Lukk</string>
     <string name="all_files_access_title">Spesiell tillatelse kreves</string>
-    <string name="all_files_access_description">For å redigere sangmetadata (.mp3-filer) trenger PixelPlayerOSS spesiell tilgang til alle filer. Dette lar oss endre sporenes tagger direkte. Gi denne tillatelsen på neste skjerm for å aktivere redigering av metadata.</string>
+    <string name="all_files_access_description">For å redigere sangmetadata (.mp3-filer) trenger Startune Music spesiell tilgang til alle filer. Dette lar oss endre sporenes tagger direkte. Gi denne tillatelsen på neste skjerm for å aktivere redigering av metadata.</string>
     <string name="grant_permission_button">Gi tillatelse</string>
     <string name="error">Feil</string>
     <string name="ok">OK</string>

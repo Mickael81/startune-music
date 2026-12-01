@@ -129,7 +129,7 @@
     <string name="presentation_batch_g_artist_extract_from_title_sub">Oppdag feat., ft., with i sangtitler</string>
     <string name="presentation_batch_g_artist_section_library_org">Biblioteksorganisering</string>
     <string name="presentation_batch_g_artist_info_title">Om multi-artist parsing</string>
-    <string name="presentation_batch_g_artist_info_body">PixelPlayerOSS deler artisttagger ved hjelp av tegndelimitere (/, ;, &amp;) og orddelimitere (feat., ft., vs., x). Orddelimitere samsvares uten hensyn til store og små bokstaver.
+    <string name="presentation_batch_g_artist_info_body">Startune Music deler artisttagger ved hjelp av tegndelimitere (/, ;, &amp;) og orddelimitere (feat., ft., vs., x). Orddelimitere samsvares uten hensyn til store og små bokstaver.
 
 «Hent artister fra tittel» gjenkjenner mønstre som (feat. Artist) i sangtitler.
 
@@ -187,7 +187,7 @@ Skråstrek bakover (\) kan brukes til å escape tegndelimitere.</string>
     <string name="presentation_batch_g_presets_empty">Ingen egendefinerte forhåndsinnstillinger ennå.</string>
     <string name="presentation_batch_g_presets_cd_unpin">Løsne</string>
     <string name="presentation_batch_g_presets_cd_pin">Fest</string>
-    <string name="presentation_batch_g_beta_sheet_welcome_title">Velkommen til PixelPlayerOSS %1$s</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_title">Velkommen til Startune Music %1$s</string>
     <string name="presentation_batch_g_beta_sheet_welcome_body">Denne betaen fokuserer på stabilitet, ytelse og avspilling på tvers av enheter.</string>
     <string name="presentation_batch_g_beta_sheet_expect_title">Hva du kan forvente</string>
     <string name="presentation_batch_g_beta_sheet_expect_1">Raskere bruk: jevnere oppstart, navigasjon og spiller-interaksjoner.</string>
@@ -263,7 +263,7 @@ Skråstrek bakover (\) kan brukes til å escape tegndelimitere.</string>
     <string name="presentation_batch_g_beta_sheet_report_summary">En rask sjekkliste før du åpner en ny utgave.</string>
     <string name="presentation_batch_g_beta_sheet_before_title">Før du åpner en utgave</string>
     <string name="presentation_batch_g_beta_sheet_before_1">Søk i eksisterende åpne og lukkede problemer for å unngå duplikater.</string>
-    <string name="presentation_batch_g_beta_sheet_before_2">Oppdater til den nyeste PixelPlayerOSS-versjonen og bekreft at problemet fortsatt oppstår.</string>
+    <string name="presentation_batch_g_beta_sheet_before_2">Oppdater til den nyeste Startune Music-versjonen og bekreft at problemet fortsatt oppstår.</string>
     <string name="presentation_batch_g_beta_sheet_before_3">Start appen på nytt og bekreft at problemet vedvarer.</string>
     <string name="presentation_batch_g_beta_sheet_before_4">Prøv å gjenskape det og skriv ned de nøyaktige trinnene.</string>
     <string name="presentation_batch_g_beta_sheet_issue_type_title">Hvilken problemtype?</string>
@@ -281,7 +281,7 @@ Skråstrek bakover (\) kan brukes til å escape tegndelimitere.</string>
     <string name="presentation_batch_g_beta_sheet_bug_screenshot">Skjermbilde / video: hvis tilgjengelig.</string>
     <string name="presentation_batch_g_beta_sheet_bug_logs">Logger / stabelsporing: hvis tilgjengelig.</string>
     <string name="presentation_batch_g_beta_sheet_env_title">Miljø</string>
-    <string name="presentation_batch_g_beta_sheet_env_version">PixelPlayerOSS-versjon:</string>
+    <string name="presentation_batch_g_beta_sheet_env_version">Startune Music-versjon:</string>
     <string name="presentation_batch_g_beta_sheet_env_source">Installer kilde: GitHub Release, debug build, nightly build, etc.</string>
     <string name="presentation_batch_g_beta_sheet_env_android">Android-versjon:</string>
     <string name="presentation_batch_g_beta_sheet_env_device">Enhetsmodell:</string>

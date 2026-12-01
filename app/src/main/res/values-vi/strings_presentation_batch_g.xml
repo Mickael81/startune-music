@@ -129,7 +129,7 @@
     <string name="presentation_batch_g_artist_extract_from_title_sub">Nhận diện feat., ft., with trong tiêu đề bài hát</string>
     <string name="presentation_batch_g_artist_section_library_org">Tổ chức thư viện</string>
     <string name="presentation_batch_g_artist_info_title">Về phân tích nhiều nghệ sĩ</string>
-    <string name="presentation_batch_g_artist_info_body">PixelPlayerOSS tách thẻ nghệ sĩ bằng ký tự phân tách (/, ;, &amp;) và từ phân tách (feat., ft., vs., x). Các từ phân tách không phân biệt hoa thường.
+    <string name="presentation_batch_g_artist_info_body">Startune Music tách thẻ nghệ sĩ bằng ký tự phân tách (/, ;, &amp;) và từ phân tách (feat., ft., vs., x). Các từ phân tách không phân biệt hoa thường.
 
 "Trích xuất nghệ sĩ từ tiêu đề" nhận diện các mẫu như (feat. Nghệ sĩ) trong tiêu đề bài hát.
 
@@ -187,7 +187,7 @@ Dấu gạch chéo ngược (\) có thể dùng để thoát ký tự phân tác
     <string name="presentation_batch_g_presets_empty">Chưa có cài đặt sẵn tùy chỉnh nào.</string>
     <string name="presentation_batch_g_presets_cd_unpin">Bỏ ghim</string>
     <string name="presentation_batch_g_presets_cd_pin">Ghim</string>
-    <string name="presentation_batch_g_beta_sheet_welcome_title">Chào mừng bạn đến với PixelPlayerOSS %1$s</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_title">Chào mừng bạn đến với Startune Music %1$s</string>
     <string name="presentation_batch_g_beta_sheet_welcome_body">Các tính năng mới có thể chưa hoàn thiện hoặc có lỗi. Ý kiến đóng góp của bạn giúp ứng dụng ngày càng tốt hơn.</string>
     <string name="presentation_batch_g_beta_sheet_welcome_body_stable">Bạn đang dùng bản dựng ổn định chính thức. Xem nhật ký thay đổi để khám phá tính năng mới và báo cáo sự cố nếu có.</string>
     <string name="presentation_batch_g_beta_sheet_expect_title">Những điều cần lưu ý</string>

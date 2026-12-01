@@ -117,7 +117,6 @@ constructor(
     )
 
     private object PreferencesKeys {
-        val APP_REBRAND_DIALOG_SHOWN = booleanPreferencesKey("app_rebrand_dialog_shown")
         val ALLOWED_DIRECTORIES = stringSetPreferencesKey("allowed_directories")
         val BLOCKED_DIRECTORIES = stringSetPreferencesKey("blocked_directories")
         val INITIAL_SETUP_DONE = booleanPreferencesKey("initial_setup_done")
@@ -323,17 +322,6 @@ constructor(
 
         val REPLAYGAIN_ENABLED = booleanPreferencesKey("replaygain_enabled")
         val REPLAYGAIN_USE_ALBUM_GAIN = booleanPreferencesKey("replaygain_use_album_gain")
-    }
-
-    val appRebrandDialogShownFlow: Flow<Boolean> =
-            dataStore.data.map { preferences ->
-                preferences[PreferencesKeys.APP_REBRAND_DIALOG_SHOWN] ?: false
-            }
-
-    suspend fun setAppRebrandDialogShown(wasShown: Boolean) {
-        dataStore.edit { preferences ->
-            preferences[PreferencesKeys.APP_REBRAND_DIALOG_SHOWN] = wasShown
-        }
     }
 
     /** The year whose seasonal Home recap card the user dismissed, or 0 when none was. */

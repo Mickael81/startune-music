@@ -13,7 +13,7 @@
     <string name="recap_action_previous_slide">Önceki slayt</string>
     <string name="recap_not_enough_title">Henüz yeterince dinleme yok</string>
     <string name="recap_not_enough_subtitle">Müzik dinlemeye devam et, %1$s özetin dolacak.</string>
-    <string name="recap_intro_kicker">PixelPlayerOSS Özeti</string>
+    <string name="recap_intro_kicker">Startune Özeti</string>
     <string name="recap_intro_title">Müzikle geçen yılın</string>
     <string name="recap_intro_title_so_far">Şimdiye kadarki yılın</string>
     <string name="recap_intro_subtitle">Yılına eşlik eden şarkılara, sanatçılara ve anlara bir bakış.</string>
@@ -80,7 +80,7 @@
     <string name="recap_summary_minutes">Dinlenen dakika</string>
     <string name="recap_summary_top_genre">Bir numaralı tür</string>
     <string name="recap_share_chooser_title">Özetini paylaş</string>
-    <string name="recap_share_text">%1$d müzik özetim, PixelPlayerOSS ile oluşturuldu</string>
+    <string name="recap_share_text">%1$d müzik özetim, Startune Music ile oluşturuldu</string>
     <string name="recap_share_failed">Özet görseli oluşturulamadı</string>
     <string name="recap_play_top_songs">En iyileri çal</string>
     <string name="recap_top_songs_queue_name">%1$d en iyileri</string>

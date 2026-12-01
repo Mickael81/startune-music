@@ -13,7 +13,7 @@
     <string name="recap_action_previous_slide">Diapositiva anterior</string>
     <string name="recap_not_enough_title">Aún no has escuchado lo suficiente</string>
     <string name="recap_not_enough_subtitle">Sigue escuchando música y tu resumen de %1$s se irá llenando.</string>
-    <string name="recap_intro_kicker">Resumen de PixelPlayerOSS</string>
+    <string name="recap_intro_kicker">Resumen de Startune</string>
     <string name="recap_intro_title">Tu año en música</string>
     <string name="recap_intro_title_so_far">Tu año hasta ahora</string>
     <string name="recap_intro_subtitle">Un repaso a las canciones, artistas y momentos que pusieron banda sonora a tu año.</string>
@@ -87,7 +87,7 @@
     <string name="recap_summary_minutes">Minutos escuchados</string>
     <string name="recap_summary_top_genre">Género n.º 1</string>
     <string name="recap_share_chooser_title">Compartir tu resumen</string>
-    <string name="recap_share_text">Mi %1$d en música, creado con PixelPlayerOSS</string>
+    <string name="recap_share_text">Mi %1$d en música, creado con Startune Music</string>
     <string name="recap_share_failed">No se pudo crear la imagen del resumen</string>
     <string name="recap_play_top_songs">Reproducir top</string>
     <string name="recap_top_songs_queue_name">Canciones top de %1$d</string>

@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name_change_title">Mudança de nome do aplicativo</string>
-    <string name="app_name_change_message">Mudamos o nome do nosso aplicativo de Startune Music para Startune Music devido a um problema relacionado à marca registrada. Continue jogando!</string>
-    <string name="do_not_show_again">Não mostrar novamente</string>
     <string name="dismiss">Dispensar</string>
     <string name="all_files_access_title">Permissão especial necessária</string>
     <string name="all_files_access_description">Para editar metadados de músicas (arquivos .mp3), Startune Music precisa de acesso especial a todos os arquivos. Isso nos permite modificar tags de trilha diretamente. Conceda esta permissão na próxima tela para ativar a edição de metadados.</string>

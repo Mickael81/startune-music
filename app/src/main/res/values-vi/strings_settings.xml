@@ -265,7 +265,7 @@
     <string name="cd_remove_from_history">Xóa khỏi lịch sử</string>
     <string name="backup_history_modules_line">%1$d mục · v%2$s · cấu trúc v%3$d</string>
     <string name="updates_title">Cập nhật ứng dụng</string>
-    <string name="updates_settings_subtitle">Kiểm tra phiên bản mới của PixelPlayerOSS</string>
+    <string name="updates_settings_subtitle">Kiểm tra phiên bản mới của Startune Music</string>
     <string name="updates_installed_version">Phiên bản hiện tại: %1$s</string>
     <string name="updates_status_idle">Chưa kiểm tra cập nhật</string>
     <string name="updates_status_checking">Đang kiểm tra phiên bản mới…</string>

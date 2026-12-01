@@ -13,7 +13,7 @@
     <string name="recap_action_previous_slide">Предыдущий слайд</string>
     <string name="recap_not_enough_title">Пока недостаточно прослушиваний</string>
     <string name="recap_not_enough_subtitle">Продолжайте слушать музыку, и ваши итоги %1$s года наполнятся.</string>
-    <string name="recap_intro_kicker">Итоги PixelPlayerOSS</string>
+    <string name="recap_intro_kicker">Итоги Startune</string>
     <string name="recap_intro_title">Ваш год в музыке</string>
     <string name="recap_intro_title_so_far">Ваш год на данный момент</string>
     <string name="recap_intro_subtitle">Оглянемся на песни, исполнителей и моменты, которые звучали в вашем году.</string>
@@ -94,7 +94,7 @@
     <string name="recap_summary_minutes">Минут прослушано</string>
     <string name="recap_summary_top_genre">Главный жанр</string>
     <string name="recap_share_chooser_title">Поделиться итогами</string>
-    <string name="recap_share_text">Мой музыкальный %1$d — итоги из PixelPlayerOSS</string>
+    <string name="recap_share_text">Мой музыкальный %1$d — итоги из Startune Music</string>
     <string name="recap_share_failed">Не удалось создать изображение итогов</string>
     <string name="recap_play_top_songs">Слушать топ</string>
     <string name="recap_top_songs_queue_name">Лучшие песни %1$d</string>
