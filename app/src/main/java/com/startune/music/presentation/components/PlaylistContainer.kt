@@ -282,7 +282,7 @@ fun PlaylistItems(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        if (isListView || isAddingToPlaylist) {
+        if (isListView) {
             LazyColumn(
             modifier = Modifier
                 .padding(start = 12.dp, end = if (listState.canScrollForward || listState.canScrollBackward) 22.dp else 12.dp, bottom = 6.dp)
@@ -553,7 +553,7 @@ fun PlaylistItem(
                 )
             }
 
-            if (isSelected && (isAddingToPlaylist || isSelectionMode)) {
+            if (isSelected && isSelectionMode) {
                 Spacer(modifier = Modifier.width(10.dp))
                 Box(
                     modifier = Modifier
@@ -574,8 +574,7 @@ fun PlaylistItem(
                     } else {
                         Icon(
                             imageVector = Icons.Rounded.CheckCircle,
-                            contentDescription = if (isAddingToPlaylist) null
-                            else stringResource(R.string.presentation_batch_g_cd_selected),
+                            contentDescription = stringResource(R.string.presentation_batch_g_cd_selected),
                             tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(16.dp)
                         )
