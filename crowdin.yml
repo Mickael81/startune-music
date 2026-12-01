@@ -30,10 +30,25 @@ files:
     update_option: update_as_unapproved
     languages_mapping:
       android_code:
+        ar: ar
+        cs: cs
+        de: de
+        es-ES: es
+        fr: fr
         he: iw
+        hi: hi
         id: in
+        it: it
+        ja: ja
+        ko: ko
+        nl: nl
         no: nb
+        pt-PT: pt
         pt-BR: pt-rBR
+        ru: ru
+        sk: sk
+        tr: tr
+        vi: vi
         zh-CN: zh-rCN
         zh-TW: zh-rTW
 
@@ -43,9 +58,24 @@ files:
     update_option: update_as_unapproved
     languages_mapping:
       android_code:
+        ar: ar
+        cs: cs
+        de: de
+        es-ES: es
+        fr: fr
         he: iw
+        hi: hi
         id: in
+        it: it
+        ja: ja
+        ko: ko
+        nl: nl
         no: nb
+        pt-PT: pt
         pt-BR: pt-rBR
+        ru: ru
+        sk: sk
+        tr: tr
+        vi: vi
         zh-CN: zh-rCN
         zh-TW: zh-rTW
