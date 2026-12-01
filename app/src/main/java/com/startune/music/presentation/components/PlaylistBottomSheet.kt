@@ -55,7 +55,6 @@ import com.startune.music.presentation.viewmodel.PlayerViewModel
 import com.startune.music.presentation.viewmodel.PlaylistUiState
 import com.startune.music.presentation.viewmodel.PlaylistViewModel
 import com.startune.music.ui.theme.RoundedSans
-import com.startune.music.data.model.isSmartPlaylist
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
@@ -219,7 +218,7 @@ fun PlaylistBottomSheet(
                             selectionEdits[playlist.id] = selected
                         }
                     },
-                    isGridView = isGridView
+                    isListView = !isGridView
                 )
 
                 if (showCreatePlaylistDialog) {

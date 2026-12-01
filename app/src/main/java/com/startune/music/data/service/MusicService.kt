@@ -57,15 +57,12 @@ import com.startune.music.ui.glancewidget.StartuneGlanceWidget
 import com.startune.music.ui.glancewidget.PlayerActions
 import com.startune.music.ui.glancewidget.PlayerInfoStateDefinition
 import com.startune.music.utils.AlbumArtUtils
-import com.startune.music.PixelPlayerApplication
-import com.startune.music.data.diagnostics.AdvancedPerformanceDiagnostics
 import com.startune.music.data.navidrome.NavidromeSongUri
 import com.startune.music.data.model.Song
 import com.startune.music.data.service.player.AudioDecoderPolicy
 import com.startune.music.data.service.player.FadingPlayer
 import com.startune.music.data.service.player.MappingPlayer
 import com.startune.music.data.service.player.PreviousButtonPlayer
-import com.startune.music.ui.glancewidget.PixelPlayerGlanceWidget
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

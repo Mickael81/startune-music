@@ -72,6 +72,7 @@ class ArtistDetailViewModel @Inject constructor(
     private val lastFmRepository: LastFmRepository,
     private val musicBrainzRepository: MusicBrainzRepository,
     private val artistImageRepository: ArtistImageRepository,
+    private val userPreferencesRepository: UserPreferencesRepository,
     private val playbackStatsRepository: PlaybackStatsRepository,
     val themeStateHolder: ThemeStateHolder,
     savedStateHandle: SavedStateHandle

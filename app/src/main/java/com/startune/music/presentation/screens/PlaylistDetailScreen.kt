@@ -171,7 +171,6 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.platform.LocalDensity
 import com.startune.music.presentation.components.CollapsibleCommonTopBar
 import kotlin.math.roundToInt
-import androidx.compose.ui.text.style.TextAlign
 
 @androidx.annotation.OptIn(UnstableApi::class)
 @OptIn(

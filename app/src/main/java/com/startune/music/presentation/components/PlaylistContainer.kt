@@ -42,8 +42,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -93,7 +91,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -176,7 +173,8 @@ fun PlaylistContainer(
                     playerViewModel = playerViewModel,
                     isAddingToPlaylist = true,
                     filteredPlaylists = filteredPlaylists,
-                    selectedPlaylists = selectedPlaylists,
+                    selectedPlaylistIds = selectedPlaylistIds,
+                    onPlaylistSelectionToggle = onPlaylistSelectionToggle,
                     currentSortOption = currentSortOption,
                     isListView = isListView,
                     onPlaylistMoreOptionsClick = onPlaylistMoreOptionsClick
@@ -307,7 +305,7 @@ fun PlaylistItems(
                         if (isAddingToPlaylist && currentSong != null && selectedPlaylists != null) {
                             val currentSelection = selectedPlaylists[playlist.id] ?: false
                             selectedPlaylists[playlist.id] = !currentSelection
-                        } else if (isSelectionMode) {
+                        } else if (isAddingToPlaylist || isSelectionMode) {
                             onPlaylistSelectionToggle(playlist)
                         } else {
                             if (navigateToMixDetail) {
@@ -386,7 +384,7 @@ fun PlaylistItems(
                             if (isAddingToPlaylist && currentSong != null && selectedPlaylists != null) {
                                 val currentSelection = selectedPlaylists[playlist.id] ?: false
                                 selectedPlaylists[playlist.id] = !currentSelection
-                            } else if (isSelectionMode) {
+                            } else if (isAddingToPlaylist || isSelectionMode) {
                                 onPlaylistSelectionToggle(playlist)
                             } else {
                                 if (navigateToMixDetail) {
@@ -584,11 +582,11 @@ fun PlaylistItem(
                 }
             }
 
-            if (isAddingToPlaylist && selectedPlaylists != null) {
+            if (isAddingToPlaylist) {
                 Spacer(modifier = Modifier.width(8.dp))
                 Checkbox(
-                    checked = selectedPlaylists[playlist.id] ?: false,
-                    onCheckedChange = { isChecked -> selectedPlaylists[playlist.id] = isChecked }
+                    checked = isSelected,
+                    onCheckedChange = { onPlaylistSelectionToggle() }
                 )
             }
         }

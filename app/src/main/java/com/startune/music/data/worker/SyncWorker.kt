@@ -38,8 +38,6 @@ import com.startune.music.utils.buildLocalAudioSelection
 import com.startune.music.utils.normalizeMetadataTextOrEmpty
 import com.startune.music.utils.splitArtistsByDelimiters
 import com.startune.music.utils.traceAsyncSection
-import com.startune.music.data.diagnostics.AdvancedPerformanceDiagnostics
-import com.startune.music.data.diagnostics.PerformanceMetrics
 import com.startune.music.data.preferences.LocalAlbumGroupingSettings
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -1025,8 +1023,8 @@ constructor(
                                     )
                             )
                         }
-                    }
-                } ?: error("Unable to query MediaStore audio")
+                    } ?: error("Unable to query MediaStore audio")
+                }
 
         if (rawDataList.isEmpty()) {
             Timber.tag(TAG).i("MediaStore cursor produced 0 raw songs after directory filtering")
@@ -1306,8 +1304,8 @@ constructor(
                     }
                     ids.add(cursor.getLong(idCol))
                 }
-            }
-        } ?: error("Unable to query MediaStore audio IDs")
+            } ?: error("Unable to query MediaStore audio IDs")
+        }
         return ids
     }
 

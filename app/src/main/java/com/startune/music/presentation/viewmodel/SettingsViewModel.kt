@@ -47,6 +47,9 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import com.startune.music.di.AppScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -258,7 +261,8 @@ class SettingsViewModel @Inject constructor(
     private val playbackStatsRepository: PlaybackStatsRepository,
     private val musicDao: MusicDao,
     private val folderArtworkSettingsCoordinator: com.startune.music.utils.FolderArtworkSettingsCoordinator,
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    @AppScope private val appScope: CoroutineScope
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SettingsUiState())
