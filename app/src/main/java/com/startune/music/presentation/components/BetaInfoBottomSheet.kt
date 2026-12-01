@@ -22,13 +22,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.Highlight
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.NightsStay
+import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Warning
@@ -65,6 +64,7 @@ import com.startune.music.R
 import com.startune.music.presentation.components.subcomps.SineWaveLine
 import com.startune.music.ui.theme.ExpTitleTypography
 import com.startune.music.ui.theme.RoundedSans
+import com.startune.music.utils.VersionCompare
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -147,10 +147,10 @@ fun BetaInfoBottomSheet(modifier: Modifier = Modifier) {
                             )
                             Text(
                                 text = stringResource(
-                                    if (BuildConfig.BUILD_TYPE == "release") {
-                                        R.string.presentation_batch_g_beta_sheet_welcome_body_stable
-                                    } else {
+                                    if (VersionCompare.isPreviewReleaseVersion(BuildConfig.VERSION_NAME)) {
                                         R.string.presentation_batch_g_beta_sheet_welcome_body
+                                    } else {
+                                        R.string.presentation_batch_g_beta_sheet_welcome_body_stable
                                     }
                                 ),
                                 style = MaterialTheme.typography.bodyMedium,
@@ -168,7 +168,7 @@ fun BetaInfoBottomSheet(modifier: Modifier = Modifier) {
                 )
             }
 
-            if (BuildConfig.BUILD_TYPE != "release") {
+            if (VersionCompare.isPreviewReleaseVersion(BuildConfig.VERSION_NAME)) {
                 item(key = "section-expect") {
                     BetaFaqSection(
                         title = stringResource(R.string.presentation_batch_g_beta_sheet_expect_title),
@@ -327,35 +327,35 @@ fun BetaInfoBottomSheet(modifier: Modifier = Modifier) {
                 }
             }
 
-            item(key = "section-nightly") {
+            item(key = "section-beta") {
                 BetaFaqSection(
-                    title = stringResource(R.string.presentation_batch_g_beta_sheet_nightly_title),
-                    summary = stringResource(R.string.presentation_batch_g_beta_sheet_nightly_summary),
-                    icon = Icons.Rounded.NightsStay,
+                    title = stringResource(R.string.presentation_batch_g_beta_sheet_beta_title),
+                    summary = stringResource(R.string.presentation_batch_g_beta_sheet_beta_summary),
+                    icon = Icons.Rounded.Science,
                     iconTint = MaterialTheme.colorScheme.secondary,
                     containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.42f)
                 ) {
                     BetaSubsectionHeader(
-                        icon = Icons.Rounded.NightsStay,
-                        title = stringResource(R.string.presentation_batch_g_beta_sheet_nightly_title)
+                        icon = Icons.Rounded.Science,
+                        title = stringResource(R.string.presentation_batch_g_beta_sheet_beta_title)
                     )
                     Text(
-                        text = stringResource(R.string.presentation_batch_g_beta_sheet_nightly_body),
+                        text = stringResource(R.string.presentation_batch_g_beta_sheet_beta_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = stringResource(R.string.presentation_batch_g_beta_sheet_nightly_access),
+                        text = stringResource(R.string.presentation_batch_g_beta_sheet_beta_access),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     BetaSectionDivider()
                     BetaSubsectionHeader(
-                        icon = Icons.Rounded.Cloud,
-                        title = stringResource(R.string.presentation_batch_g_beta_sheet_nightly_report_title)
+                        icon = Icons.Rounded.BugReport,
+                        title = stringResource(R.string.presentation_batch_g_beta_sheet_beta_report_title)
                     )
                     Text(
-                        text = stringResource(R.string.presentation_batch_g_beta_sheet_nightly_report_body),
+                        text = stringResource(R.string.presentation_batch_g_beta_sheet_beta_report_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )

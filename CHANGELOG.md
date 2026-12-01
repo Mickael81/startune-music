@@ -33,6 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Playing from the Home lists now shows where the song came from under Now Playing, with For You Mix, Top Songs, Recently Played, Forgotten Favorites and Fresh finds as sources, and tapping the Top Songs or Recently Played source opens that list.
 - The add-to-playlist picker now switches to grid view when the grid button is tapped, and a selected playlist shows only the checkbox instead of a checkbox plus a check circle.
 - The search bar on the Search page now lines up with the content below it at 20.dp on both sides, and the search results list and filter chips use the same 20.dp inset.
+- The beta info sheet now shows the installed version in its welcome title and tells beta builds apart from stable releases by version instead of build type.
+- The nightly builds section in the beta info sheet now describes the weekly beta builds instead.
 - Album titles now scroll when they are too long to fit, in lists and on detail screens.
 - The add-to-playlist picker now offers a grid view with checkboxes.
 - On wide screens the Your Mix header and album collage now sit side by side.

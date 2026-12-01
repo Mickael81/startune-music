@@ -297,7 +297,7 @@ Garis miring terbalik (\) dapat digunakan untuk meloloskan pemisah karakter.</st
     <string name="presentation_batch_g_presets_cd_rename">Ubah nama</string>
     <string name="presentation_batch_g_presets_cd_delete">Hapus</string>
     <string name="presentation_batch_g_beta_sheet_version">Beta 0.7.0</string>
-    <string name="presentation_batch_g_beta_sheet_welcome_title">Selamat datang di PixelPlayerOSS %1$s</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_title">Selamat datang di Startune Music %1$s</string>
     <string name="presentation_batch_g_beta_sheet_welcome_body">Anda menggunakan versi beta yang mungkin berisi bug, crash, atau fitur eksperimental. Bantu kami meningkatkannya dengan melaporkan masalah.</string>
     <string name="presentation_batch_g_beta_sheet_expect_title">Yang perlu diharapkan</string>
     <string name="presentation_batch_g_beta_sheet_expect_1">Bug, crash, atau fitur yang belum selesai dapat terjadi sewaktu-waktu.</string>
@@ -332,7 +332,7 @@ Garis miring terbalik (\) dapat digunakan untuk meloloskan pemisah karakter.</st
     <string name="presentation_batch_g_beta_sheet_bug_logs">Log / stack trace: jika tersedia.</string>
     <string name="presentation_batch_g_beta_sheet_env_title">Lingkungan</string>
     <string name="presentation_batch_g_beta_sheet_env_version">Versi PixelPlayerOSS:</string>
-    <string name="presentation_batch_g_beta_sheet_env_source">Sumber instalasi: GitHub Release, debug build, nightly build, dll.</string>
+    <string name="presentation_batch_g_beta_sheet_env_source">Sumber instalasi: GitHub Release, beta build, debug build, dll.</string>
     <string name="presentation_batch_g_beta_sheet_env_android">Versi Android:</string>
     <string name="presentation_batch_g_beta_sheet_env_device">Model perangkat:</string>
     <string name="presentation_batch_g_beta_sheet_env_extra">Konteks tambahan: penggunaan kartu SD, pengaturan khusus, izin, dll.</string>
@@ -355,12 +355,12 @@ Garis miring terbalik (\) dapat digunakan untuk meloloskan pemisah karakter.</st
     <string name="presentation_batch_g_beta_sheet_avoid_3">Log atau screenshot tanpa sensor yang berisi data pribadi.</string>
     <string name="presentation_batch_g_beta_sheet_privacy_title">Catatan privasi</string>
     <string name="presentation_batch_g_beta_sheet_privacy_body">Sebelum mengunggah log, screenshot, atau video, hapus informasi pribadi atau sensitif.</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_title">Build nightly</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_summary">Perbedaan nightly dengan rilis resmi, serta apa yang perlu disertakan saat terjadi masalah.</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_body">Build nightly dibuat dari commit terbaru dan mungkin berisi perubahan yang belum selesai, bug sementara, atau regresi. Build ini lebih eksperimental dibanding rilis resmi.</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_access">Akses build tersebut melalui artifact workflow GitHub Actions repositori jika tersedia.</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_report_title">Melaporkan masalah nightly</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_report_body">Saat melaporkan masalah dari build nightly, selalu sebutkan bahwa masalah terjadi pada build nightly, bukan rilis resmi. Sertakan tanggal build, nama atau nomor workflow run, atau commit SHA jika memungkinkan. Periksa juga apakah masalah yang sama terjadi pada rilis resmi terbaru.</string>
+    <string name="presentation_batch_g_beta_sheet_beta_title">Build beta</string>
+    <string name="presentation_batch_g_beta_sheet_beta_summary">Perbedaan build beta dengan rilis stabil, serta apa yang perlu disertakan saat terjadi masalah.</string>
+    <string name="presentation_batch_g_beta_sheet_beta_body">Build beta diterbitkan seminggu sekali dari perubahan terbaru dan mungkin berisi perubahan yang belum selesai, bug sementara, atau regresi. Build ini lebih eksperimental dibanding rilis stabil.</string>
+    <string name="presentation_batch_g_beta_sheet_beta_access">Temukan build tersebut di halaman GitHub Releases repositori, ditandai sebagai pra-rilis.</string>
+    <string name="presentation_batch_g_beta_sheet_beta_report_title">Melaporkan masalah beta</string>
+    <string name="presentation_batch_g_beta_sheet_beta_report_body">Saat melaporkan masalah dari build beta, selalu sebutkan bahwa masalah terjadi pada build beta, bukan rilis stabil. Sertakan versi beta, tanggal build, atau commit SHA jika memungkinkan. Periksa juga apakah masalah yang sama terjadi pada rilis stabil terbaru.</string>
     <string name="presentation_batch_g_beta05_dont_show">Jangan tampilkan lagi</string>
     <string name="presentation_batch_g_beta05_got_it">Mengerti</string>
     <string name="presentation_batch_g_album_sel_count">%1$d ALBUM</string>

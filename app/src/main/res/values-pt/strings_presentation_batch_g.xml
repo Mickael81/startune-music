@@ -286,7 +286,7 @@ A barra invertida (\) pode ser usada para escapar dos delimitadores de caractere
     <string name="presentation_batch_g_presets_cd_rename">Renomear</string>
     <string name="presentation_batch_g_presets_cd_delete">Excluir</string>
     <string name="presentation_batch_g_beta_sheet_version">Beta 0.7.0</string>
-    <string name="presentation_batch_g_beta_sheet_welcome_title">Bem-vindo ao Startune Music 0.7.0-beta</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_title">Bem-vindo ao Startune Music %1$s</string>
     <string name="presentation_batch_g_beta_sheet_welcome_body">Você está usando uma versão beta que pode conter bugs, falhas ou recursos experimentais. Ajude-nos a melhorar relatando problemas.</string>
     <string name="presentation_batch_g_beta_sheet_expect_title">O que esperar</string>
     <string name="presentation_batch_g_beta_sheet_expect_1">Bugs, travamentos ou recursos incompletos podem ocorrer inesperadamente.</string>
@@ -322,7 +322,7 @@ A barra invertida (\) pode ser usada para escapar dos delimitadores de caractere
     <string name="presentation_batch_g_beta_sheet_bug_logs">Logs/rastreamento de pilha: se disponível.</string>
     <string name="presentation_batch_g_beta_sheet_env_title">Meio Ambiente</string>
     <string name="presentation_batch_g_beta_sheet_env_version">Versão do Startune Music:</string>
-    <string name="presentation_batch_g_beta_sheet_env_source">Fonte de instalação: lançamento do GitHub, compilação de depuração, compilação noturna, etc.</string>
+    <string name="presentation_batch_g_beta_sheet_env_source">Fonte de instalação: lançamento do GitHub, compilação beta, compilação de depuração, etc.</string>
     <string name="presentation_batch_g_beta_sheet_env_android">Versão Android:</string>
     <string name="presentation_batch_g_beta_sheet_env_device">Modelo do dispositivo:</string>
     <string name="presentation_batch_g_beta_sheet_env_extra">Contexto extra: uso do cartão SD, configurações especiais, permissões, etc.</string>
@@ -345,12 +345,12 @@ A barra invertida (\) pode ser usada para escapar dos delimitadores de caractere
     <string name="presentation_batch_g_beta_sheet_avoid_3">Registros ou capturas de tela não editadas com dados privados.</string>
     <string name="presentation_batch_g_beta_sheet_privacy_title">Nota de privacidade</string>
     <string name="presentation_batch_g_beta_sheet_privacy_body">Antes de postar registros, capturas de tela ou vídeos, remova informações pessoais ou privadas.</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_title">Construções noturnas</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_summary">Como as noites diferem dos lançamentos e o que incluir quando elas quebram.</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_body">As compilações noturnas são geradas a partir do commit mais recente e podem conter alterações inacabadas, bugs temporários ou regressões. Eles são mais experimentais do que lançamentos oficiais.</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_access">Acesse-os nos artefatos de fluxo de trabalho do GitHub Actions do repositório, se disponíveis.</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_report_title">Relatando problemas noturnos</string>
-    <string name="presentation_batch_g_beta_sheet_nightly_report_body">Ao relatar um problema em uma compilação noturna, sempre mencione que isso aconteceu em uma compilação noturna, não no lançamento oficial. Inclua a data de construção, o nome ou número da execução do fluxo de trabalho ou confirme o SHA, se possível. Verifique também se o mesmo problema acontece na versão oficial mais recente.</string>
+    <string name="presentation_batch_g_beta_sheet_beta_title">Compilações beta</string>
+    <string name="presentation_batch_g_beta_sheet_beta_summary">Como as compilações beta diferem do lançamento oficial e o que incluir quando elas quebram.</string>
+    <string name="presentation_batch_g_beta_sheet_beta_body">As compilações beta são publicadas uma vez por semana a partir das alterações mais recentes e podem conter alterações inacabadas, bugs temporários ou regressões. Elas são mais experimentais do que o lançamento oficial.</string>
+    <string name="presentation_batch_g_beta_sheet_beta_access">Encontre-as na página GitHub Releases do repositório, marcadas como pré-lançamentos.</string>
+    <string name="presentation_batch_g_beta_sheet_beta_report_title">Relatando problemas da versão beta</string>
+    <string name="presentation_batch_g_beta_sheet_beta_report_body">Ao relatar um problema em uma compilação beta, sempre mencione que isso aconteceu em uma compilação beta, não no lançamento oficial. Inclua a versão beta, a data de construção ou o SHA do commit, se possível. Verifique também se o mesmo problema acontece no lançamento oficial mais recente.</string>
     <string name="presentation_batch_g_beta05_title">Atualização v1.6.08</string>
     <string name="presentation_batch_g_beta05_clean_install_title">O que há de novo na v1.6.08</string>
     <string name="presentation_batch_g_beta05_clean_install_body">•</string>

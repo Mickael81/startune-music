@@ -297,7 +297,7 @@
     <string name="presentation_batch_g_presets_cd_rename">重命名</string>
     <string name="presentation_batch_g_presets_cd_delete">删除</string>
     <string name="presentation_batch_g_beta_sheet_version">测试版 0.6.0</string>
-    <string name="presentation_batch_g_beta_sheet_welcome_title">欢迎使用 Startune Music 0.6.0-beta</string>
+    <string name="presentation_batch_g_beta_sheet_welcome_title">欢迎使用 Startune Music %1$s</string>
     <string name="presentation_batch_g_beta_sheet_welcome_body">这个测试版现已聚焦于稳定性、性能和跨设备播放，同时带来多项重要的新集成。</string>
     <string name="presentation_batch_g_beta_sheet_expect_title">你可以期待什么</string>
     <string name="presentation_batch_g_beta_sheet_expect_1">日常使用更快：应用启动、导航和播放器交互都更加流畅。</string>
