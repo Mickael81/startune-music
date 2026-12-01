@@ -221,7 +221,6 @@
     <string name="setup_theme_dark_description">PixelPlayerOSS için varsayılan Material 3 koyu görünümü.</string>
     <string name="home_empty_placeholder_subtitle">PixelPlayerOSS şarkı bulduğunda veya bir kaynağı senkronize ettiğinde miksiniz burada görünecek.</string>
     <string name="crash_report_share_subject">PixelPlayerOSS çökme raporu</string>
-    <string name="about_support_title">PixelPlayerOSS\'e destek ol</string>
     <string name="dash_jellyfin_sync_favorites_failed">Favoriler Jellyfin ile eşitlenemedi</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Beğenilen şarkıları Jellyfin favorileriyle çift yönlü eşitle</string>
     <string name="dash_jellyfin_sync_favorites_synced">Favoriler Jellyfin ile eşitlendi</string>

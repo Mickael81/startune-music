@@ -47,8 +47,6 @@
     <string name="dialog_rebuild_database_message">Se reconstruirá por completo la biblioteca musical. Se perderán letras importadas, favoritos y metadatos personalizados. No se puede deshacer.</string>
     <string name="dialog_rebuild_database_title">¿Reconstruir la base de datos?</string>
     <string name="dialog_regenerate">Regenerar</string>
-    <string name="dialog_regenerate_daily_mix_body">Esto descartará la mezcla actual y generará una nueva basada en los hábitos de escucha recientes.</string>
-    <string name="dialog_regenerate_daily_mix_title">¿Regenerar Daily Mix?</string>
     <string name="dialog_regenerate_palettes_confirm_body">Esto borrará los datos del tema en caché y reconstruirá todos los estilos de paleta para %1$d carátulas de álbum únicas.</string>
     <string name="dialog_regenerate_palettes_progress_body">Reconstruyendo variantes de paleta en caché para %1$d carátulas de álbum únicas. Esto puede llevar un tiempo en bibliotecas grandes.</string>
     <string name="dialog_regenerate_palettes_title">¿Regenerar todas las paletas de álbum?</string>
@@ -69,7 +67,6 @@
     <string name="rebuild">Reconstruir</string>
     <string name="search_no_songs_match">Ninguna canción coincide con la búsqueda.</string>
     <string name="search_songs_by_title_artist_album">Buscar por título, artista o álbum</string>
-    <string name="setcat_about_pixelplayer_subtitle">Versión, créditos y más.</string>
     <string name="setcat_album_art_cache_limit">Límite de caché de carátulas de álbum</string>
     <string name="setcat_album_art_palette_subtitle">Actual: %1$s. Abre la vista previa en vivo y elige el estilo.</string>
     <string name="setcat_album_art_palette_title">Estilo de paleta de carátula</string>
@@ -77,10 +74,7 @@
     <string name="setcat_app_language_label">Idioma de la app</string>
     <string name="setcat_app_navigation_section">Navegación de la app</string>
     <string name="setcat_app_theme_desc">Cambia entre claro, oscuro o seguir el sistema.</string>
-    <string name="setcat_theme_preset_label">Tema predefinido</string>
     <string name="setcat_theme_preset_desc">Predeterminado sigue los colores de tu fondo de pantalla. AMOLED usa superficies de negro puro y siempre se mantiene oscuro.</string>
-    <string name="setcat_theme_preset_default">Predeterminado</string>
-    <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">Tema de la app</string>
     <string name="setcat_application">Aplicación</string>
     <string name="setcat_artists_subtitle">Análisis de varios artistas y organización.</string>
@@ -174,13 +168,8 @@
     <string name="setcat_battery_optimization_title">Optimización de batería</string>
     <string name="setcat_battery_optimization_subtitle">Desactiva la optimización para evitar interrupciones.</string>
     <string name="toast_battery_already_disabled">La optimización de batería ya está desactivada</string>
-    <string name="setcat_lyrics_title">Letras</string>
-    <string name="setcat_lyrics_subtitle">Tamaño del texto, desenfoque y fuentes de letras</string>
-    <string name="setcat_lyrics_readability_section">Legibilidad y movimiento</string>
     <string name="setcat_lyrics_font_size_title">Tamaño de las letras</string>
     <string name="setcat_lyrics_font_size_subtitle">Tamaño del texto para letras sincronizadas y sin sincronizar</string>
-    <string name="setcat_lyrics_font_size_value">%1$.0f sp</string>
-    <string name="setcat_lyrics_blur_requires_animated">Activa Letras animadas en los ajustes de Experimental para usar este efecto.</string>
     <string name="setcat_maintenance">Mantenimiento</string>
     <string name="setcat_online_services">Servicios en línea opcionales</string>
     <string name="setcat_audio_output_mode_title">Modo de salida de audio</string>
@@ -200,7 +189,6 @@
     <string name="setcat_player_gestures">Gestos del reproductor</string>
     <string name="setcat_queue_transitions">Cola y transiciones</string>
     <string name="setcat_regenerate_all">Regenerar todo</string>
-    <string name="setcat_regenerate_daily_mix_action">Regenerar Daily Mix</string>
     <string name="setcat_regenerate_stats_action">Regenerar estadísticas</string>
     <string name="setcat_regenerating">Regenerando…</string>
     <string name="setcat_replaygain_enable_subtitle">Normalizar el volumen usando metadatos ReplayGain de los archivos.</string>

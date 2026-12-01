@@ -47,8 +47,6 @@
     <string name="dialog_rebuild_database_message">Dette vil gjenoppbygge musikkbiblioteket ditt helt fra bunnen av. Alle importerte sangtekster, favoritter og egendefinerte metadata vil gå tapt. Denne handlingen kan ikke angres.</string>
     <string name="dialog_rebuild_database_title">Gjenoppbygg database?</string>
     <string name="dialog_regenerate">Regenerer</string>
-    <string name="dialog_regenerate_daily_mix_body">Dette vil forkaste gjeldende miks og generere en ny basert på lyttevaner.</string>
-    <string name="dialog_regenerate_daily_mix_title">Regenerer Daily Mix?</string>
     <string name="dialog_regenerate_palettes_confirm_body">Dette vil tømme cachede temadata og gjenoppbygge alle palettstiler for %1$d unike albumkunst-bilder.</string>
     <string name="dialog_regenerate_palettes_progress_body">Gjenoppbygger cachede palettvarianter for %1$d unike albumkunst-bilder. Dette kan ta tid for store biblioteker.</string>
     <string name="dialog_regenerate_palettes_title">Regenerer alle album-paletter?</string>
@@ -69,7 +67,6 @@
     <string name="rebuild">Gjenoppbygg</string>
     <string name="search_no_songs_match">Ingen sanger samsvarer med søket ditt.</string>
     <string name="search_songs_by_title_artist_album">Søk etter tittel, artist eller album</string>
-    <string name="setcat_about_pixelplayer_subtitle">App-versjon, bidragsytere med mer.</string>
     <string name="setcat_album_art_cache_limit">Grense for albumkunst-cache</string>
     <string name="setcat_album_art_palette_subtitle">Gjeldende: %1$s. Åpne forhåndsvisning og velg stil.</string>
     <string name="setcat_album_art_palette_title">Palettstil for albumkunst</string>
@@ -77,10 +74,7 @@
     <string name="setcat_app_language_label">App-språk</string>
     <string name="setcat_app_navigation_section">App-navigasjon</string>
     <string name="setcat_app_theme_desc">Bytt mellom lyst, mørkt eller følg systemets utseende.</string>
-    <string name="setcat_theme_preset_label">Temaforhåndsinnstilling</string>
     <string name="setcat_theme_preset_desc">Standard følger fargene på bakgrunnsbildet ditt. AMOLED bruker helt svarte flater og er alltid mørkt.</string>
-    <string name="setcat_theme_preset_default">Standard</string>
-    <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">App-tema</string>
     <string name="setcat_application">Applikasjon</string>
     <string name="setcat_artists_subtitle">Alternativer for flere artister og organisering.</string>
@@ -193,7 +187,6 @@
     <string name="setcat_player_gestures">Spiller-gester</string>
     <string name="setcat_queue_transitions">Kø og overganger</string>
     <string name="setcat_regenerate_all">Regenerer alle</string>
-    <string name="setcat_regenerate_daily_mix_action">Regenerer Daily Mix</string>
     <string name="setcat_regenerate_stats_action">Regenerer statistikk</string>
     <string name="setcat_regenerating">Regenererer…</string>
     <string name="setcat_replaygain_enable_subtitle">Normaliser volumnivåer ved bruk av ReplayGain-metadata fra lydfiler.</string>

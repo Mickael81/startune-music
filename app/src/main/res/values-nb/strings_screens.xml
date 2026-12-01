@@ -460,7 +460,6 @@
     <string name="setup_external_services_subtitle">PixelPlayerOSS fungerer offline som standard. Aktiver bare oppslagene du vil ha.</string>
     <string name="navigation_rail_expand">Vis navigasjon</string>
     <string name="navigation_rail_collapse">Skjul navigasjon</string>
-    <string name="about_support_title">Støtt PixelPlayerOSS</string>
     <string name="dash_jellyfin_sync_favorites_title">Synkroniser favoritter</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Toveis synkronisering av likte sanger med Jellyfin-favoritter</string>
     <string name="dash_jellyfin_sync_favorites_synced">Favoritter synkronisert med Jellyfin</string>

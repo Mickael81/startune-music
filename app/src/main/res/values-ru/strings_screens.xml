@@ -461,7 +461,6 @@
     <string name="setup_external_services_subtitle">По умолчанию PixelPlayerOSS работает офлайн. Включайте только те онлайн-запросы, которые вам нужны.</string>
     <string name="navigation_rail_expand">Развернуть навигацию</string>
     <string name="navigation_rail_collapse">Свернуть навигацию</string>
-    <string name="about_support_title">Поддержите PixelPlayerOSS</string>
     <string name="dash_jellyfin_sync_favorites_title">Синхронизация избранного</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Двусторонняя синхронизация понравившихся треков с избранным Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_synced">Избранное синхронизировано с Jellyfin</string>

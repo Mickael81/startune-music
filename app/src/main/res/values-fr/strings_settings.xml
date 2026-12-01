@@ -47,8 +47,6 @@
     <string name="dialog_rebuild_database_message">Cela reconstruira complètement votre bibliothèque musicale à partir de zéro. Toutes les paroles importées, les favoris et les métadonnées personnalisées seront perdus. Cette action ne peut pas être annulée.</string>
     <string name="dialog_rebuild_database_title">Reconstruire la base de données ?</string>
     <string name="dialog_regenerate">Régénérer</string>
-    <string name="dialog_regenerate_daily_mix_body">Cela supprimera le mix actuel et en générera un nouveau basé sur vos habitudes d\'écoute récentes.</string>
-    <string name="dialog_regenerate_daily_mix_title">Régénérer le Daily Mix ?</string>
     <string name="dialog_regenerate_palettes_confirm_body">Cela effacera les données de thème en cache et reconstruira tous les styles de palettes pour %1$d pochettes d\'albums uniques.</string>
     <string name="dialog_regenerate_palettes_progress_body">Reconstruction des variantes de palettes pour %1$d pochettes d\'albums uniques. Cela peut prendre un certain temps sur les grandes bibliothèques.</string>
     <string name="dialog_regenerate_palettes_title">Régénérer toutes les palettes d\'albums ?</string>
@@ -69,7 +67,6 @@
     <string name="rebuild">Reconstruire</string>
     <string name="search_no_songs_match">Aucune chanson ne correspond à votre recherche.</string>
     <string name="search_songs_by_title_artist_album">Rechercher par titre, artiste ou album</string>
-    <string name="setcat_about_pixelplayer_subtitle">Version de l\'application, crédits, etc.</string>
     <string name="setcat_album_art_cache_limit">Limite du cache des pochettes</string>
     <string name="setcat_album_art_palette_subtitle">Actuel : %1$s. Ouvrir l\'aperçu en direct et choisir le style.</string>
     <string name="setcat_album_art_palette_title">Style de palette de pochette</string>
@@ -77,10 +74,7 @@
     <string name="setcat_app_language_label">Langue de l\'application</string>
     <string name="setcat_app_navigation_section">Navigation application</string>
     <string name="setcat_app_theme_desc">Passer du mode clair au mode sombre, ou suivre l\'apparence du système.</string>
-    <string name="setcat_theme_preset_label">Préréglage du thème</string>
     <string name="setcat_theme_preset_desc">Par défaut suit les couleurs de votre fond d\'écran. AMOLED utilise des surfaces noir pur et reste toujours sombre.</string>
-    <string name="setcat_theme_preset_default">Par défaut</string>
-    <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">Thème de l\'application</string>
     <string name="setcat_application">Application</string>
     <string name="setcat_artists_subtitle">Options d\'analyse et d\'organisation multi-artistes.</string>
@@ -191,7 +185,6 @@
     <string name="setcat_player_gestures">Gestes du lecteur</string>
     <string name="setcat_queue_transitions">File d\'attente et transitions</string>
     <string name="setcat_regenerate_all">Tout régénérer</string>
-    <string name="setcat_regenerate_daily_mix_action">Régénérer le Daily Mix</string>
     <string name="setcat_regenerate_stats_action">Régénérer les statistiques</string>
     <string name="setcat_regenerating">Régénération…</string>
     <string name="setcat_replaygain_enable_subtitle">Normaliser les niveaux de volume en utilisant les métadonnées ReplayGain des fichiers audio.</string>

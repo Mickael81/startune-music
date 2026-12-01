@@ -47,8 +47,6 @@
     <string name="dialog_rebuild_database_message">Dadurch werden die lokalen Dateien aus dem MediaStore neu aufgebaut und importierte Lyrics, Favoriten und eigene Metadaten dieser Songs entfernt. Songs aus Navidrome und Jellyfin bleiben erhalten. Das lässt sich nicht rückgängig machen.</string>
     <string name="dialog_rebuild_database_title">Datenbank neu aufbauen?</string>
     <string name="dialog_regenerate">Neu generieren</string>
-    <string name="dialog_regenerate_daily_mix_body">Dadurch wird der aktuelle Mix verworfen und ein neuer basierend auf den letzten Hörgewohnheiten generiert.</string>
-    <string name="dialog_regenerate_daily_mix_title">Daily Mix neu generieren?</string>
     <string name="dialog_regenerate_palettes_confirm_body">Gecachte Farbdaten werden gelöscht und für %1$d Cover neu erstellt.</string>
     <string name="dialog_regenerate_palettes_progress_body">%1$d einzigartige Cover werden neu verarbeitet. Bei großen Bibliotheken kann das etwas dauern.</string>
     <string name="dialog_regenerate_palettes_title">Alle Album-Paletten neu generieren?</string>
@@ -69,7 +67,6 @@
     <string name="rebuild">Neu aufbauen</string>
     <string name="search_no_songs_match">Keine passenden Songs gefunden.</string>
     <string name="search_songs_by_title_artist_album">Nach Titel, Künstler oder Album suchen</string>
-    <string name="setcat_about_pixelplayer_subtitle">Version, Credits und mehr.</string>
     <string name="setcat_album_art_cache_limit">Cover-Cache-Limit</string>
     <string name="setcat_album_art_palette_subtitle">Aktuell: %1$s – antippen für Vorschau und Stilwahl.</string>
     <string name="setcat_album_art_palette_title">Cover-Palette</string>
@@ -77,10 +74,7 @@
     <string name="setcat_app_language_label">Sprache</string>
     <string name="setcat_app_navigation_section">App-Navigation</string>
     <string name="setcat_app_theme_desc">Hell, Dunkel oder System-Design – ganz nach Geschmack.</string>
-    <string name="setcat_theme_preset_label">Design-Vorlage</string>
     <string name="setcat_theme_preset_desc">Standard übernimmt die Farben deines Hintergrundbilds. AMOLED nutzt echtes Schwarz und bleibt immer dunkel.</string>
-    <string name="setcat_theme_preset_default">Standard</string>
-    <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">App-Design</string>
     <string name="setcat_application">App</string>
     <string name="setcat_artists_subtitle">Mehrkünstler-Parsing und Sortierung</string>
@@ -193,7 +187,6 @@
     <string name="setcat_player_gestures">Player-Gesten</string>
     <string name="setcat_queue_transitions">Queue &amp; Übergänge</string>
     <string name="setcat_regenerate_all">Alle neu generieren</string>
-    <string name="setcat_regenerate_daily_mix_action">Daily Mix neu generieren</string>
     <string name="setcat_regenerate_stats_action">Statistiken neu generieren</string>
     <string name="setcat_regenerating">Werden neu generiert…</string>
     <string name="setcat_replaygain_enable_subtitle">Lautstärke anhand der ReplayGain-Tags in den Audiodateien angleichen.</string>

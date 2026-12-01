@@ -126,6 +126,5 @@
     <string name="presentation_batch_d_reset_to_default">Nullstill til standard</string>
     <string name="presentation_batch_d_cd_shuffle_play_artist">Bland artist</string>
     <string name="presentation_batch_d_cd_artist">Artist</string>
-    <string name="presentation_batch_d_view_section_layout">Oppsett</string>
     <string name="presentation_batch_d_cd_open_album_title">Åpne albumet %1$s</string>
 </resources>

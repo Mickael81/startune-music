@@ -458,7 +458,6 @@
     <string name="toast_download_started">Unduhan dimulai</string>
     <string name="toast_removed_dislike">Batal tidak suka</string>
     <string name="setup_external_services_subtitle">PixelPlayerOSS bekerja secara offline secara default. Aktifkan hanya pencarian yang Anda inginkan.</string>
-    <string name="about_support_title">Dukung PixelPlayerOSS</string>
     <string name="dash_jellyfin_sync_favorites_failed">Gagal menyinkronkan favorit dengan Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Sinkronisasi dua arah lagu yang disukai dengan favorit Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_synced">Favorit disinkronkan dengan Jellyfin</string>

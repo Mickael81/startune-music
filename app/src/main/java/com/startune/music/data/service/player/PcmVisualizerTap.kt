@@ -1,6 +1,7 @@
 package com.startune.music.data.service.player
 
 import androidx.media3.common.C
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.audio.TeeAudioProcessor
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -170,6 +171,7 @@ private const val TILT_CAP_DB = 12.0
  * edges, so the two halves always match. The bands are computed once per
  * window; mirroring only reorders them.
  */
+@OptIn(UnstableApi::class)
 class PcmVisualizerTap(
     private val barCount: Int = 48,
     private val fftSize: Int = 4096

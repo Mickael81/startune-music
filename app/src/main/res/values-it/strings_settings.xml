@@ -47,8 +47,6 @@
     <string name="dialog_rebuild_database_message">Questo ricostruirà completamente la tua libreria musicale da zero. Tutti i testi importati, preferiti e metadati personalizzati andranno persi. Questa azione non può essere annullata.</string>
     <string name="dialog_rebuild_database_title">Ricostruire database?</string>
     <string name="dialog_regenerate">Rigenera</string>
-    <string name="dialog_regenerate_daily_mix_body">Questo scarterà il mix attuale e ne genererà uno nuovo basato sulle abitudini di ascolto recenti.</string>
-    <string name="dialog_regenerate_daily_mix_title">Rigenerare Daily Mix?</string>
     <string name="dialog_regenerate_palettes_confirm_body">Questo cancellerà i dati tema in cache e ricostruirà tutti gli stili palette per %1$d copertine album uniche.</string>
     <string name="dialog_regenerate_palettes_progress_body">Ricostruzione varianti palette in cache per %1$d copertine album uniche. Questo può richiedere tempo su librerie grandi.</string>
     <string name="dialog_regenerate_palettes_title">Rigenerare tutte le palette album?</string>
@@ -69,7 +67,6 @@
     <string name="rebuild">Ricostruisci</string>
     <string name="search_no_songs_match">Nessun brano corrisponde alla tua ricerca.</string>
     <string name="search_songs_by_title_artist_album">Cerca per titolo, artista o album</string>
-    <string name="setcat_about_pixelplayer_subtitle">Versione app, crediti e altro.</string>
     <string name="setcat_album_art_cache_limit">Limite cache copertine</string>
     <string name="setcat_album_art_palette_subtitle">Attuale: %1$s. Apri anteprima live e scegli lo stile.</string>
     <string name="setcat_album_art_palette_title">Stile palette copertina album</string>
@@ -77,10 +74,7 @@
     <string name="setcat_app_language_label">Lingua app</string>
     <string name="setcat_app_navigation_section">Navigazione app</string>
     <string name="setcat_app_theme_desc">Passa tra chiaro, scuro o segui l\'aspetto di sistema.</string>
-    <string name="setcat_theme_preset_label">Preset tema</string>
     <string name="setcat_theme_preset_desc">Predefinito segue i colori del tuo sfondo. AMOLED usa superfici nero puro e resta sempre scuro.</string>
-    <string name="setcat_theme_preset_default">Predefinito</string>
-    <string name="setcat_theme_preset_amoled">AMOLED</string>
     <string name="setcat_app_theme_label">Tema app</string>
     <string name="setcat_application">Applicazione</string>
     <string name="setcat_artists_subtitle">Opzioni parsing multi-artista e organizzazione.</string>
@@ -193,7 +187,6 @@
     <string name="setcat_player_gestures">Gesti player</string>
     <string name="setcat_queue_transitions">Coda e transizioni</string>
     <string name="setcat_regenerate_all">Rigenera tutti</string>
-    <string name="setcat_regenerate_daily_mix_action">Rigenera Daily Mix</string>
     <string name="setcat_regenerate_stats_action">Rigenera statistiche</string>
     <string name="setcat_regenerating">Rigenerazione…</string>
     <string name="setcat_replaygain_enable_subtitle">Normalizza i livelli di volume usando i metadati ReplayGain dai file audio.</string>

@@ -460,7 +460,6 @@
     <string name="setup_external_services_subtitle">PixelPlayerOSS는 기본적으로 오프라인으로 작동합니다. 원하는 조회 기능만 활성화하세요.</string>
     <string name="navigation_rail_expand">탐색 펼치기</string>
     <string name="navigation_rail_collapse">탐색 접기</string>
-    <string name="about_support_title">PixelPlayerOSS 후원하기</string>
     <string name="dash_jellyfin_sync_favorites_title">즐겨찾기 동기화</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">좋아요한 곡을 Jellyfin 즐겨찾기와 양방향 동기화</string>
     <string name="dash_jellyfin_sync_favorites_synced">Jellyfin과 즐겨찾기를 동기화했습니다</string>

@@ -460,7 +460,6 @@
     <string name="setup_external_services_subtitle">PixelPlayerOSS funktioniert standardmäßig offline. Aktiviere nur die Abfragen, die du möchtest.</string>
     <string name="navigation_rail_expand">Navigation ausklappen</string>
     <string name="navigation_rail_collapse">Navigation einklappen</string>
-    <string name="about_support_title">PixelPlayerOSS unterstützen</string>
     <string name="dash_jellyfin_sync_favorites_title">Favoriten synchronisieren</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Beidseitige Synchronisierung von Favoriten mit Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_synced">Favoriten mit Jellyfin synchronisiert</string>

@@ -126,6 +126,5 @@
     <string name="presentation_batch_d_reset_to_default">Réinitialiser par défaut</string>
     <string name="presentation_batch_d_cd_shuffle_play_artist">Lecture aléatoire de l\'artiste</string>
     <string name="presentation_batch_d_cd_artist">Artiste</string>
-    <string name="presentation_batch_d_view_section_layout">Disposition</string>
     <string name="presentation_batch_d_cd_open_album_title">Ouvrir l\'album %1$s</string>
 </resources>

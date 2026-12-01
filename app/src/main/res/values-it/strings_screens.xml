@@ -460,7 +460,6 @@
     <string name="toast_download_started">Download avviato</string>
     <string name="toast_removed_dislike">Non mi piace rimosso</string>
     <string name="setup_external_services_subtitle">PixelPlayerOSS funziona offline per impostazione predefinita. Attiva solo le ricerche che vuoi.</string>
-    <string name="about_support_title">Sostieni PixelPlayerOSS</string>
     <string name="dash_jellyfin_sync_favorites_failed">Impossibile sincronizzare i preferiti con Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_subtitle">Sincronizzazione bidirezionale dei brani preferiti con Jellyfin</string>
     <string name="dash_jellyfin_sync_favorites_synced">Preferiti sincronizzati con Jellyfin</string>
