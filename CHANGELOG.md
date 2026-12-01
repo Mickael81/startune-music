@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - About now lists all maintainers and shows an offline Contributors section with GitHub contributors and Crowdin translators.
+- Fixed the contributors workflow so it can read the Crowdin credentials from the main environment and fill the Contributors list.
 - Removed the app rebrand dialog and its strings, and replaced the remaining PixelPlayerOSS name with Startune Music in translations.
 - Jellyfin songs and albums now keep every genre the server lists, joined with '; ', instead of only the first.
 - Album sections now carry the album's dominant genre, taken from the songs' genre tags.
