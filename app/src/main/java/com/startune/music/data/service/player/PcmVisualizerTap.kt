@@ -171,7 +171,7 @@ private const val TILT_CAP_DB = 12.0
  * edges, so the two halves always match. The bands are computed once per
  * window; mirroring only reorders them.
  */
-@OptIn(UnstableApi::class)
+@androidx.annotation.OptIn(UnstableApi::class)
 class PcmVisualizerTap(
     private val barCount: Int = 48,
     private val fftSize: Int = 4096
