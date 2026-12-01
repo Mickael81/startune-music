@@ -332,8 +332,8 @@ fun SearchScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 20.dp, top = statusBarTopInset + 12.dp, end = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    .padding(start = 20.dp, top = statusBarTopInset + 12.dp, end = 16.dp, bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 val searchBarInputFieldColors = SearchBarDefaults.inputFieldColors(
@@ -352,7 +352,9 @@ fun SearchScreen(
                     DockedSearchBar(
                         inputField = {
                             SearchBarDefaults.InputField(
-                                modifier = Modifier.focusRequester(searchInputFocusRequester),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .focusRequester(searchInputFocusRequester),
                                 query = searchQuery,
                                 onQueryChange = {
                                     searchQuery = it
@@ -409,6 +411,7 @@ fun SearchScreen(
                         expanded = false,
                         onExpandedChange = {},
                         modifier = Modifier
+                            .fillMaxWidth()
                             .clip(RoundedCornerShape(searchbarCornerRadius)),
                         colors = SearchBarDefaults.colors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
@@ -420,7 +423,6 @@ fun SearchScreen(
                 }
 
                 FilledIconButton(
-                    modifier = Modifier.padding(bottom = 2.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -455,7 +457,7 @@ fun SearchScreen(
                     Column(
                         modifier = Modifier.fillMaxSize()
                             .verticalScroll(rememberScrollState())
-                            .padding(top = 16.dp, bottom = searchBottomPadding),
+                            .padding(top = 4.dp, bottom = searchBottomPadding),
                         verticalArrangement = Arrangement.spacedBy(24.dp)
                     ) {
                         if (recentlyAddedSongs.isNotEmpty()) {
@@ -552,7 +554,7 @@ fun SearchScreen(
                 FlowRow(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 8.dp),
+                        .padding(bottom = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(0.dp)
                 ) {
