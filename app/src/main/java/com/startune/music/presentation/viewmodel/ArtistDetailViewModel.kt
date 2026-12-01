@@ -61,6 +61,7 @@ data class ArtistAlbumSection(
     val albumId: Long,
     val title: String,
     val year: Int?,
+    val genre: String?,
     val albumArtUriString: String?,
     val songs: List<Song>
 )
@@ -555,6 +556,7 @@ internal fun buildAlbumSections(
                 albumId = key.first,
                 title = albumSongs.first().album.ifBlank { "Unknown Album" },
                 year = albumYear,
+                genre = GenreParser.dominantGenre(sortedSongs.map { it.genre }),
                 albumArtUriString = albumArtUri,
                 songs = sortedSongs
             )

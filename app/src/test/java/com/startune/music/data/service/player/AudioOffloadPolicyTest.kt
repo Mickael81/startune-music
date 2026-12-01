@@ -56,18 +56,19 @@ class AudioOffloadPolicyTest {
 
     @Test
     fun outputModePolicy_disablesOffloadWhileAudioVisualizerIsOn() {
+        // The visualizer taps PCM, so DualPlayerEngine folds it into audioEffectsEnabled.
         assertThat(
             shouldEnableAudioOffloadForMode(
                 audioOffloadAvailableForSession = true,
                 audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT,
-                audioVisualizerEnabled = true
+                audioEffectsEnabled = true
             )
         ).isFalse()
         assertThat(
             shouldEnableAudioOffloadForMode(
                 audioOffloadAvailableForSession = true,
                 audioOutputMode = AudioOutputMode.SYSTEM_DEFAULT,
-                audioVisualizerEnabled = false
+                audioEffectsEnabled = false
             )
         ).isTrue()
     }
