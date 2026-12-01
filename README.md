@@ -1,5 +1,9 @@
 # Startune Music
 
+[![Crowdin](https://badges.crowdin.net/startune-music/localized.svg)](https://crowdin.com/project/startune-music/)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/abdrhmniqbal/startune-music?include_prereleases)](https://github.com/abdrhmniqbal/startune-music/releases)
+
 Startune Music is an open-source Android music player. It focuses on local playback, self-hosted music libraries, expressive Material 3 UI, and user-controlled online lookups.
 
 The app works offline by default. Optional online services are disabled until you enable them or sign in.
@@ -91,13 +95,7 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :baselineprofile:generateBaseli
 
 ## Download
 
-GitHub releases:
-
-```text
-https://github.com/abdrhmniqbal/startune-music/releases
-```
-
-`v2.0.0-beta` is the upcoming first release from the `main` branch.
+Download APK builds from [GitHub Releases](https://github.com/abdrhmniqbal/startune-music/releases) (see [CHANGELOG.md](CHANGELOG.md) for release notes).
 
 Obtainium app id:
 
@@ -145,9 +143,13 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:lintDebug
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:testDebugUnitTest
 ```
 
-Translations are managed on Crowdin: https://crowdin.com/project/startune-music/
-
 Release process: [docs/RELEASE.md](docs/RELEASE.md)
+
+## Translations
+
+Startune Music is translated by the community on [Crowdin](https://crowdin.com/project/startune-music/) using the [crowdin.yml](crowdin.yml) GitHub integration.
+
+If you'd like to help translate the app into your language or improve existing translations, join the [Startune Music Crowdin project](https://crowdin.com/project/startune-music/). Approved translations are synced back to `main` via pull requests before releases.
 
 Privacy policy: [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md)
 
