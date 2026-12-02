@@ -138,7 +138,6 @@
 "Extract Artists from Title" detects patterns like (feat. Artist) in song titles.
 
 Backslash (\) can be used to escape character delimiters.</string>
-    <string name="presentation_batch_g_artist_extract_from_title_desc">« Extraire les artistes du titre » détecte des motifs tels que (feat. Artiste) dans les titres de morceaux.\n\nL\'antislash (\\) permet d\'échapper les délimiteurs de caractères.</string>
     <string name="presentation_batch_g_artist_example_arrow"> → </string>
     <string name="presentation_batch_g_artist_examples_title">Exemples</string>
     <string name="presentation_batch_g_artist_ex_1_in">\"Artiste1/Artiste2\"</string>

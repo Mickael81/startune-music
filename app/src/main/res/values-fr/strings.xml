@@ -208,9 +208,6 @@
     <string name="player_queue_name_selected_albums">Albums sélectionnés</string>
     <string name="player_no_playable_songs_in_albums">Aucun titre lisible trouvé dans les albums sélectionnés</string>
     <string name="player_no_playable_songs_in_genres">Aucun titre lisible trouvé dans les genres sélectionnés</string>
-    <string name="player_queue_name_selected_albums">Albums sélectionnés</string>
-    <string name="player_no_playable_songs_in_albums">Aucun titre lisible trouvé dans les albums sélectionnés</string>
-    <string name="player_no_playable_songs_in_genres">Aucun titre lisible trouvé dans les genres sélectionnés</string>
     <string name="player_queue_name_selected_genres">Genres sélectionnés</string>
     <string name="player_could_not_queue_genres">Impossible d\'ajouter les genres sélectionnés à la file d\'attente</string>
     <string name="player_only_first_n_albums_queued">Seuls les %1$d premiers albums ont été ajoutés à la file d\'attente</string>
@@ -377,7 +374,6 @@
     <string name="player_could_not_add_albums_queue">Impossible d\'ajouter les albums sélectionnés à la file d\'attente</string>
     <string name="player_error_skipping">Impossible de lire cette piste — passage à la suivante</string>
     <string name="player_only_first_n_albums_added_queue">Seuls les %1$d premiers albums ont été ajoutés à la file d\'attente</string>
-    <string name="player_albums_added_to_queue_format">%1$d albums ajoutés à la file d\'attente</string>
     <string name="player_only_first_n_albums_next">Seuls les %1$d premiers albums ont été ajoutés à la suite</string>
     <string name="setcat_find_duplicates_subtitle">Analyser votre bibliothèque pour trouver les pistes présentes plusieurs fois.</string>
     <string name="setcat_find_duplicates_title">Rechercher les pistes en double</string>
