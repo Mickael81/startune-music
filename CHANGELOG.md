@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.2-beta] - 2026-12-02
 
-- Fixed the Hindi queue plural that hardcoded '1' instead of using the track count, which failed lint because Hindi treats 0 as singular.
+- Fixed the Hindi and Portuguese queue plurals that hardcoded '1' instead of using the track count, which failed lint because those languages treat 0 as singular.
 - Fixed the seven failing unit tests by keeping Jellyfin disc numbers during sync and loading artist detail data after the ViewModel properties are initialized.
 - Fixed the French queue plural that hardcoded '1' instead of using the track count, which failed lint because French treats 0 as singular.
 - Missing translations no longer fail the build, as MissingTranslation is now a warning instead of an error.
