@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Fixed the French queue plural that hardcoded '1' instead of using the track count, which failed lint because French treats 0 as singular.
 - Missing translations no longer fail the build, as MissingTranslation is now a warning instead of an error.
 - Fixed the malformed French strings_presentation_batch_g.xml that broke the build, where a string was closed too early and left two lines of text outside its tag.
 - Removed four duplicated French strings and one French-only string with no English source from the French translations.
