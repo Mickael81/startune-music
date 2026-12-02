@@ -22,7 +22,7 @@
     <string name="presentation_batch_e_cd_remove_from_playlist">Remove from playlist</string>
     <string name="presentation_batch_e_more_options_for_song">More options for %1$s</string>
     <plurals name="presentation_batch_e_queue_tracks_lined_up">
-        <item quantity="one">1 song lined up.</item>
+        <item quantity="one">%d song lined up.</item>
         <item quantity="other">%d songs lined up.</item>
     </plurals>
     <plurals name="presentation_batch_e_n_songs_selected">
