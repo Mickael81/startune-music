@@ -1,164 +1,141 @@
-# Startune Music
+<div align="center">
+  <img src="assets/startune-icon.png" width="108" alt="Startune Music icon" />
+  <h1>Startune Music</h1>
+  <p><strong>An offline-first Material 3 music player built for your local library and self-hosted servers.</strong></p>
 
-[![Crowdin](https://badges.crowdin.net/startune-music/localized.svg)](https://crowdin.com/project/startune-music/)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![GitHub Release](https://img.shields.io/github/v/release/abdrhmniqbal/startune-music?include_prereleases)](https://github.com/abdrhmniqbal/startune-music/releases)
+  <p>
+    <a href="https://github.com/abdrhmniqbal/startune-music/releases">
+      <img src="https://img.shields.io/github/v/release/abdrhmniqbal/startune-music?include_prereleases&style=for-the-badge&color=6750A4" alt="GitHub Release" />
+    </a>
+    <a href="https://crowdin.com/project/startune-music/">
+      <img src="https://img.shields.io/badge/Crowdin-Translate-4F46E5?style=for-the-badge&logo=crowdin&logoColor=white" alt="Crowdin" />
+    </a>
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge" alt="License: GPL v3" />
+    </a>
+    <img src="https://img.shields.io/badge/Android-11%2B%20(API%2030)-3DDC84?style=for-the-badge&logo=android&logoColor=black" alt="Android 11+" />
+  </p>
 
-Startune Music is an open-source Android music player. It focuses on local playback, self-hosted music libraries, expressive Material 3 UI, and user-controlled online lookups.
+  <p>
+    <a href="#download">Download</a> ·
+    <a href="#screenshots">Screenshots</a> ·
+    <a href="#features">Features</a> ·
+    <a href="https://crowdin.com/project/startune-music/">Translate</a> ·
+    <a href="CHANGELOG.md">Changelog</a> ·
+    <a href="https://github.com/abdrhmniqbal/startune-music/issues">Issues</a>
+  </p>
+</div>
 
-The app works offline by default. Optional online services are disabled until you enable them or sign in.
+<p align="center">
+  No ads, no analytics, and no account needed. Everything works offline out of the box—online lookups and server streaming stay off until you turn them on.
+</p>
 
-Package name: `com.startune.music`
+---
 
-## Why This Exists
+## Screenshots
 
-Startune Music continues the [PixelPlayerOSS](https://github.com/PixelPlayerHQ/PixelPlayerOSS) codebase with its own features and direction, keeping the same FOSS stance: no ads, no analytics, no account needed for local playback.
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-home.png" width="220" alt="Home" /><br />
+      <sub><b>Home</b></sub>
+    </td>
+    <td align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02-now-playing.png" width="220" alt="Now Playing" /><br />
+      <sub><b>Now Playing</b></sub>
+    </td>
+    <td align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03-lyrics.png" width="220" alt="Synced Lyrics" /><br />
+      <sub><b>Synced Lyrics</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04-library.png" width="220" alt="Library" /><br />
+      <sub><b>Library</b></sub>
+    </td>
+    <td align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05-search.png" width="220" alt="Search" /><br />
+      <sub><b>Search</b></sub>
+    </td>
+    <td align="center">
+      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06-artist-details.png" width="220" alt="Artist Details" /><br />
+      <sub><b>Artist Details</b></sub>
+    </td>
+  </tr>
+</table>
 
-Cloud playback is limited to self-hosted sources: Navidrome/Subsonic and Jellyfin.
+---
 
 ## Features
 
-| Area | Highlights |
-| --- | --- |
-| Playback | Media3 playback engine, FFmpeg support, gapless playback, crossfade, custom transitions, queue controls, shuffle, repeat, sleep timer, external file playback |
-| Library | Local scanning for MP3, FLAC, AAC, OGG, WAV, M4A, albums, artists, genres, folders, favorites, playlists, stats, metadata editing, Top Songs, mixes |
-| Self-hosted | Navidrome/Subsonic and Jellyfin login, sync, streaming, artwork, and app-private offline downloads |
-| Lyrics | Embedded lyrics, local `.lrc` files, lyrics import/editing, optional LRCLIB lookup, translation, romanization |
-| Artwork | Local artwork, album-art palette extraction, optional Deezer artist image lookup |
-| Metadata | On-demand MusicBrainz matching for recording, release, and artist identifiers |
-| UI | Jetpack Compose, Material 3 Expressive, dynamic color, light/dark/pure black themes, Glance widgets, animated player surfaces |
-| Backup | Preferences, playlists, favorites, lyrics, stats, and app state backup/restore (`.starbk` files) |
-| Scrobbling | Last.fm and ListenBrainz, after sign-in |
+- **Playback & Audio**: Media3 engine with FFmpeg decoding (MP3, FLAC, AAC, OGG, WAV, M4A, Opus, and more), gapless playback, crossfade, custom track transitions, ReplayGain, equalizer, playback speed controls, sleep timer, queue editing, and external audio file playback.
+- **Smart Library**: Organize by Songs, Albums, Artists, Genres, Folders, Favorites, and Playlists (with M3U import/export), build dynamic mixes by combining artists and rules, and edit tags or cover art in-app.
+- **Discovery & Stats**: *Jump Back In*, *For You Mix*, *Daily Mix*, *Forgotten Favorites*, *Fresh Finds*, Top Songs, listening history stats, and seasonal Year Recap.
+- **Synced Lyrics**: Read embedded tags or local `.lrc` files, adjust sync offsets, or enable LRCLIB lookups with word-level highlighting, translation, and romanization.
+- **Expressive Material 3 UI**: Album-art dynamic color palettes, Light / Dark / Pure Black modes, custom color schemes, customizable navigation bar and player layouts, and Glance home-screen widgets.
+- **Self-Hosted Streaming**: Connect your [Navidrome/Subsonic](https://www.navidrome.org/) or [Jellyfin](https://jellyfin.org/) server to sync libraries, stream music, and save app-private offline copies.
+- **Metadata, Scrobbling & Backups**: On-demand MusicBrainz matching, optional Deezer artist artwork, Last.fm / ListenBrainz scrobbling, and encrypted or plain `.starbk` backups for your library state.
+- **And much more…**
 
-## Online Services
-
-Startune Music separates offline playback from network lookups.
+<details>
+<summary><b>Online Services (all optional, off by default)</b></summary>
 
 | Service | Purpose | Default |
 | --- | --- | --- |
-| Navidrome/Subsonic | Self-hosted library sync, streaming, and offline downloads | User login required |
-| Jellyfin | Self-hosted library sync, streaming, and offline downloads | User login required |
-| MusicBrainz | On-demand metadata matching and identifier enrichment | Only when requested |
-| LRCLIB | Search online lyrics when local or embedded lyrics are missing | Off |
-| Deezer | Fetch missing artist artwork and cache it locally | Off |
-| Last.fm | Scrobble played tracks | User login required |
-| ListenBrainz | Scrobble played tracks | User login required |
+| **Navidrome / Subsonic** | Self-hosted library sync, streaming, and offline downloads | Requires sign-in |
+| **Jellyfin** | Self-hosted library sync, streaming, and offline downloads | Requires sign-in |
+| **LRCLIB** | Search online synced lyrics when local tags are missing | Off |
+| **Deezer** | Fetch missing artist photos and cache them locally | Off |
+| **MusicBrainz** | On-demand metadata and identifier matching | Manual trigger only |
+| **Last.fm / ListenBrainz** | Scrobble played tracks | Requires sign-in |
 
-LRCLIB and Deezer can be enabled during first-run setup or later in Settings. MusicBrainz searches run only when you choose the lookup action for a track.
+</details>
 
-## Requirements
+---
 
-| Requirement | Version |
-| --- | --- |
-| Android | 11 or newer, API 30+ |
-| JDK | 21 |
-| Android SDK | compile/target 37 |
+## Download
+
+- **GitHub Releases**: Grab the latest APK from [Releases](https://github.com/abdrhmniqbal/startune-music/releases) (full notes in [CHANGELOG.md](CHANGELOG.md)).
+- **Requirements**: Android 11 or newer (`API 30+`).
+
+---
 
 ## Build From Source
 
-Clone the repository (the `main` branch holds this app; the `master` branch holds the older TypeScript project):
+<details>
+<summary><b>Requirements &amp; Gradle commands</b></summary>
+
+Requires **JDK 21** and **Android SDK 37** (`compileSdk` / `targetSdk` 37, `minSdk` 30).
 
 ```sh
 git clone -b main https://github.com/abdrhmniqbal/startune-music.git
 cd startune-music
+
+# Universal debug APK
+./gradlew :app:assembleDebug -Pstartune.enableAbiSplits=false
+
+# Universal unsigned release APK
+./gradlew :app:assembleRelease -Pstartune.enableAbiSplits=false -Pstartune.disableReleaseSigning=true
+
+# Compile, lint, and unit tests
+./gradlew :app:compileDebugKotlin :app:lintDebug :app:testDebugUnitTest
 ```
 
-Build the debug APK:
+</details>
 
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleDebug
-```
+---
 
-Build one universal debug APK for local installation:
+## Translations & Contributing
 
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleDebug -Pstartune.enableAbiSplits=false
-```
+- **Translate**: Help bring Startune Music to more languages on [Crowdin](https://crowdin.com/project/startune-music/).
+- **Contribute**: Bug reports, ideas, and pull requests are welcome on [GitHub](https://github.com/abdrhmniqbal/startune-music/issues).
+- **Policies**: [Privacy Policy](docs/PRIVACY_POLICY.md) · [Security Policy](docs/SECURITY.md) · [Release Process](docs/RELEASE.md)
 
-Build a universal unsigned release APK:
+---
 
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:assembleRelease -Pstartune.enableAbiSplits=false -Pstartune.disableReleaseSigning=true
-```
+## Credits & License
 
-Run unit tests:
+Startune Music is licensed under the [GNU General Public License v3.0](LICENSE) (`GPL-3.0-or-later`).
 
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:testDebugUnitTest
-```
-
-Generate the baseline profile with a connected device or emulator:
-
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :baselineprofile:generateBaselineProfile
-```
-
-## Download
-
-Download APK builds from [GitHub Releases](https://github.com/abdrhmniqbal/startune-music/releases) (see [CHANGELOG.md](CHANGELOG.md) for release notes).
-
-Obtainium app id:
-
-```text
-com.startune.music
-```
-
-## Project Structure
-
-```text
-app/src/main/java/com/startune/music/
-- data/ Room, repositories, preferences, services, workers
-- di/ Hilt modules and qualifiers
-- presentation/ Compose screens, components, navigation, ViewModels
-- ui/ Theme and Glance widgets
-- utils/ Shared utilities
-baselineprofile/ Macrobenchmark and baseline profile generation
-```
-
-## Tech Stack
-
-| Area | Technology |
-| --- | --- |
-| Language | Kotlin |
-| UI | Jetpack Compose |
-| Design | Material 3 Expressive |
-| Playback | AndroidX Media3, ExoPlayer, FFmpeg |
-| Database | Room |
-| Dependency Injection | Hilt |
-| Preferences | DataStore |
-| Background Work | WorkManager |
-| Networking | Retrofit, OkHttp |
-| Images | Coil |
-| Metadata | TagLib, JAudioTagger |
-
-## Contributing
-
-Contributions are welcome. Open an issue or pull request with a focused change and include test/build results when possible.
-
-Useful local checks:
-
-```sh
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:compileDebugKotlin
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:lintDebug
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew :app:testDebugUnitTest
-```
-
-Release process: [docs/RELEASE.md](docs/RELEASE.md)
-
-## Translations
-
-Startune Music is translated by the community on [Crowdin](https://crowdin.com/project/startune-music/) using the [crowdin.yml](crowdin.yml) GitHub integration.
-
-If you'd like to help translate the app into your language or improve existing translations, join the [Startune Music Crowdin project](https://crowdin.com/project/startune-music/). Approved translations are synced back to `main` via pull requests before releases.
-
-Privacy policy: [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md)
-
-Security policy: [docs/SECURITY.md](docs/SECURITY.md)
-
-## License
-
-Startune Music is licensed under the [GNU General Public License v3.0](LICENSE) (`SPDX-License-Identifier: GPL-3.0-or-later`).
-
-Portions are based on PixelPlayerOSS by Theo Vilardo and Duhan Yağmur Delikkulak.
-
-Distributed APKs include third-party components under their own licenses. In particular, the optional FFmpeg decoder dependency `org.jellyfin.media3:media3-ffmpeg-decoder` is GPL-3.0; see [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
+Based on [PixelPlayerOSS](https://github.com/lostf1sh/PixelPlayerOSS) by Theo Vilardo and `@lostf1sh` (Duhan Yağmur Delikkulak). Third-party libraries and license notices are listed in [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
