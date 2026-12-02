@@ -4,50 +4,17 @@ This document explains how official Startune Music APKs are distributed, how use
 
 ## Official Distribution Channels
 
-Official Startune Music APKs are distributed only through the following official channels:
-
-1. the official Startune Music GitHub Releases page; and
-2. the official Startune Music Telegram channel, when linked from this repository or the project's official documentation.
-
-Official Telegram channel:
+Official Startune Music APKs are distributed only through the official Startune Music GitHub Releases page:
 
 ```text
-https://t.me/Startune MusicApp
-```
-
-Official GitHub Releases page:
-
-```text
-https://github.com/ianshulyadav/Startune Music-Releases/releases
+https://github.com/abdrhmniqbal/startune-music/releases
 ```
 
 Users should not trust APKs downloaded from unofficial mirrors, third-party APK websites, reposted Telegram channels, forwarded Telegram messages, modified builds, re-signed packages, renamed APKs, or unknown sources.
 
-APK files shared outside the official GitHub Releases page or the official Startune Music Telegram channel should be treated as unofficial and potentially unsafe.
+APK files shared outside the official GitHub Releases page should be treated as unofficial and potentially unsafe.
 
 Unofficial copies may be modified, unsafe, outdated, malicious, misleading, or distributed without permission.
-
-## Telegram Distribution
-
-Startune Music may publish APKs through the official Startune Music Telegram channel for user convenience.
-
-Telegram distribution is official only when the Telegram channel is clearly linked from the official project repository, official release repository, or official project documentation.
-
-Each Telegram APK release should include, where practical:
-
-- APK file name;
-- version name;
-- version code;
-- SHA-256 checksum;
-- short changelog;
-- link to the matching GitHub Release;
-- link to license, third-party notice, provenance, disclaimer, and security files.
-
-Users should verify the Telegram APK checksum against the checksum published in the matching GitHub Release.
-
-Forwarded APKs, re-uploaded APKs, renamed APKs, modified APKs, re-signed APKs, or APKs posted in unofficial Telegram channels/groups are not official Startune Music releases.
-
-If the checksum does not match the official release checksum, do not install the APK.
 
 ## APK Authenticity
 
@@ -74,7 +41,7 @@ If the checksum does not match, do not install the APK.
 
 ## APK Authenticity & Anti-Tampering Guidelines
 
-To protect users against malware, phishing, and modified backdoors, users are strongly urged to obtain Startune Music APKs solely from verified official distribution points (the official GitHub Releases page and verified Telegram release channels).
+To protect users against malware, phishing, and modified backdoors, users are strongly urged to obtain Startune Music APKs solely from verified official distribution points (the official GitHub Releases page).
 
 Redistributors and users must ensure that:
 
@@ -199,4 +166,4 @@ To report a security, copyright, licensing, impersonation, or abuse concern, con
 
 Please include clear details and evidence so the issue can be reviewed efficiently.
 
-If no private contact method is listed, use the official GitHub repository or official Telegram channel to request a private reporting method.
+If no private contact method is listed, use the official GitHub repository to request a private reporting method.

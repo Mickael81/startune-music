@@ -1,72 +1,46 @@
-# Startune Music Architecture & Workspace Organization Guide
+# Startune Music Architecture
 
-This document outlines the organized architecture of the Startune Music repository across its three primary layers: **Android App Architecture**, **Web & Landing Infrastructure**, and **Repository / Tooling Structure**.
+This document outlines the structure of the **Startune Music** repository and Android application (`com.startune.music`).
 
 ---
 
-## 1. High-Level Repository Layout
+## 1. Repository Layout
 
-```
-Startune MusicIO/
-├── app/                        # Native Android Application (Kotlin, Jetpack Compose, Media3)
-├── assets/                     # Media, design banners, screenshots & store graphics
-│   ├── readme/                 # Light/dark responsive SVG headers & badges for README.md
-│   ├── site/                   # Web-optimized assets and screenshots for GitHub Pages
-│   └── store/                  # Store graphics, hero icons, and promotional assets
-├── docs/                       # Project documentation & release guidelines
-│   ├── ARCHITECTURE.md         # Full repository & architecture guide
-│   ├── DEPENDENCY_LICENSES.md  # Open-source third-party dependencies
-│   ├── DISCLAIMER.md           # Legal disclaimers
+```text
+startune-music/
+├── app/                        # Native Android application (Kotlin, Jetpack Compose, Media3)
+├── baselineprofile/            # Macrobenchmark and baseline profile generation
+├── fastlane/                   # Store metadata and phone screenshots
+├── assets/                     # App icon and visual assets
+├── docs/                       # Project documentation, policies, and notices
+│   ├── ARCHITECTURE.md         # Repository and app architecture overview
+│   ├── DEPENDENCY_LICENSES.md  # Open-source dependency licenses
+│   ├── DISCLAIMER.md           # Third-party and usage disclaimer
 │   ├── PRIVACY_POLICY.md       # Privacy policy
-│   ├── PROVENANCE.md           # Upstream fork provenance
-│   ├── RELEASE.md              # Build & signing instructions
-│   ├── SECURITY.md             # Security policy
-│   └── THIRD_PARTY_NOTICES.md  # Third-party notices
-├── gradle/                     # Gradle wrapper definitions
-├── tools/                      # Automation tooling (stats updater, telegram counter)
-│   └── stats/                  # Daily stats updater engine
-├── .github/                    # GitHub configuration & workflows
-│   ├── workflows/update-stats.yml # Daily cron job for release/community numbers
-│   ├── CONTRIBUTING.md         # Contributor guidelines
-│   └── FUNDING.yml             # Ko-fi & custom UPI donation links
-├── index.html                  # Root landing page for GitHub Pages
-├── robots.txt & sitemap.xml    # SEO optimization for Web search engines
-└── stats.json                  # Real-time cached release and Telegram community stats
+│   ├── PROVENANCE.md           # Upstream lineage and GPLv3 compliance
+│   ├── RELEASE.md              # Build, signing, and release workflow
+│   ├── SECURITY.md             # Release verification and security policy
+│   └── THIRD_PARTY_NOTICES.md  # Third-party software, fonts, and library notices
+├── gradle/                     # Gradle wrapper and version catalog
+└── .github/                    # Workflows, contributor script, and contributing guide
 ```
 
 ---
 
-## 2. Android Architecture (`/app`)
+## 2. Android Architecture (`app/`)
 
-The Android application is structured according to **Modern Android Architecture (MVI / MVVM with Jetpack Compose & Hilt)**:
+The app follows **Modern Android Architecture** (unidirectional state with Jetpack Compose, ViewModels, Room, DataStore, and Hilt).
 
 ### Package Organization: `com.startune.music`
 
 | Layer / Package | Responsibilities | Key Components |
 |---|---|---|
-| **`data/`** | Data persistence, network APIs, caching, hardware, and system integrations | `repository/`, `database/` (Room), `service/` (MediaSessionService), `network/` (Deezer, Jellyfin, Navidrome, LRCLIB), `backup/`, `equalizer/` |
-| **`presentation/`** | UI state holders, Compose navigation, and screen implementations | `viewmodel/`, `screens/` (Home, Player, Albums, Explore, Lyrics, etc.), `components/` |
-| **`ui/`** | Theming, design tokens, typography, and Glance app widgets | `theme/` (Material 3 Expressive, dynamic color schemes), `glancewidget/` |
-| **`di/`** | Dependency injection bindings using Hilt / Dagger | Modules providing Repositories, Database DAOs, Network clients, and Media services |
-| **`utils/`** | Cross-cutting helpers and formatting logic | Math, string extensions, shape geometry, and system helpers |
+| **`data/`** | Local storage, media scanning, optional network APIs, caching, and background work | `repository/`, `database/` (Room), `service/` (`MediaLibraryService`), `network/` (Navidrome/Subsonic, Jellyfin, LRCLIB, Deezer, MusicBrainz, Last.fm, ListenBrainz), `backup/`, `equalizer/` |
+| **`presentation/`** | UI state holders, Compose navigation, screens, and reusable sheets/components | `viewmodel/`, `screens/` (Home, Search, Library, Player, Artist, Album, Lyrics, Settings, About), `components/`, `navigation/` |
+| **`ui/`** | Material 3 Expressive theming, dynamic color palettes, and Glance widgets | `theme/`, `glancewidget/` |
+| **`di/`** | Hilt dependency injection modules and qualifiers | App, Database, Network, and Media bindings |
+| **`utils/`** | Shared formatters, artwork URI helpers, and system utilities | Shape, string, lyrics, and media utilities |
 
 ### Media Playback Pipeline (`androidx.media3`)
-- `data/service/player`: Foreground `MediaLibraryService` handling background audio, lockscreen notifications, audio focus, and hardware output.
-- `presentation/viewmodel/PlayerViewModel`: Interacts with the `MediaController` and exposes immutable Compose UI state.
-
----
-
-## 3. Web & GitHub Pages Architecture
-
-The web presence is fully static and served directly from the root repository branch (`main` / `root`):
-
-1. **`index.html`**:
-   - Zero external CSS/JS framework dependencies for sub-second load times.
-   - Built-in Material 3 Expressive tokens and responsive mobile-first layout.
-   - Micro-interactions: One-click UPI copy (`anshulyadavv@fam`), live stats loader via `stats.json`, dynamic dark/light theme support.
-   - Rich Rich-Snippet JSON-LD metadata for Google search indexing.
-
-2. **Automated Stats Engine (`tools/stats/`)**:
-   - `.github/workflows/update-stats.yml` triggers daily at 03:17 UTC or manually via GitHub Actions.
-   - Automatically polls the GitHub API for releases and Telegram public subscriber counts.
-   - Generates updated `stats.json` and updates SVG badges without human intervention.
+- `data/service/`: Foreground `MediaLibraryService` managing Media3/ExoPlayer playback, FFmpeg decoding, lockscreen/media notifications, audio focus, ReplayGain, and equalizer effects.
+- `presentation/viewmodel/PlayerViewModel`: Connects to `MediaController` and exposes immutable Compose UI state to the player surfaces.

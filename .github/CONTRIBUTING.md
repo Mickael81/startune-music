@@ -1,45 +1,30 @@
-# Contributing Guidelines
+# Contributing to Startune Music
 
 Thank you for your interest in contributing to **Startune Music**!
 
-This repository serves as the official distribution channel and documentation hub for Startune Music.
-
----
-
-## 💡 How You Can Contribute
-
-Even though direct binary builds are managed through automated release workflows, you can actively help improve Startune Music in several ways:
+## How You Can Contribute
 
 ### 1. Reporting Bugs & Issues
-* **Check Existing Issues:** Before filing a new report, verify that the bug hasn't already been reported in the issue tracker.
-* **Provide Reproduction Steps:** Include clear, step-by-step instructions on how to trigger the issue.
-* **Include Device & Environment Details:**
-  * Device Model & Manufacturer (e.g., Google Pixel 8, Samsung Galaxy S24)
-  * Android Version (e.g., Android 14, Android 15)
-  * Startune Music Version (e.g., v1.6.08, v1.7.08)
-  * Playback Source (Local FLAC/MP3, YouTube Music stream, Telegram stream)
-* **Attach Logs / Screen Recordings:** If applicable, attach logs or short clips demonstrating the problem.
+- **Check existing issues** before opening a new report in the [issue tracker](https://github.com/abdrhmniqbal/startune-music/issues).
+- **Include reproduction steps** explaining how to trigger the issue.
+- **Include device & app details**:
+  - Device model and Android version (e.g., Android 14 / 15)
+  - App version (e.g., `v2.0.2-beta`)
+  - Playback source (Local files, Navidrome/Subsonic, or Jellyfin)
+- **Attach logs or screenshots** when helpful.
 
-### 2. Feature Requests & UI/UX Suggestions
-* Provide clear mockups or descriptions of requested features.
-* Explain the user value and intended behavior.
+### 2. Feature Requests & Pull Requests
+- For major changes, open an issue first to discuss what you would like to change.
+- Keep pull requests focused and run local checks before submitting:
 
-### 3. Documentation & Translations
-* Help review and polish documentation, installation guides, and privacy guidelines.
-* Suggest clearer wording or submit translations for user documentation.
+```sh
+./gradlew :app:compileDebugKotlin :app:lintDebug :app:testDebugUnitTest
+```
 
----
+### 3. Translations & Documentation
+- Help translate Startune Music on [Crowdin](https://crowdin.com/project/startune-music/).
+- Documentation improvements and typo fixes are welcome via pull requests against `main`.
 
-## ⚖️ Legal & Licensing Notice
- 
-By submitting issues, suggestions, documentation, assets, or feedback to Startune Music, you agree that:
-1. You have the legal right to submit the contribution.
-2. Your contribution does not violate third-party intellectual property or copyright agreements.
-3. Your contributions are licensed under the **GNU General Public License v3.0 (GPL-3.0-or-later)**.
+## Licensing Notice
 
----
-
-## 💬 Community & Discussion
-
-* **Official Telegram Channel:** [https://t.me/Startune MusicApp](https://t.me/Startune MusicApp)
-* **GitHub Issues:** [https://github.com/ianshulyadav/Startune MusicApp/issues](https://github.com/ianshulyadav/Startune MusicApp/issues)
+By submitting code, documentation, translations, or assets to Startune Music, you agree that your contributions are licensed under the **GNU General Public License v3.0 (`GPL-3.0-or-later`)** as described in [LICENSE](../LICENSE).

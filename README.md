@@ -129,8 +129,8 @@ cd startune-music
 ## Translations & Contributing
 
 - **Translate**: Help bring Startune Music to more languages on [Crowdin](https://crowdin.com/project/startune-music/).
-- **Contribute**: Bug reports, ideas, and pull requests are welcome on [GitHub](https://github.com/abdrhmniqbal/startune-music/issues).
-- **Policies**: [Privacy Policy](docs/PRIVACY_POLICY.md) · [Security Policy](docs/SECURITY.md) · [Release Process](docs/RELEASE.md)
+- **Contribute**: Bug reports, ideas, and pull requests are welcome on [GitHub](https://github.com/abdrhmniqbal/startune-music/issues)—see the [Contributing Guide](.github/CONTRIBUTING.md).
+- **Documentation**: [Privacy Policy](docs/PRIVACY_POLICY.md) · [Security Policy](docs/SECURITY.md) · [Disclaimer](docs/DISCLAIMER.md) · [Architecture](docs/ARCHITECTURE.md) · [Release Process](docs/RELEASE.md)
 
 ---
 
@@ -138,4 +138,4 @@ cd startune-music
 
 Startune Music is licensed under the [GNU General Public License v3.0](LICENSE) (`GPL-3.0-or-later`).
 
-Based on [PixelPlayerOSS](https://github.com/lostf1sh/PixelPlayerOSS) by Theo Vilardo and `@lostf1sh` (Duhan Yağmur Delikkulak). Third-party libraries and license notices are listed in [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
+Based on [PixelPlayerOSS](https://github.com/lostf1sh/PixelPlayerOSS) by Theo Vilardo and `@lostf1sh` (Duhan Yağmur Delikkulak) (see [Provenance](docs/PROVENANCE.md)). Third-party notices and dependency licenses are listed in [Third-Party Notices](docs/THIRD_PARTY_NOTICES.md) and [Dependency Licenses](docs/DEPENDENCY_LICENSES.md).

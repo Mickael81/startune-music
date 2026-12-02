@@ -6,15 +6,15 @@ This repository contains the complete open-source source code and official APK r
 
 ## 🏛️ Lineage & Upstream Project
 
-Startune Music is derived from and built upon the open-source **PixelPlayerOSS** project and the foundational Startune codebase:
+Startune Music is derived from and built upon the open-source **PixelPlayerOSS** project and the foundational PixelPlayer codebase:
 
 - **Upstream Open-Source Codebase:** [https://github.com/PixelPlayerHQ/PixelPlayerOSS](https://github.com/PixelPlayerHQ/PixelPlayerOSS)
 - **Upstream License:** GNU General Public License v3.0 (`GPL-3.0-or-later`)
-- **Foundational Project:** [https://github.com/theovilardo/Startune](https://github.com/theovilardo/Startune)
+- **Foundational Project:** [https://github.com/theovilardo/PixelPlayer](https://github.com/theovilardo/PixelPlayer)
 - **Foundational MIT Base Commit:** `39030156fb6999b23f69076ae135e55832bb6d81`
-- **Foundational MIT License Reference:** [https://github.com/theovilardo/Startune/blob/39030156fb6999b23f69076ae135e55832bb6d81/LICENSE](https://github.com/theovilardo/Startune/blob/39030156fb6999b23f69076ae135e55832bb6d81/LICENSE)
+- **Foundational MIT License Reference:** [https://github.com/theovilardo/PixelPlayer/blob/39030156fb6999b23f69076ae135e55832bb6d81/LICENSE](https://github.com/theovilardo/PixelPlayer/blob/39030156fb6999b23f69076ae135e55832bb6d81/LICENSE)
 
-All original copyright notices, contributor credits, and third-party notices are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE).
+All original copyright notices, contributor credits, and third-party notices are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](../LICENSE).
 
 ---
 

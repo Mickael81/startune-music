@@ -8,11 +8,11 @@ This repository publishes compiled release APKs of Startune Music. The applicati
 
 ## 🏛️ Upstream Project
 
-Startune Music is derived from and builds upon the open-source **PixelPlayerOSS** project and foundational Startune codebase:
+Startune Music is derived from and builds upon the open-source **PixelPlayerOSS** project and foundational PixelPlayer codebase:
 
 - **Upstream Repository:** [https://github.com/PixelPlayerHQ/PixelPlayerOSS](https://github.com/PixelPlayerHQ/PixelPlayerOSS)
 - **Upstream License:** GNU General Public License v3.0 (`GPL-3.0-or-later`)
-- **Foundational Base Repository:** [https://github.com/theovilardo/Startune](https://github.com/theovilardo/Startune)
+- **Foundational Base Repository:** [https://github.com/theovilardo/PixelPlayer](https://github.com/theovilardo/PixelPlayer)
 - **Foundational MIT Base Commit:** `39030156fb6999b23f69076ae135e55832bb6d81`
 
 The original MIT copyright notice from the foundational base is preserved below:
@@ -20,7 +20,7 @@ The original MIT copyright notice from the foundational base is preserved below:
 ```text
 MIT License
 
-Copyright (c) 2024 Theo Vilardo / Startune Contributors
+Copyright (c) 2024 Theo Vilardo / PixelPlayer Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

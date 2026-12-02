@@ -1,6 +1,6 @@
 # Disclaimer
 
-Startune Music is an independent third-party Android audio application. Startune Music is not affiliated with, endorsed by, sponsored by, or officially associated with Google LLC, YouTube, YouTube Music, Telegram, Deezer, Snapchat, Last.fm, ListenBrainz, Spotify, or any of their respective parent companies, subsidiaries, affiliates, trademark owners, or service providers.
+Startune Music is an independent third-party Android audio application. Startune Music is not affiliated with, endorsed by, sponsored by, or officially associated with Google LLC, Navidrome, Subsonic, Jellyfin, LRCLIB, Deezer, MusicBrainz, Last.fm, ListenBrainz, or any of their respective parent companies, subsidiaries, affiliates, trademark owners, or service providers.
 
 ## No Media Hosting
 
@@ -22,7 +22,7 @@ Startune Music does not grant users any rights to third-party content.
 
 ## Unofficial Integrations
 
-Startune Music may support optional integrations with third-party services, including Telegram, Last.fm, ListenBrainz, Deezer, Google Drive, YouTube/YouTube Music-related interfaces, Snapchat, and other platforms.
+Startune Music may support optional integrations with third-party services, including Navidrome/Subsonic, Jellyfin, LRCLIB, Deezer, MusicBrainz, Last.fm, and ListenBrainz.
 
 These integrations are unofficial unless explicitly stated otherwise. Startune Music is not affiliated with, endorsed by, sponsored by, certified by, or approved by any third-party service provider.
 
