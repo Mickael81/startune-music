@@ -1096,6 +1096,7 @@ class JellyfinRepository @Inject constructor(
                     isFavorite = songId in favoriteSongIds,
                     lyrics = null,
                     trackNumber = jellyfinSong.trackNumber,
+                    discNumber = jellyfinSong.discNumber.takeIf { it > 0 },
                     year = jellyfinSong.year,
                     dateAdded = jellyfinSong.dateAdded.takeIf { it > 0 }
                         ?: System.currentTimeMillis(),

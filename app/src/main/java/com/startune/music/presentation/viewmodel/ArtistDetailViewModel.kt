@@ -94,23 +94,6 @@ class ArtistDetailViewModel @Inject constructor(
     private val _artistColorScheme = MutableStateFlow<ColorSchemePair?>(null)
     val artistColorScheme: StateFlow<ColorSchemePair?> = _artistColorScheme.asStateFlow()
 
-    init {
-        savedStateHandle.getStateFlow<String?>("artistId", null)
-            .onEach { idString ->
-                if (idString != null) {
-                    val artistId = idString.toLongOrNull()
-                    if (artistId != null) {
-                        loadArtistData(artistId)
-                    } else {
-                        _uiState.update { it.copy(error = context.getString(R.string.invalid_artist_id), isLoading = false) }
-                    }
-                } else {
-                    _uiState.update { it.copy(error = context.getString(R.string.artist_id_not_found), isLoading = false) }
-                }
-            }
-            .launchIn(viewModelScope)
-    }
-
     private var currentLoadJob: Job? = null
     private var loadedArtistId: Long? = null
     private val bioFetchAttempted = mutableSetOf<Long>()
@@ -130,6 +113,23 @@ class ArtistDetailViewModel @Inject constructor(
 
     /** Artist waiting on a picker choice; set when the picker opens. */
     private var pendingArtistForPicker: Artist? = null
+
+    init {
+        savedStateHandle.getStateFlow<String?>("artistId", null)
+            .onEach { idString ->
+                if (idString != null) {
+                    val artistId = idString.toLongOrNull()
+                    if (artistId != null) {
+                        loadArtistData(artistId)
+                    } else {
+                        _uiState.update { it.copy(error = context.getString(R.string.invalid_artist_id), isLoading = false) }
+                    }
+                } else {
+                    _uiState.update { it.copy(error = context.getString(R.string.artist_id_not_found), isLoading = false) }
+                }
+            }
+            .launchIn(viewModelScope)
+    }
 
     private fun loadArtistData(id: Long) {
         loadedArtistId = id
